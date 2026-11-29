@@ -1,12 +1,13 @@
 {
-  "date": "2026-11-28",
-  "generatedAt": "2026-11-28T17:06:37.892Z",
-  "headline": "AMBER, and today was well short: 35min flat at avg 156bpm instead of a 1h40m easy trail. Tomorrow cut to 30min easy.",
-  "summary": "Today's plan was a 100min hilly trail run, about 650m D+, at 138-152bpm, load 100. What you logged in Livorno was 7.1km in 35min with 31m D+, load 39, avg HR 156, max 179, RPE 3, feel 2 (Good). That is about a third of the planned time, almost none of the climbing, and your average HR was 4bpm over the 152 cap, which puts it in Z3. This is a casual block, so there's no make-up for the shortfall. The thing to fix is the drift: yesterday's treadmill run (40min, load 49) also averaged 158bpm, with feel 4 (Poor). Readiness is amber. HRV is 47, and with 43 and 48 the two days before, that's three mornings in a row under 55. RHR is 48 and sleep was 7.7h (score 85), so this is not red. Week 1 so far: 88 load against 207 planned (Thu 26 skipped, the treadmill run on Fri 27 used the rest day). CTL is 45.8 and ATL 26.7, so you're fresh. Low HRV, not fatigue, is the limiter. Tomorrow's 45min easy run is cut to 30min with a hard 148bpm ceiling.",
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T17:06:09.730Z",
+  "headline": "AMBER, over-delivered: 95min trail done vs 30min prescribed. Mon rest holds, Tue gated on readiness",
+  "summary": "Today was prescribed as 30min easy at 135-148bpm (load 27) because readiness was amber. You logged a 95min trail run instead: 13.8km, 417m D+, load 84, so about 3x the prescription. The good part is that avg HR was 145, inside the band. Your last two runs averaged 156-158 (Sat 28) and 158 (Fri 27), so pacing was much better. RPE 4, feel 2 (Good). Max HR hit 174 (Z4), probably on the climbs. Readiness this morning was worse than the amber that drove the cut. HRV was 42, the lowest in 28 days and the fourth straight day under 55 (43, 48, 47, 42). RHR was 53, the highest in the window, against 48 yesterday. Sleep was fine at 6.8h (score 73). That is not red, because sleep wasn't poor, but it is the deepest amber of the block. Week 1 ends at 172 vs 194 planned (49 + 39 + 84), so the extra load today covers Saturday's shortfall (39 vs 100) and nothing needs cutting. ATL went from 26.7 to 34.3, CTL is 46.7. Monday is already a rest day. Tuesday's 50min easy already says to cut to 30min if readiness is amber. Apply that strictly if HRV is still under 55 or RHR is 52 or higher.",
   "flags": [
-    "HRV under 55 for 3 mornings in a row (43, 48, 47) while RHR stays at 48-52. Get to bed earlier and eat dinner earlier tonight.",
-    "Easy runs are drifting into Z3: avg 158bpm on Fri 27 and 156bpm today, against an easy cap of 150-152. Slow down until HR is back under the cap, even on the flat.",
-    "Week 1 has delivered 88 of 207 planned load. CTL is easing to 45.8, which is acceptable in the casual block."
+    "HRV under 55 for 4 straight days (43, 48, 47, 42) with RHR up to 53: if you get a sore throat, fever or heavy legs Monday, make Tuesday a rest day too.",
+    "Prescription ignored on an amber day: 95min vs 30min. Fine in the casual block, but not a habit to take into Build 1.",
+    "Positive: avg HR 145 on a 417m D+ trail. That breaks the run of easy days drifting into Z3 (156-158 avg on Fri and Sat).",
+    "Sleep debt pattern again: 5.4h on 25 Nov came right before the HRV crash on 26 Nov. Prioritise bedtime Sun and Mon nights."
   ],
-  "suggestedChange": "Sun 29 Nov easy 45min (load 40) cut to easy 30min at 135-148bpm (load 27)."
+  "suggestedChange": null
 }
