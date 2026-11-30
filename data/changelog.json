@@ -1153,5 +1153,16 @@
     "affects": [
       "2026-12-05"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "change": "Added Thu indoor bike 45min Z2 (load 45) on 3, 10 and 17 Dec. Wk2 300 -> 345, Wk3 310 -> 355, Wk4 280 -> 325. Sun 21 Feb race simulation confirmed.",
+    "reason": "Start-line CTL projected 53.5 vs target 56. Athlete chose bike volume over longer December runs: aerobic load with no impact, casual block intact. Athlete confirmed Sun 21 Feb is free.",
+    "affects": [
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17",
+      "2027-02-21"
+    ]
   }
 ]
