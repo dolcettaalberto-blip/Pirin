@@ -1,16 +1,16 @@
 {
   "date": "2027-02-25",
   "type": "easy",
-  "title": "Indoor bike 60min Z2",
+  "title": "Indoor bike 70min Z2",
   "terrain": "Indoor trainer",
-  "estimatedLoad": 65,
+  "estimatedLoad": 75,
   "steps": [
     {
       "kind": "work",
-      "duration": "1h",
+      "duration": "1h10m",
       "target": "Z2, 134-147bpm (bike zones)"
     }
   ],
-  "coachNotes": "EXECUTION: 60min at 134-147bpm, cadence 85-95. Hilly run of 60min at 138-150bpm is an equal swap.\nGYM: none.\nFUEL: normal.\nSTOP RULE: \nWHY: Aerobic load without impact.",
-  "icuWorkoutText": "- 1h 134-147bpm"
+  "coachNotes": "EXECUTION: 70min at 134-147bpm, cadence 85-95. Hilly run of 65min at 138-150bpm is an equal swap.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 45min.\nWHY: Aerobic load without impact.",
+  "icuWorkoutText": "- 1h10m 134-147bpm"
 }

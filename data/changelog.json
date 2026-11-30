@@ -1105,5 +1105,53 @@
     "affects": [
       "2026-11-29"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "change": "Winter calendar applied. Sat 19 Dec long run (135) moves to Sun 20 Dec, 2h15 Forêt de Soignes. Wk6: Mon 28 Dec easy 55min Berici (new), Tue 29 trail 1h30 Presolana (50 -> 90), Wed 30 / Thu 31 easy 45, Sat 2 / Sun 3 Jan ski (130 / 50 -> 0). Wk7: Tue 5 off (ski), Thu 7 easy 50min Milan (35 -> 45), Fri 8 easy + strides (new, 40), Sat 9 long 2h Presolana or Milan (new, 120). Thu 11 Feb bike -> 75min hilly run (Presolana, no bike). Race simulation Sat 20 -> Sun 21 Feb, Sat 20 easy 55min. Fri 26-Sun 28 Feb Champéry ski replaces the 2h30 trail and Sun easy (150 / 50 -> 0). Weekly loads: Wk4 330 -> 280, Wk6 325 -> 230, Wk7 120 -> 255, Wk14 380 -> 195 before the rebalance below.",
+    "reason": "Athlete's winter holiday calendar (Google Sheet, 24 Nov): Brussels 19-24 Dec, Brendola 26 Dec, Presolana 29 Dec-3 Jan, ski 2-6 Jan, Brendola not confirmed 9-10 Jan so Sat 9 runs from Milan or Presolana, Presolana 11-14 Feb, Luca's event Sat 20 Feb, Champéry 26-28 Feb. Ski days are logged on Garmin and count in intervals.icu, so they are real load the plan doesn't count. Sun 21 Feb still to confirm as free.",
+    "affects": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-05",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-02-11",
+      "2027-02-20",
+      "2027-02-21",
+      "2027-02-27",
+      "2027-02-28"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "change": "Post-simulation rebalance: Wed 24 Feb easy 55 -> 60, Thu 25 Feb bike 65 -> 75. Wk15: Tue 2 Mar tempo 80 -> 85 (20min warm-up), Wed 3 55 -> 60, Thu 4 bike 65 -> 80, Fri 5 40 -> 45, Sat 6 Mar course run 175 -> 190 (3h10), Sun 7 Mar 50 -> 100 (1h35 B2B). Thu 11 Mar bike 50 -> 55. Wk14 195, Wk15 465 -> 560, Wk16 305 -> 310.",
+    "reason": "Calendar changes cut the projected start-line CTL to 53. These two weeks win back about 2 points without touching the peak block. Max weekly CTL ramp stays under 6.",
+    "affects": [
+      "2027-02-24",
+      "2027-02-25",
+      "2027-03-02",
+      "2027-03-03",
+      "2027-03-04",
+      "2027-03-05",
+      "2027-03-06",
+      "2027-03-07",
+      "2027-03-11"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "change": "Sat 5 Dec trail 1h55 -> 2h05 (115 -> 125). Wk2 290 -> 300.",
+    "reason": "HRV back to 56 (42 yesterday), RHR 47, sleep 6.8h, TSB +16. Sun 29 Nov 95min trail at avg 145bpm with 417m D+ was absorbed. Actual CTL 45.6 sits about 1 point under the plan line. +10% bias on the week's one long run; stays casual otherwise.",
+    "affects": [
+      "2026-12-05"
+    ]
   }
 ]

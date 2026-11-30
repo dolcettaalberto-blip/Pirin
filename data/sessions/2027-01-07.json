@@ -1,16 +1,16 @@
 {
   "date": "2027-01-07",
   "type": "easy",
-  "title": "Optional easy 35min (ski week)",
-  "terrain": "Before skiing or evening, flat or treadmill",
-  "estimatedLoad": 35,
+  "title": "Easy 50min",
+  "terrain": "Milan",
+  "estimatedLoad": 45,
   "steps": [
     {
       "kind": "work",
-      "duration": "35m",
+      "duration": "50m",
       "target": "Z1-Z2, 138-150bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 35min at 138-150bpm if legs allow. Optional: skip if skiing hard.\nGYM: none.\nFUEL: normal.\nSTOP RULE: quads sore from skiing = skip, no make-up.\nWHY: Keeps the running pattern alive, nothing more.",
-  "icuWorkoutText": "- 35m 138-150bpm"
+  "coachNotes": "EXECUTION: 50min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
+  "icuWorkoutText": "- 50m 138-150bpm"
 }

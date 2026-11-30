@@ -33,14 +33,14 @@
       "start": "2026-11-30",
       "block": "Casual: base",
       "runKm": 38,
-      "weekendDplus": 800,
+      "weekendDplus": 850,
       "plannedDailyLoad": {
         "mon": 0,
         "tue": 45,
         "wed": 40,
         "thu": 0,
         "fri": 45,
-        "sat": 115,
+        "sat": 125,
         "sun": 45
       }
     },
@@ -65,21 +65,21 @@
       "start": "2026-12-14",
       "block": "Casual: base",
       "runKm": 44,
-      "weekendDplus": 1000,
+      "weekendDplus": 850,
       "plannedDailyLoad": {
         "mon": 0,
         "tue": 50,
         "wed": 45,
         "thu": 0,
         "fri": 50,
-        "sat": 135,
-        "sun": 50
+        "sat": 0,
+        "sun": 135
       }
     },
     {
       "week": 5,
       "start": "2026-12-21",
-      "block": "Casual: Christmas (Brendola)",
+      "block": "Casual: Christmas (Brussels, Brendola)",
       "runKm": 45,
       "weekendDplus": 1200,
       "plannedDailyLoad": {
@@ -95,32 +95,32 @@
     {
       "week": 6,
       "start": "2026-12-28",
-      "block": "Casual: New Year",
-      "runKm": 42,
-      "weekendDplus": 1000,
+      "block": "Casual: New Year (Brendola, Presolana, ski)",
+      "runKm": 36,
+      "weekendDplus": 0,
       "plannedDailyLoad": {
-        "mon": 0,
-        "tue": 50,
+        "mon": 50,
+        "tue": 90,
         "wed": 45,
-        "thu": 50,
+        "thu": 45,
         "fri": 0,
-        "sat": 130,
-        "sun": 50
+        "sat": 0,
+        "sun": 0
       }
     },
     {
       "week": 7,
       "start": "2027-01-04",
-      "block": "Ski week",
-      "runKm": 12,
-      "weekendDplus": 0,
+      "block": "Ski + Milan",
+      "runKm": 36,
+      "weekendDplus": 600,
       "plannedDailyLoad": {
         "mon": 0,
-        "tue": 35,
+        "tue": 0,
         "wed": 0,
-        "thu": 35,
-        "fri": 0,
-        "sat": 0,
+        "thu": 45,
+        "fri": 40,
+        "sat": 120,
         "sun": 50
       }
     },
@@ -216,40 +216,40 @@
         "wed": 65,
         "thu": 75,
         "fri": 40,
-        "sat": 255,
-        "sun": 50
+        "sat": 50,
+        "sun": 255
       }
     },
     {
       "week": 14,
       "start": "2027-02-22",
-      "block": "Absorb",
-      "runKm": 52,
-      "weekendDplus": 900,
+      "block": "Absorb + Champéry ski",
+      "runKm": 21,
+      "weekendDplus": 0,
       "plannedDailyLoad": {
         "mon": 0,
         "tue": 60,
-        "wed": 55,
-        "thu": 65,
+        "wed": 60,
+        "thu": 75,
         "fri": 0,
-        "sat": 150,
-        "sun": 50
+        "sat": 0,
+        "sun": 0
       }
     },
     {
       "week": 15,
       "start": "2027-03-01",
       "block": "Sharpen",
-      "runKm": 60,
-      "weekendDplus": 1000,
+      "runKm": 70,
+      "weekendDplus": 1500,
       "plannedDailyLoad": {
         "mon": 0,
-        "tue": 80,
-        "wed": 55,
-        "thu": 65,
-        "fri": 40,
-        "sat": 175,
-        "sun": 50
+        "tue": 85,
+        "wed": 60,
+        "thu": 80,
+        "fri": 45,
+        "sat": 190,
+        "sun": 100
       }
     },
     {
@@ -262,7 +262,7 @@
         "mon": 0,
         "tue": 65,
         "wed": 45,
-        "thu": 50,
+        "thu": 55,
         "fri": 0,
         "sat": 110,
         "sun": 35

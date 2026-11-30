@@ -1,15 +1,16 @@
 {
   "date": "2026-12-29",
-  "type": "easy",
-  "title": "Easy 55min",
-  "estimatedLoad": 50,
+  "type": "long",
+  "title": "Trail 1h30m easy (Presolana)",
+  "terrain": "Presolana trails, ~500m D+, snow-safe line",
+  "estimatedLoad": 90,
   "steps": [
     {
       "kind": "work",
-      "duration": "55m",
-      "target": "Z1-Z2, 138-150bpm"
+      "duration": "1h30m",
+      "target": "Z1-Z2, 138-152bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 55min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 55m 138-150bpm"
+  "coachNotes": "EXECUTION: 90min at 138-152bpm, hike over 15% grade. Time on feet, not pace. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nSTOP RULE: knee or hip signal = turn back on the shortest route.",
+  "icuWorkoutText": "- 1h30m 138-152bpm"
 }

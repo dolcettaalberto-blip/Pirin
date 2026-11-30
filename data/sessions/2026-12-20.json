@@ -1,16 +1,16 @@
 {
   "date": "2026-12-20",
-  "type": "easy",
-  "title": "Indoor bike 50min Z2",
-  "terrain": "Indoor trainer",
-  "estimatedLoad": 50,
+  "type": "long",
+  "title": "Trail 2h15m easy (Brussels)",
+  "terrain": "Forêt de Soignes, Brussels: rolling forest trails, ~500m D+",
+  "estimatedLoad": 135,
   "steps": [
     {
       "kind": "work",
-      "duration": "50m",
-      "target": "Z2, 134-147bpm (bike zones)"
+      "duration": "2h15m",
+      "target": "Z1-Z2, 138-152bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 50min at 134-147bpm, cadence 85-95. Hilly run of 45min at 138-150bpm is an equal swap. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: \nWHY: Aerobic load without impact.",
-  "icuWorkoutText": "- 50m 134-147bpm"
+  "coachNotes": "EXECUTION: 135min at 138-152bpm, hike over 15% grade. Time on feet, not pace. Long run moved from Sat 19 (07:00 departure). Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nSTOP RULE: knee or hip signal = turn back on the shortest route.",
+  "icuWorkoutText": "- 2h15m 138-152bpm"
 }

@@ -1,13 +1,11 @@
 {
-  "date": "2026-11-29",
-  "generatedAt": "2026-11-29T17:06:09.730Z",
-  "headline": "AMBER, over-delivered: 95min trail done vs 30min prescribed. Mon rest holds, Tue gated on readiness",
-  "summary": "Today was prescribed as 30min easy at 135-148bpm (load 27) because readiness was amber. You logged a 95min trail run instead: 13.8km, 417m D+, load 84, so about 3x the prescription. The good part is that avg HR was 145, inside the band. Your last two runs averaged 156-158 (Sat 28) and 158 (Fri 27), so pacing was much better. RPE 4, feel 2 (Good). Max HR hit 174 (Z4), probably on the climbs. Readiness this morning was worse than the amber that drove the cut. HRV was 42, the lowest in 28 days and the fourth straight day under 55 (43, 48, 47, 42). RHR was 53, the highest in the window, against 48 yesterday. Sleep was fine at 6.8h (score 73). That is not red, because sleep wasn't poor, but it is the deepest amber of the block. Week 1 ends at 172 vs 194 planned (49 + 39 + 84), so the extra load today covers Saturday's shortfall (39 vs 100) and nothing needs cutting. ATL went from 26.7 to 34.3, CTL is 46.7. Monday is already a rest day. Tuesday's 50min easy already says to cut to 30min if readiness is amber. Apply that strictly if HRV is still under 55 or RHR is 52 or higher.",
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T17:45:00.000Z",
+  "headline": "GREEN: HRV back to 56, rest day holds. Winter calendar now in the plan, start-line CTL 53.5 (about 55 with ski logged)",
+  "summary": "Readiness is GREEN. HRV 56 (42 yesterday), so the 4-day run under 50 is over. RHR 47 is the lowest of the week, sleep 6.8h (score 77). CTL 45.6, ATL 29.8, TSB +16. Yesterday's 95min Livorno trail (13.8km, 417m D+, load 84, avg HR 145) was 3x the 30min prescription, but the HR held and this morning's numbers show it was absorbed. Week 1 closed at 172 vs 194 planned. Today stays a rest day. A 30min easy jog at 135-148bpm is fine if you want it, not required. Tue 1 Dec: 50min at 138-150bpm as planned, no gate needed unless HRV drops under 50 again. The plan now carries the winter calendar: Brussels long run moves to Sun 20 Dec, Presolana and ski days 28 Dec-6 Jan, 2h long run Sat 9 Jan, race simulation on Sun 21 Feb, Champéry ski 26-28 Feb. Sat 5 Dec goes from 1h55 to 2h05.",
   "flags": [
-    "HRV under 55 for 4 straight days (43, 48, 47, 42) with RHR up to 53: if you get a sore throat, fever or heavy legs Monday, make Tuesday a rest day too.",
-    "Prescription ignored on an amber day: 95min vs 30min. Fine in the casual block, but not a habit to take into Build 1.",
-    "Positive: avg HR 145 on a 417m D+ trail. That breaks the run of easy days drifting into Z3 (156-158 avg on Fri and Sat).",
-    "Sleep debt pattern again: 5.4h on 25 Nov came right before the HRV crash on 26 Nov. Prioritise bedtime Sun and Mon nights."
+    "Start-line CTL projects 53.5 from planned runs only, under the 56 target. Ski days logged on Garmin should add 1-3 points. If you want 56 without relying on skiing, add 10min to each December long run.",
+    "Sun 21 Feb race simulation is still unconfirmed against Luca's event."
   ],
   "suggestedChange": null
 }
