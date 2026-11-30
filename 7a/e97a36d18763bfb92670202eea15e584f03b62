@@ -1,0 +1,65 @@
+data/briefing.json
+  s_b8075318eed227::t_16a416274ae035 2-5,7-8
+data/changelog.json
+  s_b8075318eed227::t_33eaa21c94b6bf 1108-1155
+data/current-plan.json
+  s_b8075318eed227::t_08ee04ba59226d 36,43,68,75-76,82,98-100,102-103,105,107-108,114-116,119,121-123,219-220,226-228,232-233,235-236,243-244,247-252,265
+data/sessions/2026-12-05.json
+  s_b8075318eed227::t_ea182ed8753b86 4-6,10,14-16
+data/sessions/2026-12-20.json
+  s_b8075318eed227::t_9d23596a5b3455 3-6,10-11,14-16
+data/sessions/2026-12-28.json
+  s_b8075318eed227::t_f579440fd1be14 2,5,16
+data/sessions/2026-12-29.json
+  s_b8075318eed227::t_99b2bd1abc7aff 3-6,10-11,14-16
+data/sessions/2026-12-30.json
+  s_b8075318eed227::t_b9dfbe5637044e 5,16
+data/sessions/2026-12-31.json
+  s_b8075318eed227::t_0653e03f0c7bbc 4-6,10,35-37
+data/sessions/2027-01-07.json
+  s_b8075318eed227::t_b71068e1b5414c 4-6,10,14-16
+data/sessions/2027-01-08.json
+  s_b8075318eed227::t_06c487a16685fd 2,4-6,10,35-37
+data/sessions/2027-01-09.json
+  s_b8075318eed227::t_1fb10de70881b5 2,4-6,10,14-16
+data/sessions/2027-02-11.json
+  s_b8075318eed227::t_4ab7656cb796fb 4-5,11,14-16
+data/sessions/2027-02-20.json
+  s_b8075318eed227::t_78cc1f4a6de6b9 3-5,9-10,13-15
+data/sessions/2027-02-21.json
+  s_b8075318eed227::t_37782f025aca4d 3-6,10-21,24-26
+data/sessions/2027-02-24.json
+  s_b8075318eed227::t_cadb6af9ddd333 4-5,9,13-15
+data/sessions/2027-02-25.json
+  s_b8075318eed227::t_c4b0246e2efa79 4,6,10,14-16
+data/sessions/2027-03-02.json
+  s_b8075318eed227::t_7d0ce2ab992391 6,10,36-37
+data/sessions/2027-03-03.json
+  s_b8075318eed227::t_7e9727c7a46a93 4-5,9,13-15
+data/sessions/2027-03-04.json
+  s_b8075318eed227::t_116065fc1f59b5 4,6,10,14-16
+data/sessions/2027-03-05.json
+  s_b8075318eed227::t_4f26aa9dc4967f 4-5,9,13-15
+data/sessions/2027-03-06.json
+  s_b8075318eed227::t_1f0d8a99148d66 4,6,10,14-16
+data/sessions/2027-03-07.json
+  s_b8075318eed227::t_a7ea1766a13a55 3-6,10,14-16
+data/sessions/2027-03-11.json
+  s_b8075318eed227::t_4dbc832386513e 4,6,10,14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ae97a36d18763bfb92670202eea15e584f03b62",
+  "prompts": {},
+  "sessions": {
+    "s_b8075318eed227": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e839143e-b7f5-4758-982c-2a582b7e5425",
+        "model": "unknown"
+      },
+      "human_author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
