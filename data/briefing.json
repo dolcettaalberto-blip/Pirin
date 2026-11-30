@@ -1,11 +1,11 @@
 {
   "date": "2026-11-30",
-  "generatedAt": "2026-11-30T17:45:00.000Z",
-  "headline": "GREEN: HRV back to 56, rest day holds. Winter calendar now in the plan, start-line CTL 53.5 (about 55 with ski logged)",
-  "summary": "Readiness is GREEN. HRV 56 (42 yesterday), so the 4-day run under 50 is over. RHR 47 is the lowest of the week, sleep 6.8h (score 77). CTL 45.6, ATL 29.8, TSB +16. Yesterday's 95min Livorno trail (13.8km, 417m D+, load 84, avg HR 145) was 3x the 30min prescription, but the HR held and this morning's numbers show it was absorbed. Week 1 closed at 172 vs 194 planned. Today stays a rest day. A 30min easy jog at 135-148bpm is fine if you want it, not required. Tue 1 Dec: 50min at 138-150bpm as planned, no gate needed unless HRV drops under 50 again. The plan now carries the winter calendar: Brussels long run moves to Sun 20 Dec, Presolana and ski days 28 Dec-6 Jan, 2h long run Sat 9 Jan, race simulation on Sun 21 Feb, Champéry ski 26-28 Feb. Sat 5 Dec goes from 1h55 to 2h05.",
+  "generatedAt": "2026-11-30T21:37:02.901Z",
+  "headline": "GREEN: planned rest day, no changes",
+  "summary": "Readiness is green. HRV is 56, up from 42 yesterday. RHR is 47 and you slept 6.8h. Today is a planned rest day in Wk2, so take it fully. Last week you logged 172 load against the 194 planned (27-29 Nov: 49 + 39 + 84). Saturday was 35min instead of 1h40m. On Sunday you ran a 95min trail with 417m D+ instead of the 30min amber run. The Sunday HR was right: 145bpm average, inside the 138-152 band, with feel Good. CTL is 45.6 and ATL 29.8, so you are fresh. This morning's changes already cover the week: Saturday 5 Dec is now a 2h05 trail, and Thursday 3 Dec is a new 45min bike session. Tomorrow is an easy 50min at 138-150bpm.",
   "flags": [
-    "Start-line CTL projects 53.5 from planned runs only, under the 56 target. Ski days logged on Garmin should add 1-3 points. If you want 56 without relying on skiing, add 10min to each December long run.",
-    "Sun 21 Feb race simulation is still unconfirmed against Luca's event."
+    "Easy-day drift: Fri 27 treadmill averaged 158bpm and Sat 28 averaged 156bpm. Both were easy runs, and both are over the 150 cap. Keep tomorrow's 50min under 150 and walk briefly if it climbs.",
+    "HRV was under 55 for 4 straight days (43, 48, 47, 42) before today's 56. That is only just over the green line, so protect your bedtime tonight."
   ],
   "suggestedChange": null
 }
