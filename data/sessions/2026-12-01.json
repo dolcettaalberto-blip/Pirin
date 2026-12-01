@@ -1,15 +1,36 @@
 {
   "date": "2026-12-01",
   "type": "easy",
-  "title": "Easy 50min",
-  "estimatedLoad": 45,
+  "title": "Easy 60min + strides",
+  "estimatedLoad": 55,
   "steps": [
     {
       "kind": "work",
       "duration": "50m",
-      "target": "Z1-Z2, 138-150bpm"
+      "target": "Z2, 140-150bpm"
+    },
+    {
+      "kind": "repeat",
+      "count": 6,
+      "steps": [
+        {
+          "kind": "work",
+          "duration": "20s",
+          "target": "strides, fast-relaxed, cadence 180+"
+        },
+        {
+          "kind": "recover",
+          "duration": "70s",
+          "target": "easy jog 125-145bpm"
+        }
+      ]
+    },
+    {
+      "kind": "cooldown",
+      "duration": "1m",
+      "target": "walk"
     }
   ],
-  "coachNotes": "EXECUTION: 50min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 50m 138-150bpm"
+  "coachNotes": "EXECUTION: 50min at 140-150bpm, then 6x 20s strides (fast, relaxed, cadence 180+) with 70s easy jog between. ~60min total. Garmin TL target ~60-75.\nWHY UP: HRV 61, RHR 49, TSB +15. Last night's 40min bike (HR 141) was absorbed. CTL 45.5 sits under the plan line, +10% bias applied.\nGYM: none.\nFUEL: normal.\nSTOP RULE: any ITB/knee niggle = skip strides, finish easy.",
+  "icuWorkoutText": "- 50m 140-150bpm\n\nStrides 6x\n- 20s Z5\n- 70s 125-145bpm\n\n- 1m Z1"
 }

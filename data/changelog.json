@@ -1164,5 +1164,13 @@
       "2026-12-17",
       "2027-02-21"
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "change": "Tue 1 Dec easy 50min -> 60min with 6x20s strides (45 -> 55). Wk2 345 -> 355.",
+    "reason": "HRV 61, RHR 49, sleep 6.3h (78), TSB +15. Unplanned Mon 40min indoor bike (load 40, HR 141) absorbed. CTL 45.5 under plan line; +10% bias on an easy day, strides add neuromuscular stimulus with no load cost.",
+    "affects": [
+      "2026-12-01"
+    ]
   }
 ]
