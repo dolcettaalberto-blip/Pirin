@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-30",
-  "generatedAt": "2026-11-30T21:37:02.901Z",
-  "headline": "GREEN: planned rest day, no changes",
-  "summary": "Readiness is green. HRV is 56, up from 42 yesterday. RHR is 47 and you slept 6.8h. Today is a planned rest day in Wk2, so take it fully. Last week you logged 172 load against the 194 planned (27-29 Nov: 49 + 39 + 84). Saturday was 35min instead of 1h40m. On Sunday you ran a 95min trail with 417m D+ instead of the 30min amber run. The Sunday HR was right: 145bpm average, inside the 138-152 band, with feel Good. CTL is 45.6 and ATL 29.8, so you are fresh. This morning's changes already cover the week: Saturday 5 Dec is now a 2h05 trail, and Thursday 3 Dec is a new 45min bike session. Tomorrow is an easy 50min at 138-150bpm.",
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T07:13:54.231Z",
+  "headline": "GREEN: run the easy 50min as planned, and keep it at 150bpm or below",
+  "summary": "Readiness is green. HRV is 61, up from 56 yesterday, RHR is 49 and sleep was 6.3h (score 78). HRV has now been at 55 or above for 2 days, after four mornings under 55 from 26 to 29 Nov (43, 48, 47, 42). Monday was a planned rest day, but you rode 40min indoors at 22:26 (load 40, avg 141bpm, inside bike Z2 134-147, RPE 3, feel Good). That is welcome extra load with no impact, and the CTL line was already running about 1 point under plan. CTL is 45.5 and ATL 30.4, so TSB is about +15. You are fresh, so no cut is needed. The plan stays as it is: easy 50min at 138-150bpm today (load 45), then easy 45min Wed and the 45min bike on Thu.",
   "flags": [
-    "Easy-day drift: Fri 27 treadmill averaged 158bpm and Sat 28 averaged 156bpm. Both were easy runs, and both are over the 150 cap. Keep tomorrow's 50min under 150 and walk briefly if it climbs.",
-    "HRV was under 55 for 4 straight days (43, 48, 47, 42) before today's 56. That is only just over the green line, so protect your bedtime tonight."
+    "Easy-run drift: the 27 Nov treadmill run averaged 158bpm and the 28 Nov run averaged 156bpm, both over the cap. Today the ceiling is 150. If you go over, walk 1min.",
+    "Late-evening sessions eat into sleep, which is usually your limiter: the 22:26 ride was followed by 6.3h. Put bike sessions earlier when you can."
   ],
   "suggestedChange": null
 }
