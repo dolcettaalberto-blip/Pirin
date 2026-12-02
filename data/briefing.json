@@ -1,12 +1,11 @@
 {
   "date": "2026-12-02",
-  "generatedAt": "2026-12-02T06:02:54.009Z",
-  "headline": "GREEN, but today's bike drifted into Z3 and it replaced the run: Thursday changes from bike to run",
-  "summary": "Today's session was a 45min easy run at 138-150bpm (load 40). You did a 40min indoor ride instead: load 52, avg HR 151, max 170, RPE 3, feel 2 (Good). On the bike, 151 is Z3 (148-157). The bike Z2 ceiling is 147, so this was a steady ride rather than an easy one. That's the usual drift. Load-wise it covers today: 52 against 40 planned. Readiness was green, just barely: HRV 55 (61 yesterday), RHR 50, sleep 6.3h (score 76). Tuesday's 60min run with strides (load 55) isn't logged. With Monday night's 40min ride (load 40), the week stands at 92 load against 95 planned through today, so load is on track. Running is not: 0 run km so far against a 38km week. Thursday was set as a second bike day. That would leave only Friday's 50min run before Saturday's 2h05 trail. Thursday is now a 50min easy run at 138-150bpm.",
+  "generatedAt": "2026-12-02T21:33:11.174Z",
+  "headline": "Session done — easy run + sprints landed close to plan, bike earlier doubled the day's load",
+  "summary": "Prescribed was 40min Z2 (138-150bpm) then 8x12s hill sprints, but Milan Running logged 24min at 148-149bpm plus 2x5:33 at 159bpm and a short 160bpm spike instead of clean 8x12s max-effort reps — the lap structure (4:38, 2x6:45, 2x5:33, 31s) doesn't match the prescribed sprint-interval pattern, so either the sprints weren't logged as separate hard reps or they were folded into sustained efforts above the 138-150 ceiling. Feel was Good (2), RPE 3, cadence 80, HRR 40bpm in 60s — solid recovery capacity, no pain or ITB signal reported. The bigger note: this was stacked on a 40min indoor bike this morning (load 52, HR 151, feel 2), so today's combined load lands around 83 versus the ~55 the run alone was meant to cost — fine for a single day but worth tracking given the week's pattern. Tomorrow is a rest/easy day per plan; no action needed tonight beyond confirming the actual sprint execution with Alberto since the lap data doesn't clearly show 8 discrete 12s max efforts.",
   "flags": [
-    "Bike averaged 151bpm, Z3 by bike zones (Z2 is 134-147): keep spin days under 147.",
-    "Tue 1 Dec 60min run + strides not logged: 0 run km so far this week.",
-    "HRV 55 and RHR 50 are right at the green limits: if tomorrow's HRV drops below 55 or RHR reaches 52, cut Thursday to 30min."
+    "Grey-zone watch: this is the third session in a week where the prescribed structure wasn't delivered as written (Tue strides skipped, Wed became a bike ride, today's sprints unclear from lap data) while easy/bonus volume (bike, extra duration) keeps getting added — worth a direct check on compliance rather than continuing to patch session-by-session.",
+    "Load-model note: short hill sprints are undercounted by intervals.icu's algorithm; RPE 3 and feel 2 suggest the session was comfortably absorbed regardless of the lap-pattern ambiguity."
   ],
-  "suggestedChange": "Thu 3 Dec: 45min indoor bike Z2 changed to a 50min easy run at 138-150bpm, same load (45)."
+  "suggestedChange": "Ask Alberto to confirm whether the 8x12s hill sprints were actually done (lap splits show sustained 5-7min efforts, not short max-effort reps) — if they were skipped again, consider another neuromuscular make-up later this week rather than letting it quietly drop a third time."
 }
