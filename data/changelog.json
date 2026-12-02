@@ -1175,6 +1175,14 @@
   },
   {
     "date": "2026-12-02",
+    "change": "Thu 3 Dec indoor bike 45min Z2 changed to a 50min easy run at 138-150bpm (load unchanged at 45). Wk2 total unchanged at 355.",
+    "reason": "Tue 1 Dec 60min run (load 55) not logged. Wed 2 Dec was done as a 40min indoor ride (load 52, avg HR 151, bike Z3) instead of the 45min run, so the week has 0 run km against a 38km target, with a 2h05 trail on Sat 5 Dec. Weekly load is on track: 92 done against 95 planned through Wed. Readiness green at the limits: HRV 55, RHR 50, sleep 6.3h. Base call was a 45min run (load 40); the +10% bias makes it 50min (load 45).",
+    "affects": [
+      "2026-12-03"
+    ]
+  },
+  {
+    "date": "2026-12-02",
     "change": "Wed 2 Dec easy 45min -> 50min easy + 8x12s hill sprints (40 -> 55). Wk2 355 -> 370.",
     "reason": "Tue run with strides not done. HRV 55, RHR 49, sleep 6.2h (76), TSB +12. Morning 40min bike (load 52, HR 151) absorbed as unplanned. Sprints restore the missed neuromuscular stimulus at minimal fatigue cost; +10% bias on duration.",
     "affects": [
