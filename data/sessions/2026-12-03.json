@@ -1,16 +1,16 @@
 {
   "date": "2026-12-03",
   "type": "easy",
-  "title": "Indoor bike 45min Z2",
-  "terrain": "Indoor trainer",
+  "title": "Easy run 50min",
+  "terrain": "Flat or rolling, outdoor",
   "estimatedLoad": 45,
   "steps": [
     {
       "kind": "work",
-      "duration": "45m",
-      "target": "Z2, 134-147bpm (bike zones)"
+      "duration": "50m",
+      "target": "Z1-Z2, 138-150bpm"
     }
   ],
-  "coachNotes": "EXECUTION: Added bike day. 45min at 134-147bpm, cadence 85-95. Hilly run of 40min at 138-150bpm is an equal swap. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: \nWHY: Aerobic load without impact.",
-  "icuWorkoutText": "- 45m 134-147bpm"
+  "coachNotes": "EXECUTION: 50min at 138-150bpm, conversational. Hard ceiling 150: walk 1min if it goes over. No strides.\nGYM: none.\nFUEL: normal.\nGARMIN: HR alert at 150.\nSTOP RULE: HRV under 55 or RHR 52+ tomorrow morning = cut to 30min; knee/ITB niggle = walk home.\nWHY: 0 run km this week (Tue run missed, Wed done on the bike): the legs need a run before Saturday's 2h05 trail.",
+  "icuWorkoutText": "- 50m 138-150bpm"
 }
