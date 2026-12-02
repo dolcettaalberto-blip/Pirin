@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-01",
-  "generatedAt": "2026-12-01T07:13:54.231Z",
-  "headline": "GREEN: HRV 61, today 60min easy (140-150bpm) + 6x20s strides",
-  "summary": "Readiness is green. HRV is 61, up from 56 yesterday, RHR is 49 and sleep was 6.3h (score 78). HRV has now been at 55 or above for 2 days, after four mornings under 55 from 26 to 29 Nov (43, 48, 47, 42). Monday was a planned rest day, but you rode 40min indoors at 22:26 (load 40, avg 141bpm, inside bike Z2 134-147, RPE 3, feel Good). That is welcome extra load with no impact, and the CTL line was already running about 1 point under plan. CTL is 45.5 and ATL 30.4, so TSB is about +15. You are fresh, so no cut is needed. Updated 11:35: today goes up to 60min (load 55): 50min at 140-150bpm, then 6x 20s strides with 70s jog, +10% bias on a green day, then easy 45min Wed and the 45min bike on Thu.",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T06:02:54.009Z",
+  "headline": "GREEN, but today's bike drifted into Z3 and it replaced the run: Thursday changes from bike to run",
+  "summary": "Today's session was a 45min easy run at 138-150bpm (load 40). You did a 40min indoor ride instead: load 52, avg HR 151, max 170, RPE 3, feel 2 (Good). On the bike, 151 is Z3 (148-157). The bike Z2 ceiling is 147, so this was a steady ride rather than an easy one. That's the usual drift. Load-wise it covers today: 52 against 40 planned. Readiness was green, just barely: HRV 55 (61 yesterday), RHR 50, sleep 6.3h (score 76). Tuesday's 60min run with strides (load 55) isn't logged. With Monday night's 40min ride (load 40), the week stands at 92 load against 95 planned through today, so load is on track. Running is not: 0 run km so far against a 38km week. Thursday was set as a second bike day. That would leave only Friday's 50min run before Saturday's 2h05 trail. Thursday is now a 50min easy run at 138-150bpm.",
   "flags": [
-    "Easy-run drift: the 27 Nov treadmill run averaged 158bpm and the 28 Nov run averaged 156bpm, both over the cap. Today the ceiling is 150. If you go over, walk 1min.",
-    "Late-evening sessions eat into sleep, which is usually your limiter: the 22:26 ride was followed by 6.3h. Put bike sessions earlier when you can."
+    "Bike averaged 151bpm, Z3 by bike zones (Z2 is 134-147): keep spin days under 147.",
+    "Tue 1 Dec 60min run + strides not logged: 0 run km so far this week.",
+    "HRV 55 and RHR 50 are right at the green limits: if tomorrow's HRV drops below 55 or RHR reaches 52, cut Thursday to 30min."
   ],
-  "suggestedChange": null
+  "suggestedChange": "Thu 3 Dec: 45min indoor bike Z2 changed to a 50min easy run at 138-150bpm, same load (45)."
 }
