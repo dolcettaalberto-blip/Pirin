@@ -1,15 +1,36 @@
 {
   "date": "2026-12-02",
   "type": "easy",
-  "title": "Easy 45min",
-  "estimatedLoad": 40,
+  "title": "Easy 50min + hill sprints",
+  "estimatedLoad": 55,
   "steps": [
     {
       "kind": "work",
-      "duration": "45m",
-      "target": "Z1-Z2, 138-150bpm"
+      "duration": "40m",
+      "target": "Z2, 138-150bpm, finish at the foot of a steep hill (8-10%)"
+    },
+    {
+      "kind": "repeat",
+      "count": 8,
+      "steps": [
+        {
+          "kind": "work",
+          "duration": "12s",
+          "target": "hill sprint, max effort uphill, tall posture, drive knees"
+        },
+        {
+          "kind": "recover",
+          "duration": "2m",
+          "target": "walk down, full recovery"
+        }
+      ]
+    },
+    {
+      "kind": "cooldown",
+      "duration": "5m",
+      "target": "easy jog 125-140bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 45min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 45m 138-150bpm"
+  "coachNotes": "EXECUTION: 40min at 138-150bpm, then 8x 12s hill sprints (max effort, steep 8-10% hill) with 2min walk-down full recovery, 5min easy jog out. ~62min total. icu load ~55, Garmin TL target ~70-90.\nWHY: Tue run + strides skipped, this replaces the neuromuscular hit. HRV 55, RHR 49, TSB +12. Morning bike 40min (load 52, HR 151) already did the cardio work, so no threshold today: sprints are for power and leg stiffness, not HR. Short reps + full recovery = near-zero fatigue cost before Sat 2h05 trail.\nGYM: none.\nFUEL: normal.\nSTOP RULE: legs flat after the bike = skip sprints, run 45min easy. Any calf/hamstring tightness = stop sprints.",
+  "icuWorkoutText": "- 40m 138-150bpm\n\nHill sprints 8x\n- 12s Z5\n- 2m Z1\n\n- 5m 125-140bpm"
 }

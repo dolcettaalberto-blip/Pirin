@@ -1172,5 +1172,13 @@
     "affects": [
       "2026-12-01"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "change": "Wed 2 Dec easy 45min -> 50min easy + 8x12s hill sprints (40 -> 55). Wk2 355 -> 370.",
+    "reason": "Tue run with strides not done. HRV 55, RHR 49, sleep 6.2h (76), TSB +12. Morning 40min bike (load 52, HR 151) absorbed as unplanned. Sprints restore the missed neuromuscular stimulus at minimal fatigue cost; +10% bias on duration.",
+    "affects": [
+      "2026-12-02"
+    ]
   }
 ]
