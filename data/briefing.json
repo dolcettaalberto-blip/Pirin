@@ -1,8 +1,11 @@
 {
-  "date": "2026-12-02",
-  "generatedAt": "2026-12-02T21:33:50.008Z",
-  "headline": "Session done — sprints skipped, easy aerobic work banked instead",
-  "summary": "Today was the AM bike (40min, load 52, HR 151) + PM \"easy + hill sprints\" run, but the run came in as a straight 46min continuous effort at 153bpm avg (Z3, above the 138-150 target) with no visible sprint/recovery structure in the interval summary — RPE 3, feel 2 (Good), no pain flagged. That's closer to a steady moderate run than the prescribed 40min Z2 + 8x12s hill sprints + cooldown; either the sprints didn't happen or weren't logged distinctly, and HR ran hot for an \"easy\" day on top of a 52-load bike earlier. Combined load today is 83 (31 run + 52 bike) against a 55 nominal for the run alone — total day load is fine for TSB (ATL 37.4 vs CTL 46.3, still comfortably green territory), but the aerobic/easy intent of the day didn't match execution on pace discipline. Nothing here threatens CTL ramp (ramp rate -0.67, well under the 6/wk guardrail).</summary>\n<parameter name=\"flags\">[\"No sprint intervals visible in today's run data — confirm with Alberto whether they were done but not captured, or skipped per the stop-rule (legs flat after the bike).\", \"Grey-zone watch: this is the third week-2 session where a prescribed structured session (strides Tue, hill sprints today) landed as a plain continuous run instead — worth naming the pattern if it continues into week 3.\"]",
-  "flags": [],
-  "suggestedChange": "If sprints were genuinely skipped, consider whether to reschedule a short neuromuscular stimulus later this week rather than letting it quietly drop a second time — Alberto to confirm."
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T05:32:15.946Z",
+  "headline": "GREEN — easy 50min run, hold 138-150bpm",
+  "summary": "Readiness is solid: HRV 56, RHR 50, sleep 6.25h, and ramp rate is flat (-0.65). Today's prescribed 50min easy run at 138-150bpm is a straightforward green-light session — nothing in the numbers calls for a cut. This is the make-up run for a week that's still sitting at 0 run km (Tue missed, Wed done on the bike), with Saturday's 2h05 trail looming, so getting this one in matters.",
+  "flags": [
+    "Grey-zone drift watch: this week has already seen two plan swaps (Tue run → missed, Wed run → bike, then back to a run) and two straight days of +10% bias upgrades on easy sessions. Worth tracking whether hard/quality sessions keep getting displaced while easy volume creeps up.",
+    "RHR 50 is right at the GREEN/AMBER boundary (AMBER trigger is baseline+4; recent baseline running 47-49) — not a concern today but worth a glance tomorrow if it ticks higher alongside a HRV dip."
+  ],
+  "suggestedChange": "None needed today — run as prescribed. If Tue's missed run becomes a pattern, consider flagging it explicitly in the next changelog entry rather than absorbing it silently into Wednesday upgrades."
 }
