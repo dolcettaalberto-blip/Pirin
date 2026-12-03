@@ -1,11 +1,11 @@
 {
   "date": "2026-12-03",
-  "generatedAt": "2026-12-03T05:32:15.946Z",
-  "headline": "GREEN — easy 50min run, hold 138-150bpm",
-  "summary": "Readiness is solid: HRV 56, RHR 50, sleep 6.25h, and ramp rate is flat (-0.65). Today's prescribed 50min easy run at 138-150bpm is a straightforward green-light session — nothing in the numbers calls for a cut. This is the make-up run for a week that's still sitting at 0 run km (Tue missed, Wed done on the bike), with Saturday's 2h05 trail looming, so getting this one in matters.",
+  "generatedAt": "2026-12-03T10:12:32.149Z",
+  "headline": "Not today's prescribed run — another bike swap logged instead",
+  "summary": "Today's plan called for a 50min outdoor run at 138-150bpm specifically to get run-legs back before Saturday's 2h05 trail — zero run km has been logged this week (Tue missed, Wed done on the bike). Instead, this morning's activity is a 30min indoor ride at 137bpm avg, RPE 2, feel 3 (Normal). That's a repeat of the Wed 2 Dec pattern: easy/aerobic intent delivered, but on the bike again, not on feet. Wellness is fine to run — HRV 56, RHR 48, sleep 6.25h, all green — so this wasn't a readiness call, it looks like a scheduling/execution gap. If the outdoor run doesn't happen later today, the week heads into Saturday's long trail with still 0 running km logged.",
   "flags": [
-    "Grey-zone drift watch: this week has already seen two plan swaps (Tue run → missed, Wed run → bike, then back to a run) and two straight days of +10% bias upgrades on easy sessions. Worth tracking whether hard/quality sessions keep getting displaced while easy volume creeps up.",
-    "RHR 50 is right at the GREEN/AMBER boundary (AMBER trigger is baseline+4; recent baseline running 47-49) — not a concern today but worth a glance tomorrow if it ticks higher alongside a HRV dip."
+    "Grey-zone drift: three sessions in a row (Wed 2 Dec, and now today) where the prescribed run got swapped for a bike session of similar HR/load — worth naming explicitly before it becomes the default pattern.",
+    "No pain/ITB signal to report since no run happened yet today."
   ],
-  "suggestedChange": "None needed today — run as prescribed. If Tue's missed run becomes a pattern, consider flagging it explicitly in the next changelog entry rather than absorbing it silently into Wednesday upgrades."
+  "suggestedChange": "If Alberto still wants the run-before-Saturday stimulus, propose fitting the 50min easy run in later today or swapping it to tomorrow — otherwise Saturday's 2h05 trail goes in cold on a 0km running week."
 }
