@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-03",
-  "generatedAt": "2026-12-03T10:12:32.149Z",
-  "headline": "Not today's prescribed run — another bike swap logged instead",
-  "summary": "Today's plan called for a 50min outdoor run at 138-150bpm specifically to get run-legs back before Saturday's 2h05 trail — zero run km has been logged this week (Tue missed, Wed done on the bike). Instead, this morning's activity is a 30min indoor ride at 137bpm avg, RPE 2, feel 3 (Normal). That's a repeat of the Wed 2 Dec pattern: easy/aerobic intent delivered, but on the bike again, not on feet. Wellness is fine to run — HRV 56, RHR 48, sleep 6.25h, all green — so this wasn't a readiness call, it looks like a scheduling/execution gap. If the outdoor run doesn't happen later today, the week heads into Saturday's long trail with still 0 running km logged.",
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T08:01:05.272Z",
+  "headline": "AMBER: today cut to 30min easy with no strides, and Saturday's trail cut to 1h45",
+  "summary": "Today is AMBER. HRV is 47, below the 55 line and down from 56 yesterday. That 9-point drop is under the 10-point trigger, but HRV under 55 is enough on its own. RHR is 50 and sleep was 6.2h (score 77), so this isn't red. Sleep has been between 6.2h and 6.3h for 5 nights in a row, which points to sleep debt rather than load, as usual. Today becomes a 30min flat run at 135-148bpm with no strides (load 45 -> 27). Saturday's 2h05 trail becomes 1h45 with about 650m D+ (load 125 -> 105). This week you've logged 149 load against 155 planned through Thursday, so total load is on track. Running is the gap: 5.1km against a 38km week target. Tuesday's run wasn't logged. Wednesday's run averaged 153bpm, above the 150 cap, though the hill sprints account for part of that. Thursday's 50min run was replaced by a 30min ride (load 26, avg HR 137). Saturday is now the run that matters this week, so protect it by sleeping well tonight.",
   "flags": [
-    "Grey-zone drift: three sessions in a row (Wed 2 Dec, and now today) where the prescribed run got swapped for a bike session of similar HR/load — worth naming explicitly before it becomes the default pattern.",
-    "No pain/ITB signal to report since no run happened yet today."
+    "Run volume: 5.1km logged this week against a 38km target. Thursday's run was swapped for a ride again, so easy runs are still being under-delivered.",
+    "Sleep has been between 6.2h and 6.3h for 5 straight nights, and HRV has gone from 61 on Tuesday to 47 today. Sleep is the limiter, not load.",
+    "Wednesday's run averaged 153bpm against a 150 cap (sprints included). Saturday's ceiling is 152: hike to stay under it."
   ],
-  "suggestedChange": "If Alberto still wants the run-before-Saturday stimulus, propose fitting the 50min easy run in later today or swapping it to tomorrow — otherwise Saturday's 2h05 trail goes in cold on a 0km running week."
+  "suggestedChange": "Today: 50min easy with 4 strides (load 45) -> 30min easy at 135-148bpm with no strides (27). Saturday: 2h05 trail (125) -> 1h45 trail with ~650m D+ (105). Week 2 total: 370 -> 332."
 }

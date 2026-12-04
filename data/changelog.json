@@ -1188,5 +1188,14 @@
     "affects": [
       "2026-12-02"
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "change": "Fri 4 Dec: 50min easy with 4 strides (load 45) -> 30min easy at 135-148bpm with no strides (27). Sat 5 Dec: 2h05 trail (125) -> 1h45 trail with ~650m D+ (105). Wk2 total 370 -> 332.",
+    "reason": "Amber: HRV 47 (56 yesterday, under the 55 line), RHR 50, sleep 6.2h, the 5th night in a row of 6.2-6.3h. Not red: HRV is above 45 and RHR is below 53. Week load is on track (149 done vs 155 planned through Thu), but only 5.1km of running has been logged against 38km. Thu's run became a 30min ride (load 26). Base calls were 30min (load 25) for Fri and 1h35 (load 95) for Sat. The +10% bias gives 27 and 105.",
+    "affects": [
+      "2026-12-04",
+      "2026-12-05"
+    ]
   }
 ]
