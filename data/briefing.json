@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-04",
-  "generatedAt": "2026-12-04T08:01:05.272Z",
-  "headline": "AMBER: today cut to 30min easy with no strides, and Saturday's trail cut to 1h45",
-  "summary": "Today is AMBER. HRV is 47, below the 55 line and down from 56 yesterday. That 9-point drop is under the 10-point trigger, but HRV under 55 is enough on its own. RHR is 50 and sleep was 6.2h (score 77), so this isn't red. Sleep has been between 6.2h and 6.3h for 5 nights in a row, which points to sleep debt rather than load, as usual. Today becomes a 30min flat run at 135-148bpm with no strides (load 45 -> 27). Saturday's 2h05 trail becomes 1h45 with about 650m D+ (load 125 -> 105). This week you've logged 149 load against 155 planned through Thursday, so total load is on track. Running is the gap: 5.1km against a 38km week target. Tuesday's run wasn't logged. Wednesday's run averaged 153bpm, above the 150 cap, though the hill sprints account for part of that. Thursday's 50min run was replaced by a 30min ride (load 26, avg HR 137). Saturday is now the run that matters this week, so protect it by sleeping well tonight.",
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T17:24:57.807Z",
+  "headline": "Short delivery: 45 of 105min. Still amber with HRV 51, so tomorrow's bike drops to 33min",
+  "summary": "Today's grade: the plan was a 1h45 trail at 138-152bpm with ~650m D+ (load 105). You logged 45min, 6.7km and 272m D+ in Brendola (load 46). That is 43% of the time and 42% of the climbing. The work you did was controlled: average HR 151 sits inside the band, RPE 3, feel 2 (Good). But HR peaked at 178, well past the 152 ceiling, so the climbs went into Z4 when you should have been hiking them.\n\nReadiness this morning: HRV 51, up from 47 yesterday. That is still under 55, so the call is amber. RHR is 48 and sleep was 7.4h (score 82), your best night in a week. TSB is about +12 (CTL 44.8, ATL 33.1).\n\nWeek so far: 195 of the 332 planned load, all of it unplanned bike sessions plus two runs, and 11.8 of 38 running km. Friday's 30min easy run was not logged. This is a casual block, so there is no make-up. Amber still means a shorter Sunday. Tomorrow's ride goes from 45 to 33min at Z2 bike HR (134-147bpm). Week 3 stays as planned.",
   "flags": [
-    "Run volume: 5.1km logged this week against a 38km target. Thursday's run was swapped for a ride again, so easy runs are still being under-delivered.",
-    "Sleep has been between 6.2h and 6.3h for 5 straight nights, and HRV has gone from 61 on Tuesday to 47 today. Sleep is the limiter, not load.",
-    "Wednesday's run averaged 153bpm against a 150 cap (sprints included). Saturday's ceiling is 152: hike to stay under it."
+    "Under-delivered easy volume again: 11.8 of 38 running km this week, the long run was cut to 45min, and Friday's run is missing.",
+    "HR reached 178 today against a 152 ceiling. Hike the steep grades before HR passes 152.",
+    "Second amber morning in a row (HRV 47, then 51). The 7.4h sleep helped. Repeat it tonight."
   ],
-  "suggestedChange": "Today: 50min easy with 4 strides (load 45) -> 30min easy at 135-148bpm with no strides (27). Saturday: 2h05 trail (125) -> 1h45 trail with ~650m D+ (105). Week 2 total: 370 -> 332."
+  "suggestedChange": "Sun 6 Dec indoor bike cut from 45min to 33min Z2 at 134-147bpm (load 45 -> 33) because readiness is amber."
 }

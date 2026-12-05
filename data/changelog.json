@@ -1197,5 +1197,13 @@
       "2026-12-04",
       "2026-12-05"
     ]
+  },
+  {
+    "date": "2026-12-05",
+    "change": "Sun 6 Dec indoor bike 45min Z2 -> 33min Z2 at 134-147bpm, with a 30min flat run at 135-148bpm as an equal swap (load 45 -> 33). Wk2 332 -> 320.",
+    "reason": "Amber: HRV 51 (47 Fri), under the 55 line. RHR 48, sleep 7.4h. Sat 5 Dec long run under-delivered: 45min, 272m D+, load 46 vs 1h45, ~650m D+, load 105 planned. Avg HR 151, max 178. Week: 195 load done vs 332 planned, Fri run not logged. Casual block, no make-up. Base call was 30min (load 30); the +10% bias gives 33min (load 33).",
+    "affects": [
+      "2026-12-06"
+    ]
   }
 ]

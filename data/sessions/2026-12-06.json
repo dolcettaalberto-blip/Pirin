@@ -1,16 +1,16 @@
 {
   "date": "2026-12-06",
   "type": "easy",
-  "title": "Indoor bike 45min Z2",
+  "title": "Indoor bike 33min Z2 (amber)",
   "terrain": "Indoor trainer",
-  "estimatedLoad": 45,
+  "estimatedLoad": 33,
   "steps": [
     {
       "kind": "work",
-      "duration": "45m",
+      "duration": "33m",
       "target": "Z2, 134-147bpm (bike zones)"
     }
   ],
-  "coachNotes": "EXECUTION: 45min at 134-147bpm, cadence 85-95. Hilly run of 40min at 138-150bpm is an equal swap. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: \nWHY: Aerobic load without impact.",
-  "icuWorkoutText": "- 45m 134-147bpm"
+  "coachNotes": "EXECUTION: 33min at 134-147bpm, cadence 85-95, steady. No surges. If there is no bike in Brendola, a 30min flat run at 135-148bpm is an equal swap.\nGYM: none.\nFUEL: normal. In bed by 22:30.\nGARMIN: HR alert at 147.\nSTOP RULE: HR over 147 at easy power, or heavy legs = drop to Z1 and stop at 20min.\nWHY: amber, HRV 51 (47 yesterday). This keeps some aerobic load with no impact.",
+  "icuWorkoutText": "- 33m 134-147bpm"
 }
