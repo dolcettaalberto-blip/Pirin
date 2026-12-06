@@ -1,12 +1,8 @@
 {
-  "date": "2026-12-05",
-  "generatedAt": "2026-12-05T17:24:57.807Z",
-  "headline": "Short delivery: 45 of 105min. Still amber with HRV 51, so tomorrow's bike drops to 33min",
-  "summary": "Today's grade: the plan was a 1h45 trail at 138-152bpm with ~650m D+ (load 105). You logged 45min, 6.7km and 272m D+ in Brendola (load 46). That is 43% of the time and 42% of the climbing. The work you did was controlled: average HR 151 sits inside the band, RPE 3, feel 2 (Good). But HR peaked at 178, well past the 152 ceiling, so the climbs went into Z4 when you should have been hiking them.\n\nReadiness this morning: HRV 51, up from 47 yesterday. That is still under 55, so the call is amber. RHR is 48 and sleep was 7.4h (score 82), your best night in a week. TSB is about +12 (CTL 44.8, ATL 33.1).\n\nWeek so far: 195 of the 332 planned load, all of it unplanned bike sessions plus two runs, and 11.8 of 38 running km. Friday's 30min easy run was not logged. This is a casual block, so there is no make-up. Amber still means a shorter Sunday. Tomorrow's ride goes from 45 to 33min at Z2 bike HR (134-147bpm). Week 3 stays as planned.",
-  "flags": [
-    "Under-delivered easy volume again: 11.8 of 38 running km this week, the long run was cut to 45min, and Friday's run is missing.",
-    "HR reached 178 today against a 152 ceiling. Hike the steep grades before HR passes 152.",
-    "Second amber morning in a row (HRV 47, then 51). The 7.4h sleep helped. Repeat it tonight."
-  ],
-  "suggestedChange": "Sun 6 Dec indoor bike cut from 45min to 33min Z2 at 134-147bpm (load 45 -> 33) because readiness is amber."
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T09:05:34.919Z",
+  "headline": "Unplanned 95-min trail happened instead of the bike — graded against nothing prescribed, but flag the pattern",
+  "summary": "Today wasn't the 33min Z2 spin — Alberto logged a 95min Grezzana trail run instead (15.6km, 543m D+, avg HR 157/max 178, RPE 5, feel 1-Strong). That's well above Z2: HR zone split shows only 16min in zone 1-2 and over 35min in zone 3-4, with surges up to 171-173bpm per the interval summary, on a morning the plan explicitly called for no-impact aerobic load because HRV was amber (51, 47 the day before). No knee or pain issues reported. Legs clearly responded well (feel 1, strong HRR context), but this is now the second week running where prescribed easy/bike days get skipped or upgraded while nothing closely resembles the written plan — Tue strides not done, Wed became a ride, Fri cut, Sat long run under-delivered, and now Sun's deliberately conservative amber-day swap turned into the week's biggest effort. Today's load (109) alone would have blown the week's easy-day budget by more than 3x. Ramp rate is still negative (-0.39) so there's no immediate CTL-guardrail breach, but the consistent swap of hard-feeling unplanned sessions for prescribed recovery days is a real compliance drift, not a one-off.</summary>\n<parameter name=\"flags\">[\"Grey-zone drift: amber-day instruction was explicitly 'no surges, no impact' — instead got a 95min trail with multiple intervals over 160bpm and RPE 5. Worth naming directly with Alberto rather than just absorbing again.\", \"No knee/ITB issue flagged in this session, so no descent-walk trigger, but check in directly since protocol treats any pain as a hard stop.\"]",
+  "flags": [],
+  "suggestedChange": "Propose treating today's session as the week's long run (it already exceeds Sat's), and skip the weekend trail accordingly to protect ramp rate — but confirm with Alberto whether this was a planned swap communicated late or a true deviation, since the pattern of overriding amber calls with harder-than-prescribed sessions needs addressing before it becomes the default."
 }
