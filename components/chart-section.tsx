@@ -45,6 +45,10 @@ function LegendSwatch({ color, dash, label }: { color: string; dash?: string; la
 const ctlToday = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
+const C_PLAN = "#c3c2b7";
+const C_ACTUAL = "#3987e5";
+const C_PROJ = "#fab219";
+
 const RANGES: { label: string; days: number | null }[] = [
   { label: "1M", days: 30 },
   { label: "3M", days: 91 },
@@ -62,6 +66,9 @@ function CtlChart({ data, raceDate }: { data: CtlChartPoint[]; raceDate: string 
   const visible = data.slice(start, end + 1);
   const step = Math.max(1, Math.round(visible.length / 6));
   const ticks = visible.filter((_, i) => i % step === 0).map((p) => p.date);
+  const vals = visible.flatMap((p) => [p.plan, p.actual, p.projected]).filter((v): v is number => v != null);
+  const yMin = vals.length ? Math.floor(Math.min(...vals) - 1) : 0;
+  const yMax = vals.length ? Math.ceil(Math.max(...vals) + 1) : 50;
   const markerPoint = data.find((p) => p.date === marker);
 
   const clamp = (s: number, e: number): [number, number] => {
@@ -104,6 +111,11 @@ function CtlChart({ data, raceDate }: { data: CtlChartPoint[]; raceDate: string 
         <button className={btn} onClick={() => zoom(0.5)} aria-label="Zoom in">+</button>
         <button className={btn} onClick={() => zoom(2)} aria-label="Zoom out">−</button>
       </div>
+      <div className="flex gap-4 flex-wrap mb-2">
+        <LegendSwatch color={C_PLAN} label="Original plan" />
+        <LegendSwatch color={C_ACTUAL} label="Actual" />
+        <LegendSwatch color={C_PROJ} label="Projected" />
+      </div>
       <p className="text-[12px] text-ink-2 mb-1 min-h-[18px]">
         {markerPoint
           ? `${shortDate(marker)}${marker === today ? " (today)" : ""} — ` +
@@ -134,8 +146,10 @@ function CtlChart({ data, raceDate }: { data: CtlChartPoint[]; raceDate: string 
               tickLine={false}
             />
             <YAxis
-              domain={[20, 50]}
+              domain={[yMin, yMax]}
               allowDataOverflow
+              tickCount={6}
+              allowDecimals={false}
               tick={{ fill: "var(--muted)", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
@@ -158,9 +172,9 @@ function CtlChart({ data, raceDate }: { data: CtlChartPoint[]; raceDate: string 
               strokeWidth={1}
               label={{ value: marker === today ? "TODAY" : shortDate(marker), position: "insideTopLeft", fill: "var(--ink)", fontSize: 10 }}
             />
-            <Line type="monotone" dataKey="plan" name="Original plan" stroke="var(--accent)" strokeWidth={1.25} dot={false} isAnimationActive={false} />
-            <Line type="monotone" dataKey="actual" name="Actual" stroke="var(--accent)" strokeWidth={1.25} dot={false} isAnimationActive={false} />
-            <Line type="monotone" dataKey="projected" name="Projected" stroke="var(--accent)" strokeWidth={1.25} dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="plan" name="Original plan" stroke={C_PLAN} strokeWidth={1.25} dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="actual" name="Actual" stroke={C_ACTUAL} strokeWidth={1.25} dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="projected" name="Projected" stroke={C_PROJ} strokeWidth={1.25} dot={false} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
