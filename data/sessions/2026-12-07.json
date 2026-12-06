@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "type": "recovery",
+  "title": "Recovery run 33min",
+  "terrain": "Flat, road or park",
+  "estimatedLoad": 30,
+  "steps": [
+    {
+      "kind": "work",
+      "duration": "33m",
+      "target": "Z1-Z2, 130-145bpm"
+    }
+  ],
+  "coachNotes": "EXECUTION: 33min flat at 130-145bpm, cadence 168+. Walk any rise that pushes HR over 145. This is a flush, not training.\nGYM: none.\nFUEL: normal. In bed by 22:30.\nGARMIN: HR alert at 145. Expect icu load ~30, Garmin TL 30-45.\nSTOP RULE: HRV under 45 or RHR 52+ this morning = full rest, no swap. Heavy legs after 10min = walk home.\nWHY: Sunday was 156 load (94min trail at avg HR 157 + 2h hike) vs 33 planned. Feel 1 (Strong), RHR 47, so no red flag, but the trail run sat 5bpm over its 152 cap. A short easy run is your best restorative session, and the week ran 27km against 38.",
+  "icuWorkoutText": "- 33m 130-145bpm"
+}

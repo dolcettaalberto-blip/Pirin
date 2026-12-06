@@ -1205,5 +1205,13 @@
     "affects": [
       "2026-12-06"
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "change": "Mon 7 Dec rest -> 33min recovery run at 130-145bpm (load 0 -> 30). Wk3 total 355 -> 385, runKm 42 -> 47.",
+    "reason": "Sun 6 Dec: 94min trail, 15.6km, 543m D+, load 109, avg HR 157 (cap 152), RPE 5, feel 1 (Strong), plus 2h hike (load 47). Day total 156 vs 33 planned. Wk2 actual 351 vs 320 revised, but only 27.4 run km vs 38. HRV 49 (amber), RHR 47, sleep 7.0h, TSB +3 for Mon. Short easy run is Alberto's stated restorative default. Base call 30min (load 27); +10% bias gives 33min (load 30). Gate: HRV <45 or RHR 52+ = rest.",
+    "affects": [
+      "2026-12-07"
+    ]
   }
 ]

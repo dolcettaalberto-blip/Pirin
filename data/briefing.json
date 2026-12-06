@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-06",
-  "generatedAt": "2026-12-06T20:22:37.922Z",
-  "headline": "Big unplanned day banked — stand down from today's bike, call it a rest day",
-  "summary": "This was supposed to be a quiet amber recovery Sunday: 33min Z2 on the trainer. Instead Alberto logged a 94min trail run (15.6km, 543m D+, RPE 5) plus a 2h-ish hike (9.2km, 388m D+) — a combined load of 156 against 33 planned, by far the biggest day of the block. The trail run hit real work: HR averaged 157 (zone 4 territory on a 175 LTHR), with repeated intervals at 150-173bpm, and feel was \"Strong\" (1/5) — a genuinely positive signal, not fatigue. That's on top of a week that's been quietly underdelivering the prescribed plan: Tue strides missed, Wed run swapped for a bike, Thu missed entirely, and Sat's \"1h45 trail\" came in as just 45min/272m D+ before today's outsized trail+hike combo — so the run-km target has been consistently traded for bike/hike volume and then blown out today. ATL jumped from 33 to 49 in one day and ramp flipped positive (+0.7) after a week of negative ramp, so CTL is catching up to the plan line but on the back of one chunky, unplanned day rather than steady build. No knee or pain signals reported. Given the load already banked today, there is no case for still doing the prescribed Z2 bike — it would just stack on tired legs for no aerobic benefit. Treat today as done; let the legs recover, and look at tomorrow's \"Easy 55min\" and Tue/Wed sessions this week with fresh eyes given today's volume and the week's run-km shortfall.",
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-06T20:40:00.000Z",
+  "headline": "Rest day becomes a 33min flush run, HR cap 145",
+  "summary": "Sunday landed 156 load (94min trail at avg HR 157 plus a 2h hike) against 33 planned. Feel was Strong and RHR 47, so this is fitness banked, not damage. HRV 49 stays amber. Week 2 closed at 351 load vs 320 planned but only 27.4 run km vs 38: the volume came from bike, hike and one big day. Today is 33min flat at 130-145bpm to flush the legs. Check HRV first: under 45 or RHR 52+ means full rest.",
   "flags": [
-    "RPE 5 with HR in zone 4 for extended intervals on the trail run — solid work, not a gentle recovery jog, despite feel being Strong.",
-    "Grey-zone drift: prescribed run sessions keep getting swapped for bike/hike and underdelivered on weekdays, with load then overshooting on unplanned weekend days — worth watching so run-specific fitness isn't falling behind CTL."
+    "Grey-zone drift: easy days skipped or swapped, then one oversized day. Sunday's run sat 5bpm over its 152 cap.",
+    "Tue-Thu (50/40/45) must stay genuinely easy so Saturday's 2h05 trail (125) lands on fresh legs."
   ],
-  "suggestedChange": "Skip today's 33min Z2 bike — it's already a big day done. Consider softening Mon 8 Dec's \"Easy 55min\" to a shorter shakeout or rest, and revisit whether the week-3 Tue/Wed sessions need adjusting to let this load absorb before building further."
+  "suggestedChange": "Applied: Mon rest -> 33min recovery run (load 30)."
 }
