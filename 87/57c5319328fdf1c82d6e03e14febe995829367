@@ -1,0 +1,25 @@
+data/briefing.json
+  s_b8075318eed227::t_c98912d824d0f7 2-5,7-8,10
+data/changelog.json
+  s_b8075318eed227::t_5f2aaee92127b9 1208-1215
+data/current-plan.json
+  s_b8075318eed227::t_b57e1a8968db32 51,54
+data/sessions/2026-12-07.json
+  s_b8075318eed227::t_f3fb4d7d1b2bd1 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8757c5319328fdf1c82d6e03e14febe995829367",
+  "prompts": {},
+  "sessions": {
+    "s_b8075318eed227": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e839143e-b7f5-4758-982c-2a582b7e5425",
+        "model": "unknown"
+      },
+      "human_author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
