@@ -1,0 +1,19 @@
+components/chart-section.tsx
+  s_92e87bc81b62f0::t_04c74356a2aab1 48-51,69-71,114-118,149,151-152,175-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c16f28c6b194bb0ce7bc98dc15656e5ce74f6dde",
+  "prompts": {},
+  "sessions": {
+    "s_92e87bc81b62f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44967f0b-adc6-40b3-9431-5537f187d277",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
