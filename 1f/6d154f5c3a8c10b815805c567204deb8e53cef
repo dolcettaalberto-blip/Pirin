@@ -1,0 +1,26 @@
+.github/scripts/feel.mjs
+  s_c72b1cfa7d79ae::t_a0e972ff061c0d 1-36
+.github/scripts/daily-coach.mjs
+  s_c72b1cfa7d79ae::t_f0f23f88b611d7 8,92
+.github/scripts/morning-briefing.mjs
+  s_c72b1cfa7d79ae::t_f0f23f88b611d7 9,93,97-98,121
+  s_c72b1cfa7d79ae::t_db5e2c06718ece 58
+.github/scripts/coach-context.md
+  s_c72b1cfa7d79ae::t_020e52ea303e71 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1f6d154f5c3a8c10b815805c567204deb8e53cef",
+  "prompts": {},
+  "sessions": {
+    "s_c72b1cfa7d79ae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2aafdbf-5a3c-4576-b384-d95f92945d34",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
