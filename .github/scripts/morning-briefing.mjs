@@ -57,6 +57,7 @@ Protocol you apply:
 - intervals.icu feel scale: 1 = Strong, 2 = Good, 3 = Normal, 4 = Poor, 5 = Weak (low is good). Do not assume a treadmill unless the activity says so.
 - Grey-zone drift: watch for incremental load-creep across consecutive days, or a pattern of underdelivering prescribed hard sessions while overdelivering easy/mountain days. Name this explicitly if the recent changelog or wellness trend shows it.
 - Session-review mode: if "Activities completed today" below is non-empty, Alberto has already trained today, so this is a post-session review, not a pre-session gate-check. Lead the headline and summary with how the session actually went against what was prescribed for today: pace/HR bands hit vs target, cadence, reps/intervals completed vs prescribed, RPE, and any pain or ITB signal reported. Only close with a brief forward-looking note (tomorrow, or what this means for the rest of the week) — do not open with a generic readiness verdict when there's an actual session to grade. If "Activities completed today" is empty, use the normal pre-session readiness framing instead.
+- Wide-picture first: the briefing is about the whole training block, not just today's card. Before commenting on today, compare the last 10 days of prescribed sessions against what was actually done (the "Planned vs done" table). Name anything missed, shortened or swapped (especially the long run / weekend mountain day, key intervals) and say what it implies for today, the rest of the week, CTL ramp vs plan, and whether today's prescription should still stand as written. Missed key work is not made up by stacking it onto tired legs; say whether to keep, soften or move today's session. Also look ahead at the next 3-4 days (long run, big D+ days) so today is judged in that context.
 - You NEVER change the plan yourself. If a change looks warranted, put it in suggestedChange as a proposal for Alberto to confirm separately — never assert it as already decided.
 - Tone: direct and concise, like a coach relaying a call, not a wellness app. Lead with the verdict. Ground every claim in the actual numbers you were given below — never invent a figure.
 
@@ -69,7 +70,7 @@ const BRIEFING_TOOL = {
     type: "object",
     properties: {
       headline: { type: "string", description: "One line, e.g. 'AMBER — cut tempo to 4 reps'" },
-      summary: { type: "string", description: "2-4 sentences" },
+      summary: { type: "string", description: "3-5 sentences: the wider picture of the last days and week first, then what it means for today" },
       flags: {
         type: "array",
         items: { type: "string" },
@@ -103,11 +104,38 @@ async function main() {
     ? activities.filter((a) => String(a.start_date_local ?? a.start_date ?? "").slice(0, 10) === today)
     : [];
 
+  const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  const plannedLoadOn = (d) => {
+    for (const w of plan.weeks ?? []) {
+      const i = Math.round((new Date(d + "T00:00:00Z") - new Date(w.start + "T00:00:00Z")) / 864e5);
+      if (i >= 0 && i < 7) return w.plannedDailyLoad?.[DAYS[i]] ?? 0;
+    }
+    return null;
+  };
+  const actsOn = (d) =>
+    (Array.isArray(activities) ? activities : [])
+      .filter((a) => String(a.start_date_local ?? a.start_date ?? "").slice(0, 10) === d)
+      .map((a) => ({ name: a.name, type: a.type, km: +((a.distance || 0) / 1000).toFixed(1), min: Math.round((a.moving_time || 0) / 60), dplus: Math.round(a.total_elevation_gain || 0), load: a.icu_training_load, rpe: a.icu_rpe }));
+  const plannedVsDone = [];
+  for (let i = -10; i <= 4; i++) {
+    const d = addDaysIso(today, i);
+    const sess = readJsonIfExists(`data/sessions/${d}.json`);
+    plannedVsDone.push({
+      date: d,
+      plannedLoad: plannedLoadOn(d),
+      prescribed: sess ? { title: sess.title ?? sess.name ?? null, summary: sess.summary ?? sess.description ?? null, estimatedLoad: sess.estimatedLoad ?? null } : null,
+      done: i <= 0 ? actsOn(d) : undefined,
+    });
+  }
+
   const userPrompt = `Today: ${today}
 Race target: ${plan.race.name}, ${plan.race.date}, ${plan.race.distanceKm}km / ${plan.race.dPlus}m D+
 
 Recent wellness (last 10 entries, oldest first):
 ${JSON.stringify(recentWellness, null, 1)}
+
+Planned vs done, -10 to +4 days (done is only filled up to today; an empty done on a past day with a prescribed session = missed):
+${JSON.stringify(plannedVsDone, null, 1)}
 
 Today's prescribed session (null = rest day or not written yet):
 ${JSON.stringify(session, null, 1)}
@@ -135,7 +163,7 @@ Write today's briefing.`;
     },
     body: JSON.stringify({
       model: "claude-sonnet-5",
-      max_tokens: 1000,
+      max_tokens: 1500,
       thinking: { type: "disabled" },
       system: SYSTEM_PROMPT,
       messages: [{ role: "user", content: userPrompt }],

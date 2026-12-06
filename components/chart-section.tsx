@@ -42,50 +42,127 @@ function LegendSwatch({ color, dash, label }: { color: string; dash?: string; la
   );
 }
 
+const ctlToday = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+const RANGES: { label: string; days: number | null }[] = [
+  { label: "1M", days: 30 },
+  { label: "3M", days: 91 },
+  { label: "6M", days: 182 },
+  { label: "All", days: null },
+];
+
 function CtlChart({ data, raceDate }: { data: CtlChartPoint[]; raceDate: string }) {
-  const ticks = data.filter((_, i) => i % 14 === 0).map((p) => p.date);
+  const today = ctlToday();
+  const total = data.length;
+  const [range, setRange] = useState<[number, number]>([0, Math.max(0, total - 1)]);
+  const [marker, setMarker] = useState<string>(today);
+
+  const [start, end] = range;
+  const visible = data.slice(start, end + 1);
+  const step = Math.max(1, Math.round(visible.length / 6));
+  const ticks = visible.filter((_, i) => i % step === 0).map((p) => p.date);
+  const markerPoint = data.find((p) => p.date === marker);
+
+  const clamp = (s: number, e: number): [number, number] => {
+    const len = e - s;
+    if (s < 0) { s = 0; e = Math.min(total - 1, len); }
+    if (e > total - 1) { e = total - 1; s = Math.max(0, e - len); }
+    return [s, e];
+  };
+  const centerIdx = () => {
+    const i = data.findIndex((p) => p.date === today);
+    return i >= 0 ? i : Math.round((start + end) / 2);
+  };
+  const setDays = (days: number | null) => {
+    if (days == null) return setRange([0, total - 1]);
+    const c = centerIdx();
+    setRange(clamp(c - Math.round(days / 2), c + Math.round(days / 2)));
+  };
+  const zoom = (factor: number) => {
+    const len = end - start;
+    const newLen = Math.min(total - 1, Math.max(6, Math.round(len * factor)));
+    const mid = Math.round((start + end) / 2);
+    setRange(clamp(mid - Math.round(newLen / 2), mid + Math.round(newLen / 2)));
+  };
+  const pan = (dir: -1 | 1) => {
+    const shift = Math.max(1, Math.round((end - start) / 3)) * dir;
+    setRange(clamp(start + shift, end + shift));
+  };
+
+  const btn = "px-2.5 py-1 rounded-md bg-surface-2 text-[12px] text-ink-2";
+
   return (
     <>
-      <div className="flex gap-4 flex-wrap mb-2">
-        <LegendSwatch color="var(--muted)" dash="6 4" label="Original plan" />
-        <LegendSwatch color="var(--accent)" label="Actual" />
-        <LegendSwatch color="var(--projected)" dash="2 4" label="Projected" />
+      <div className="flex gap-1.5 flex-wrap items-center mb-2">
+        {RANGES.map((r) => (
+          <button key={r.label} className={btn} onClick={() => setDays(r.days)}>{r.label}</button>
+        ))}
+        <span className="w-2" />
+        <button className={btn} onClick={() => pan(-1)} aria-label="Earlier">←</button>
+        <button className={btn} onClick={() => pan(1)} aria-label="Later">→</button>
+        <button className={btn} onClick={() => zoom(0.5)} aria-label="Zoom in">+</button>
+        <button className={btn} onClick={() => zoom(2)} aria-label="Zoom out">−</button>
       </div>
+      <p className="text-[12px] text-ink-2 mb-1 min-h-[18px]">
+        {markerPoint
+          ? `${shortDate(marker)}${marker === today ? " (today)" : ""} — ` +
+            [
+              markerPoint.plan != null && `plan ${markerPoint.plan.toFixed(1)}`,
+              markerPoint.actual != null && `actual ${markerPoint.actual.toFixed(1)}`,
+              markerPoint.projected != null && `projected ${markerPoint.projected.toFixed(1)}`,
+            ].filter(Boolean).join(" · ")
+          : "Tap the chart to move the marker"}
+      </p>
       <div className="h-[280px] md:h-[460px]">
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -22 }}>
-          <CartesianGrid stroke="var(--grid)" strokeWidth={1} vertical={false} />
-          <XAxis
-            dataKey="date"
-            ticks={ticks}
-            tickFormatter={shortDate}
-            tick={{ fill: "var(--muted)", fontSize: 11 }}
-            axisLine={{ stroke: "var(--grid)" }}
-            tickLine={false}
-          />
-          <YAxis
-            domain={[20, 50]}
-            tick={{ fill: "var(--muted)", fontSize: 11 }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <Tooltip
-            contentStyle={TOOLTIP_STYLE}
-            labelFormatter={(l) => shortDate(String(l))}
-            formatter={(value, name) => [Number(value).toFixed(1), String(name)]}
-          />
-          <ReferenceArea y1={40} y2={44} fill="var(--accent)" fillOpacity={0.08} />
-          <ReferenceLine
-            x={raceDate}
-            stroke="var(--ink-2)"
-            strokeDasharray="3 3"
-            label={{ value: "RACE", position: "insideTopRight", fill: "var(--ink-2)", fontSize: 10 }}
-          />
-          <Line type="monotone" dataKey="plan" name="Original plan" stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="6 4" dot={false} isAnimationActive={false} />
-          <Line type="monotone" dataKey="actual" name="Actual" stroke="var(--accent)" strokeWidth={3} dot={false} isAnimationActive={false} />
-          <Line type="monotone" dataKey="projected" name="Projected" stroke="var(--projected)" strokeWidth={2} strokeDasharray="2 4" dot={false} isAnimationActive={false} />
-        </LineChart>
-      </ResponsiveContainer>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={visible}
+            margin={{ top: 8, right: 8, bottom: 0, left: -22 }}
+            onClick={(e) => {
+              const label = (e as { activeLabel?: string } | undefined)?.activeLabel;
+              if (label) setMarker(String(label));
+            }}
+          >
+            <CartesianGrid stroke="var(--grid)" strokeWidth={1} vertical={false} />
+            <XAxis
+              dataKey="date"
+              ticks={ticks}
+              tickFormatter={shortDate}
+              tick={{ fill: "var(--muted)", fontSize: 11 }}
+              axisLine={{ stroke: "var(--grid)" }}
+              tickLine={false}
+            />
+            <YAxis
+              domain={[20, 50]}
+              allowDataOverflow
+              tick={{ fill: "var(--muted)", fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              contentStyle={TOOLTIP_STYLE}
+              labelFormatter={(l) => shortDate(String(l))}
+              formatter={(value, name) => [Number(value).toFixed(1), String(name)]}
+            />
+            <ReferenceArea y1={40} y2={44} fill="var(--accent)" fillOpacity={0.08} />
+            <ReferenceLine
+              x={raceDate}
+              stroke="var(--ink-2)"
+              strokeDasharray="3 3"
+              label={{ value: "RACE", position: "insideTopRight", fill: "var(--ink-2)", fontSize: 10 }}
+            />
+            <ReferenceLine
+              x={marker}
+              stroke="var(--ink)"
+              strokeWidth={1}
+              label={{ value: marker === today ? "TODAY" : shortDate(marker), position: "insideTopLeft", fill: "var(--ink)", fontSize: 10 }}
+            />
+            <Line type="monotone" dataKey="plan" name="Original plan" stroke="var(--accent)" strokeWidth={1.25} dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="actual" name="Actual" stroke="var(--accent)" strokeWidth={1.25} dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="projected" name="Projected" stroke="var(--accent)" strokeWidth={1.25} dot={false} isAnimationActive={false} />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
     </>
   );

@@ -1,16 +1,8 @@
 name: Daily coach
 
-# Runs every morning: reviews intervals.icu vs the plan, writes the Today-tab
-# briefing, and applies plan edits directly when warranted. Plan edits are only
-# committed if vitest passes; otherwise they are reverted and the briefing
-# carries a flag. Also runnable on demand from the Actions tab.
-# Primary trigger: launchd on Alberto's Mac dispatches this at 09:00 Rome
-# (com.alberto.pirin-coach). GitHub's own cron is a fallback only, because
-# scheduled runs here have been delayed by hours or dropped. The guard step
-# makes every run after the first one of the day a no-op unless force=true.
+# On demand only (Actions tab -> Run workflow). The daily schedule and the
+# launchd trigger were removed; reviews are requested manually.
 on:
-  schedule:
-    - cron: "30 8 * * *"   # fallback, 09:30 Rome (CET), 10:30 in summer time
   workflow_dispatch:
     inputs:
       force:
