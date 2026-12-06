@@ -5,6 +5,7 @@
 // only commits plan edits if tests pass. See ../workflows/daily-coach.yml.
 
 import fs from "node:fs";
+import { withFeelLabels } from "./feel.mjs";
 
 const { ICU_API_KEY, ANTHROPIC_API_KEY } = process.env;
 const ICU_ATHLETE_ID = process.env.ICU_ATHLETE_ID || "i434859";
@@ -88,7 +89,7 @@ async function main() {
   const plan = readJson("data/current-plan.json");
   const changelog = readJson("data/changelog.json");
   const slim = (a) => ({ date: a.start_date_local, type: a.type, name: a.name, km: +((a.distance || 0) / 1000).toFixed(1), min: Math.round((a.moving_time || 0) / 60), dplus: Math.round(a.total_elevation_gain || 0), load: a.icu_training_load, hr: a.average_heartrate, hrMax: a.max_heartrate, cadence: a.average_cadence, rpe: a.icu_rpe, feel: a.feel, description: a.description });
-  const acts = activities.map(slim);
+  const acts = withFeelLabels(activities).map(slim);
   const doneToday = acts.filter((a) => String(a.date).slice(0, 10) === today);
   const well = wellness.map((w) => ({ date: w.id, ctl: w.ctl && +w.ctl.toFixed(1), atl: w.atl && +w.atl.toFixed(1), hrv: w.hrv, rhr: w.restingHR, sleepH: w.sleepSecs && +(w.sleepSecs / 3600).toFixed(1), sleepScore: w.sleepScore, soreness: w.soreness, fatigue: w.fatigue }));
   const upcoming = {};

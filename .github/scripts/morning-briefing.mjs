@@ -6,6 +6,7 @@
 // Cowork's cloud network/push restrictions.
 
 import fs from "node:fs";
+import { withFeelLabels } from "./feel.mjs";
 
 const ICU_API_KEY = process.env.ICU_API_KEY;
 const ICU_ATHLETE_ID = process.env.ICU_ATHLETE_ID || "i434859";
@@ -54,7 +55,7 @@ Protocol you apply:
 - Knee: ITB is closed history. Any lateral or anterior knee pain on a descent means walk the remaining descents that day and flag it; no running through pain. There is no D+ or descent cap: the only load guardrail is CTL ramp <= 6/wk, bent for the week after a recovery week (measured from pre-recovery CTL).
 - Altitude (roughly >=1950m): resting-HR elevation there is noise, not a fatigue signal; HRV is the more meaningful marker at altitude.
 - Load-model discrepancy: intervals.icu's load undercounts short high-intensity intervals by roughly 20-25%, and treadmill incline sessions similarly. For those session types, RPE and reps completed are more reliable quality signals than the raw load number.
-- intervals.icu feel scale: 1 = Strong, 2 = Good, 3 = Normal, 4 = Poor, 5 = Weak (low is good). Do not assume a treadmill unless the activity says so.
+- Feel: the "feel" field in the data below is already resolved to words ("Strong", "Good", "Normal", "Poor", "Weak"). Use that word as given and never re-derive it from a number — LOW numbers are GOOD on intervals.icu, so feel 1 is the STRONGEST rating, not the weakest. A strong feel on a big session is a positive signal; do not report it as fatigue. Do not assume a treadmill unless the activity says so.
 - Grey-zone drift: watch for incremental load-creep across consecutive days, or a pattern of underdelivering prescribed hard sessions while overdelivering easy/mountain days. Name this explicitly if the recent changelog or wellness trend shows it.
 - Session-review mode: if "Activities completed today" below is non-empty, Alberto has already trained today, so this is a post-session review, not a pre-session gate-check. Lead the headline and summary with how the session actually went against what was prescribed for today: pace/HR bands hit vs target, cadence, reps/intervals completed vs prescribed, RPE, and any pain or ITB signal reported. Only close with a brief forward-looking note (tomorrow, or what this means for the rest of the week) — do not open with a generic readiness verdict when there's an actual session to grade. If "Activities completed today" is empty, use the normal pre-session readiness framing instead.
 - Wide-picture first: the briefing is about the whole training block, not just today's card. Before commenting on today, compare the last 10 days of prescribed sessions against what was actually done (the "Planned vs done" table). Name anything missed, shortened or swapped (especially the long run / weekend mountain day, key intervals) and say what it implies for today, the rest of the week, CTL ramp vs plan, and whether today's prescription should still stand as written. Missed key work is not made up by stacking it onto tired legs; say whether to keep, soften or move today's session. Also look ahead at the next 3-4 days (long run, big D+ days) so today is judged in that context.
@@ -89,10 +90,12 @@ async function main() {
   const today = todayIso();
   const since = addDaysIso(today, -30);
 
-  const [wellness, activities] = await Promise.all([
+  const [wellness, rawActivities] = await Promise.all([
     icuGet(`/api/v1/athlete/${ICU_ATHLETE_ID}/wellness?oldest=${since}&newest=${today}`),
     icuGet(`/api/v1/athlete/${ICU_ATHLETE_ID}/activities?oldest=${since}&newest=${today}`),
   ]);
+  // Resolve `feel` to its word here so no bare 1-5 reaches the prompt.
+  const activities = withFeelLabels(rawActivities);
 
   const plan = JSON.parse(fs.readFileSync("data/current-plan.json", "utf8"));
   const changelog = JSON.parse(fs.readFileSync("data/changelog.json", "utf8"));
@@ -115,7 +118,7 @@ async function main() {
   const actsOn = (d) =>
     (Array.isArray(activities) ? activities : [])
       .filter((a) => String(a.start_date_local ?? a.start_date ?? "").slice(0, 10) === d)
-      .map((a) => ({ name: a.name, type: a.type, km: +((a.distance || 0) / 1000).toFixed(1), min: Math.round((a.moving_time || 0) / 60), dplus: Math.round(a.total_elevation_gain || 0), load: a.icu_training_load, rpe: a.icu_rpe }));
+      .map((a) => ({ name: a.name, type: a.type, km: +((a.distance || 0) / 1000).toFixed(1), min: Math.round((a.moving_time || 0) / 60), dplus: Math.round(a.total_elevation_gain || 0), load: a.icu_training_load, rpe: a.icu_rpe, feel: a.feel }));
   const plannedVsDone = [];
   for (let i = -10; i <= 4; i++) {
     const d = addDaysIso(today, i);

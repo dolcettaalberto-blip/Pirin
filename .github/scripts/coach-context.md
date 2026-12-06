@@ -18,7 +18,7 @@ Edited by the coaching chat when circumstances change. Read by daily-coach.mjs.
 - Barcelona: Sun 8 Nov 21:25 flight to Thu 12 Nov.
 
 ## Data reading
-- intervals.icu `feel` scale: 1 = Strong, 2 = Good, 3 = Normal, 4 = Poor, 5 = Weak. Low numbers are good.
+- `feel` arrives already resolved to a word ("Strong", "Good", "Normal", "Poor", "Weak"). Use the word as given; never re-derive it from a number. On intervals.icu LOW numbers are GOOD — feel 1 is the STRONGEST rating, not the weakest — so a strong feel on a big session is a positive signal, not fatigue.
 - Never assume a session was on a treadmill: check activity type, name/description and D+. The treadmill-incline undercount applies only when it was actually a treadmill. If the gym is closed he runs outdoors on flat.
 
 ## Fuel
