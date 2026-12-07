@@ -1,11 +1,11 @@
 {
   "date": "2026-12-07",
-  "generatedAt": "2026-12-06T20:40:00.000Z",
-  "headline": "Rest day becomes a 33min flush run, HR cap 145",
-  "summary": "Sunday landed 156 load (94min trail at avg HR 157 plus a 2h hike) against 33 planned. Feel was Strong and RHR 47, so this is fitness banked, not damage. HRV 49 stays amber. Week 2 closed at 351 load vs 320 planned but only 27.4 run km vs 38: the volume came from bike, hike and one big day. Today is 33min flat at 130-145bpm to flush the legs. Check HRV first: under 45 or RHR 52+ means full rest.",
+  "generatedAt": "2026-12-07T06:38:37.883Z",
+  "headline": "AMBER-ish — proceed with the 33min recovery flush, gate not tripped",
+  "summary": "Zoom out: Week 2 closed at ~27km run vs a 38km target — three of five prescribed runs were swapped for indoor bike or shortened, while the one unplanned mountain day (Sun 6 Dec: 94min trail at avg HR 157, 543m D+, load 109, plus a 2h hike, day total 156 vs 33 planned) massively overdelivered. That's the grey-zone pattern named in the changelog itself: easy/running days underdelivered, the big trail day overdelivered, and CTL ramp is still slightly negative (-0.24) even after Sunday's spike — so no guardrail breach, but no real base-building either. Today's wellness readout is incomplete (no HRV/RHR/sleep logged for the 7th), so the AM stop-rule (HRV<45 or RHR≥52 = full rest) can't be formally checked — proceed on the assumption it wasn't triggered, since no override was logged, but confirm numbers before heading out. Sunday's trail sat 5bpm over its 152 HR cap but came with RPE 5 and feel 1 (Strong) and clean overnight RHR (47), so it's fatigue-positive, not a red flag; still, two short-to-moderate sessions back to back (Sat 45min/46 load, Sun 94min/109 load) plus a hike adds up to real legs-tired risk heading into today. The plan calls for a genuine flush, not a session — hold it exactly as written: 33min, Z1-Z2, 130-145bpm, walk anything that pushes HR over 145. Looking ahead, Tue-Thu are easy/bike days (50/40/45) before another weekend load jump (Fri 50, Sat 125) — if this week is going to hit its 47km run target the next few easy days need to actually be run, not swapped for bike again.",
   "flags": [
-    "Grey-zone drift: easy days skipped or swapped, then one oversized day. Sunday's run sat 5bpm over its 152 cap.",
-    "Tue-Thu (50/40/45) must stay genuinely easy so Saturday's 2h05 trail (125) lands on fresh legs."
+    "No HRV/RHR/sleep data logged yet for today — verify against the stop-rule (HRV<45 or RHR≥52) before running, don't just assume green.",
+    "Running week-to-date pattern: 3 of last 5 prescribed runs swapped for bike or cut short while the one big trail day ran over cap — worth flagging explicitly rather than letting it repeat into Thu."
   ],
-  "suggestedChange": "Applied: Mon rest -> 33min recovery run (load 30)."
+  "suggestedChange": "If today's HRV/RHR comes back amber/soft, consider holding at 30min rather than 33 — no need to add duration on top of Sunday's 156-load day. Also worth deciding explicitly whether Tue/Wed/Thu stay as runs this time, since the last two weeks have consistently converted them to bike."
 }
