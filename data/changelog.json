@@ -1213,5 +1213,13 @@
     "affects": [
       "2026-12-07"
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "change": "Tue 8 Dec easy 55min (50) -> 66min rolling trail, ~300m D+, at 138-150bpm (60). Wk3 385 -> 395, runKm 47 -> 48.",
+    "reason": "Mon 7 Dec recovery run: 28min, 4.3km, load 18, HR 132, feel 1 (Strong). HRV 55 (49 Sun), RHR 51, sleep 7.8h (79), TSB +6 for Tue. Tue is a public holiday with hills available. Run km was the Wk2 gap (27.4 vs 38). Base call 60min (load 55); +10% bias gives 66min (load 60). Sat 2h05 long (125) untouched; Wed-Thu stay easy. Gate: HRV <45 or RHR 53+ = 40min flat (35).",
+    "affects": [
+      "2026-12-08"
+    ]
   }
 ]

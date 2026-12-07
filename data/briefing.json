@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-07",
-  "generatedAt": "2026-12-06T20:40:00.000Z",
-  "headline": "Rest day becomes a 33min flush run, HR cap 145",
-  "summary": "Sunday landed 156 load (94min trail at avg HR 157 plus a 2h hike) against 33 planned. Feel was Strong and RHR 47, so this is fitness banked, not damage. HRV 49 stays amber. Week 2 closed at 351 load vs 320 planned but only 27.4 run km vs 38: the volume came from bike, hike and one big day. Today is 33min flat at 130-145bpm to flush the legs. Check HRV first: under 45 or RHR 52+ means full rest.",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-07T21:45:00.000Z",
+  "headline": "Holiday run: 66min rolling trail, HR cap 150",
+  "summary": "Monday flush done (28min, load 18, feel Strong). HRV is back to 55 after three amber days, sleep 7.8h, TSB +6. RHR 51 is one beat high, not a flag. Today goes from 55min flat to 66min on rolling hills with ~300m D+: the gap is run km, not load. Hike anything that pushes HR over 150. Check HRV first: under 45 or RHR 53+ means 40min flat instead.",
   "flags": [
-    "Grey-zone drift: easy days skipped or swapped, then one oversized day. Sunday's run sat 5bpm over its 152 cap.",
-    "Tue-Thu (50/40/45) must stay genuinely easy so Saturday's 2h05 trail (125) lands on fresh legs."
+    "Sunday ran 5bpm over its cap. Hold 150 today so Saturday's 2h05 (125) lands on fresh legs.",
+    "Wed 40 and Thu bike 45 stay genuinely easy."
   ],
-  "suggestedChange": "Applied: Mon rest -> 33min recovery run (load 30)."
+  "suggestedChange": "Applied: Tue 55min easy (50) -> 66min rolling trail (60)."
 }

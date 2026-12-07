@@ -1,15 +1,16 @@
 {
   "date": "2026-12-08",
   "type": "easy",
-  "title": "Easy 55min",
-  "estimatedLoad": 50,
+  "title": "Rolling trail 66min easy (holiday)",
+  "terrain": "Rolling hills, ~300m D+",
+  "estimatedLoad": 60,
   "steps": [
     {
       "kind": "work",
-      "duration": "55m",
+      "duration": "1h6m",
       "target": "Z1-Z2, 138-150bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 55min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 55m 138-150bpm"
+  "coachNotes": "EXECUTION: 66min on rolling trail, ~300m D+, at 138-150bpm. Hike any climb that pushes HR over 150. Run the descents relaxed, cadence 168+.\nGYM: none.\nFUEL: normal, 500ml water. No gels needed.\nGARMIN: HR alert at 150. Expect icu load ~60, Garmin TL 60-90.\nSTOP RULE: HRV under 45 or RHR 53+ this morning = 40min flat at 135-148bpm (load 35). Heavy legs after 20min = cut to 45min.\nWHY: Mon flush was 28min, load 18, feel Strong. HRV back to 55, sleep 7.8h, TSB +6. Holiday, so use the hills: run km is the gap (27 vs 38 last week), not load. Sunday ran 5bpm over its cap: hold 150 today.",
+  "icuWorkoutText": "- 1h6m 138-150bpm"
 }
