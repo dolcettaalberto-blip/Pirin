@@ -1,11 +1,11 @@
 {
   "date": "2026-12-08",
-  "generatedAt": "2026-12-07T21:45:00.000Z",
-  "headline": "Holiday run: 66min rolling trail, HR cap 150",
-  "summary": "Monday flush done (28min, load 18, feel Strong). HRV is back to 55 after three amber days, sleep 7.8h, TSB +6. RHR 51 is one beat high, not a flag. Today goes from 55min flat to 66min on rolling hills with ~300m D+: the gap is run km, not load. Hike anything that pushes HR over 150. Check HRV first: under 45 or RHR 53+ means 40min flat instead.",
+  "generatedAt": "2026-12-08T21:45:00.000Z",
+  "headline": "Tue done: 82min, 439m D+, load 78. Wed padel, Thu bike tempo",
+  "summary": "Holiday run overdelivered: 82min, 12.2km, 439m D+, load 78 vs 60, and avg HR 149 stayed under the 150 cap. Feel 3 (average). HRV 57, RHR 50, sleep 7.3h, CTL 47. Wed is now padel 18:00-19:30 (load ~60) in place of the 45min run. Thu is the only slot, morning bike: 60min with 3x8min at 148-157bpm (load 60). Week 395 -> 430.",
   "flags": [
-    "Sunday ran 5bpm over its cap. Hold 150 today so Saturday's 2h05 (125) lands on fresh legs.",
-    "Wed 40 and Thu bike 45 stay genuinely easy."
+    "Tue ran 18 over plan. Fine on a casual block, but Sat 2h05 needs fresh legs: no extras Fri.",
+    "Padel the evening before the Thu bike: if legs are heavy after the warm-up, drop the tempo and ride 45min Z2."
   ],
-  "suggestedChange": "Applied: Tue 55min easy (50) -> 66min rolling trail (60)."
+  "suggestedChange": "Applied: Wed run 45min (40) -> padel 90min (60); Thu bike 45min Z2 (45) -> 60min 3x8min Z3 (60)."
 }

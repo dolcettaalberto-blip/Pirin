@@ -1221,5 +1221,14 @@
     "affects": [
       "2026-12-08"
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "change": "Wed 9 Dec easy 45min run (40) -> padel 90min 18:00-19:30 (60). Thu 10 Dec bike 45min Z2 (45) -> bike 60min with 3x8min Z3 148-157bpm (60). Wk3 395 -> 430, runKm 48 -> 46.",
+    "reason": "Athlete availability: Wed only padel 18:00-19:30, Thu only indoor bike in the morning. Tue 8 Dec actual 82min, 12.2km, 439m D+, load 78 (plan 60), avg HR 149 inside the 150 cap, feel 3. HRV 57, RHR 50, sleep 7.3h (84), CTL 47, ATL 50. Base Thu call 55min Z2 (50); +10% bias gives 60min with tempo (60). Sat 2h05 (125) untouched. Gate Thu: HRV <45 or RHR 53+ = 45min Z2 (45).",
+    "affects": [
+      "2026-12-09",
+      "2026-12-10"
+    ]
   }
 ]

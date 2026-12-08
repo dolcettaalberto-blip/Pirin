@@ -1,16 +1,37 @@
 {
   "date": "2026-12-10",
-  "type": "easy",
-  "title": "Indoor bike 45min Z2",
+  "type": "quality",
+  "title": "Indoor bike 60min, 3x8min tempo",
   "terrain": "Indoor trainer",
-  "estimatedLoad": 45,
+  "estimatedLoad": 60,
   "steps": [
     {
-      "kind": "work",
-      "duration": "45m",
-      "target": "Z2, 134-147bpm (bike zones)"
+      "kind": "warmup",
+      "duration": "15m",
+      "target": "Z1-Z2, 125-140bpm (bike zones)"
+    },
+    {
+      "kind": "repeat",
+      "count": 3,
+      "steps": [
+        {
+          "kind": "work",
+          "duration": "8m",
+          "target": "Z3, 148-157bpm, cadence 85-90"
+        },
+        {
+          "kind": "recover",
+          "duration": "3m",
+          "target": "Z2, 130-140bpm"
+        }
+      ]
+    },
+    {
+      "kind": "cooldown",
+      "duration": "12m",
+      "target": "Z1-Z2, 125-140bpm"
     }
   ],
-  "coachNotes": "EXECUTION: Added bike day. 45min at 134-147bpm, cadence 85-95. Hilly run of 40min at 138-150bpm is an equal swap. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: \nWHY: Aerobic load without impact.",
-  "icuWorkoutText": "- 45m 134-147bpm"
+  "coachNotes": "EXECUTION: 15min easy 125-140bpm, 3x8min at 148-157bpm (cadence 85-90) with 3min easy at 130-140bpm, 12min easy. Only slot today, morning.\nGYM: none.\nFUEL: coffee + toast before, 750ml water during.\nGARMIN: HR alert 160. Expect icu load ~60, Garmin TL 80-110.\nSTOP RULE: HRV under 45, RHR 53+, or padel legs heavy after the warm-up = 45min straight at 134-147bpm (load 45).\nWHY: Only Thursday slot is the bike, so use it: tempo without impact, 2 days before Sat 2h05. Base call was 55min Z2 (load 50); +10% bias gives 60min with 24min Z3 (load 60). HR stays under 158 so Fri and Sat are untouched.",
+  "icuWorkoutText": "- 15m 125-140bpm\n\n3x\n- 8m 148-157bpm\n- 3m 130-140bpm\n\n- 12m 125-140bpm"
 }

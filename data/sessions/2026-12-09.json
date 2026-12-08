@@ -1,15 +1,16 @@
 {
   "date": "2026-12-09",
   "type": "easy",
-  "title": "Easy 45min",
-  "estimatedLoad": 40,
+  "title": "Padel 90min (18:00-19:30)",
+  "terrain": "Padel court",
+  "estimatedLoad": 60,
   "steps": [
     {
       "kind": "work",
-      "duration": "45m",
-      "target": "Z1-Z2, 138-150bpm"
+      "duration": "1h30m",
+      "target": "Z2-Z4, padel, record as padel on Garmin"
     }
   ],
-  "coachNotes": "EXECUTION: 45min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 45m 138-150bpm"
+  "coachNotes": "EXECUTION: Padel 18:00-19:30, play normally. Only sport today, no run.\nGYM: none. 10min warm-up on court (lateral shuffles, split steps) before the first hard point.\nFUEL: 500ml water + electrolytes during, dinner with carbs after: Thursday bike is 12h later.\nGARMIN: record as Padel so HR feeds icu load. Expect icu load 55-70, Garmin TL 70-110.\nSTOP RULE: calf or knee twinge on a lunge = stop, not play through. Saturday 2h05 matters more.\nWHY: Replaces the 45min easy run (load 40). Tue overdelivered (82min, 439m D+, load 78 vs 60), so padel carries Wed load with no impact miles.",
+  "icuWorkoutText": "- 1h30m Z2-Z4"
 }
