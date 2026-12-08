@@ -1,11 +1,11 @@
 {
   "date": "2026-12-08",
-  "generatedAt": "2026-12-07T21:45:00.000Z",
-  "headline": "Holiday run: 66min rolling trail, HR cap 150",
-  "summary": "Monday flush done (28min, load 18, feel Strong). HRV is back to 55 after three amber days, sleep 7.8h, TSB +6. RHR 51 is one beat high, not a flag. Today goes from 55min flat to 66min on rolling hills with ~300m D+: the gap is run km, not load. Hike anything that pushes HR over 150. Check HRV first: under 45 or RHR 53+ means 40min flat instead.",
+  "generatedAt": "2026-12-08T16:15:09.425Z",
+  "headline": "Session done — ran 80% long, HR crept to cap, call it a pass with a note",
+  "summary": "Prescribed 66min/~300m D+ at 138-150bpm; delivered 82min, 439m D+, avg HR 149 (max 169), RPE 4, feel Normal. That's good execution on time and terrain — slightly over on duration and D+ (holiday bonus), and average HR sat right at the top of band rather than mid-band, consistent with the coach note's warning about Sunday's 150-cap overrun. No pain or ITB signal reported. Zooming out: this is week 3 of base, and the pattern of the last 10 days is now a clear grey-zone drift — prescribed easy/strides runs (Dec 1, Dec 3-4) have been repeatedly swapped for indoor bike or shortened, while weekend trail/mountain volume (Dec 5-7: long run shortened to 45min/272m D+ vs 105 planned, but Dec 6 delivered 109+47 load across a trail run + hike stacked same day) has overdelivered. Today's run-km catch-up continues that trend — good for load numbers, but true prescribed-session compliance is low and today's HR running hot again echoes Sunday's. CTL ramp is now +2.0/wk today, still well inside the 6/wk guardrail, and the week's load (395 planned) is tracking fine overall. Looking ahead: Sat 12 Dec is a 2h05 easy trail (load 125) — the first real long run attempt this week — so Wed/Thu (easy 45min, indoor bike Z2) should stay conservative and genuinely easy to let HR drift settle before that session, rather than stacking more hill volume.",
   "flags": [
-    "Sunday ran 5bpm over its cap. Hold 150 today so Saturday's 2h05 (125) lands on fresh legs.",
-    "Wed 40 and Thu bike 45 stay genuinely easy."
+    "HR sat at 149 avg / 169 max against a 150-bpm alert — same overrun pattern as Sunday's trail; worth a word on hiking climbs harder on rolling terrain, not a fatigue red flag given feel was Normal and RPE 4.",
+    "Prescribed easy/strides sessions keep getting swapped for bike or shortened while weekend trail days overdeliver — this is the named grey-zone drift, not a one-off."
   ],
-  "suggestedChange": "Applied: Tue 55min easy (50) -> 66min rolling trail (60)."
+  "suggestedChange": "Keep Wed 9 Dec and Thu 10 Dec exactly as written (easy 45min / indoor bike Z2) with no upward bias, to protect legs ahead of Sat's 2h05 long run — the first full-length long run attempt in two weeks."
 }
