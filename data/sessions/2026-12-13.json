@@ -1,15 +1,16 @@
 {
   "date": "2026-12-13",
-  "type": "easy",
-  "title": "Easy 50min",
-  "estimatedLoad": 45,
+  "type": "long",
+  "title": "Trail long run 2h15 easy",
+  "terrain": "Hilly trail, ~900m D+ (Berici if possible: race terrain)",
+  "estimatedLoad": 135,
   "steps": [
     {
       "kind": "work",
-      "duration": "50m",
-      "target": "Z1-Z2, 138-150bpm"
+      "duration": "2h15m",
+      "target": "Z1-Z2, 138-152bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 50min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 50m 138-150bpm"
+  "coachNotes": "EXECUTION: 135min at 138-152bpm, ~900m D+, hike over 15% grade. Run the descents relaxed at cadence 170+. Time on feet, not pace.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nGARMIN: HR alert 152. Expect icu load ~135, Garmin TL 150-200.\nSTOP RULE: HRV under 48 or RHR 53+ = cut to 1h40 (load 100). Knee or hip signal = shortest route home.\nWHY: Moved from Sat on request. Base call 2h05 (load 125) as planned; +10% bias gives 2h15 and 900m (load 135). Freshness supports it after Wed-Thu off. Mon 14 is rest, so no back-to-back cost.",
+  "icuWorkoutText": "- 2h15m 138-152bpm"
 }

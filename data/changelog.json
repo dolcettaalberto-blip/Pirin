@@ -1230,5 +1230,17 @@
       "2026-12-09",
       "2026-12-10"
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "change": "Wed 9 padel (60) and Thu 10 bike (60) not done -> 0. Fri 11 easy 55min+strides (50) -> hill reps 5x4min 158-168bpm, 62min (65). Long run Sat 12 -> Sun 13, extended 2h05 (125) -> 2h15 ~900m D+ (135). Sat 12 -> easy 50min flat (45). Wk3 430 -> 341 (actual Mon-Thu 96), runKm 46 -> 52.",
+    "reason": "Athlete skipped Wed and Thu, runs Fri morning, asked to move the long run to Sunday. Wellness 10 Dec: HRV 64 (7-day high), RHR 49, sleep 5.8h (73). CTL 44.2, ATL 32.3, TSB +12 for Fri. Fresh, so Fri absorbs the lost Thu quality as uphill reps (no descent, 2 days before the long run). Base calls: Fri 4 reps (58), Sun 2h05 (125); +10% bias gives 5 reps (65) and 2h15 (135). No make-up of the lost 120 load: casual block. Gates: Fri sleep <6h or HRV <50 = 55min easy (50); Sun HRV <48 or RHR 53+ = 1h40 (100).",
+    "affects": [
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ]
   }
 ]

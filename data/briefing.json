@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T21:45:00.000Z",
-  "headline": "Tue done: 82min, 439m D+, load 78. Wed padel, Thu bike tempo",
-  "summary": "Holiday run overdelivered: 82min, 12.2km, 439m D+, load 78 vs 60, and avg HR 149 stayed under the 150 cap. Feel 3 (average). HRV 57, RHR 50, sleep 7.3h, CTL 47. Wed is now padel 18:00-19:30 (load ~60) in place of the 45min run. Thu is the only slot, morning bike: 60min with 3x8min at 148-157bpm (load 60). Week 395 -> 430.",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T21:45:00.000Z",
+  "headline": "Fresh after 2 days off: hill reps 5x4min today, long run Sunday",
+  "summary": "Wed padel and Thu bike skipped. HRV 64 (7-day high), RHR 49, TSB +12, CTL 44. Sleep was short (5.8h). Today: 15min easy, 5x4min uphill at 158-168bpm with 2min jog down, 17min easy (load 65). Sat 50min flat easy (45). Sun long 2h15, ~900m D+, 138-152bpm (135). Week 341 vs 430: no make-up.",
   "flags": [
-    "Tue ran 18 over plan. Fine on a casual block, but Sat 2h05 needs fresh legs: no extras Fri.",
-    "Padel the evening before the Thu bike: if legs are heavy after the warm-up, drop the tempo and ride 45min Z2."
+    "Sleep 5.8h on Thu night: if tonight is under 6h too, drop the reps and run 55min easy.",
+    "Two zero days in a row plus CTL down 3 since Tue: Sunday is the anchor, protect it."
   ],
-  "suggestedChange": "Applied: Wed run 45min (40) -> padel 90min (60); Thu bike 45min Z2 (45) -> 60min 3x8min Z3 (60)."
+  "suggestedChange": "Applied: Fri hill reps (65), Sat easy 50min (45), Sun long 2h15 (135)."
 }

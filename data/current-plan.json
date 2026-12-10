@@ -48,16 +48,16 @@
       "week": 3,
       "start": "2026-12-07",
       "block": "Casual: base",
-      "runKm": 46,
+      "runKm": 52,
       "weekendDplus": 900,
       "plannedDailyLoad": {
         "mon": 30,
         "tue": 60,
-        "wed": 60,
-        "thu": 60,
-        "fri": 50,
-        "sat": 125,
-        "sun": 45
+        "wed": 0,
+        "thu": 0,
+        "fri": 65,
+        "sat": 45,
+        "sun": 135
       }
     },
     {

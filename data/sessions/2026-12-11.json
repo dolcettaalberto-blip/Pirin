@@ -1,36 +1,37 @@
 {
   "date": "2026-12-11",
-  "type": "easy",
-  "title": "Easy 55min + 4 strides",
-  "estimatedLoad": 50,
+  "type": "quality",
+  "title": "Hill reps 5x4min + easy, 62min",
+  "terrain": "Steady climb 6-10%, jog back down",
+  "estimatedLoad": 65,
   "steps": [
     {
-      "kind": "work",
-      "duration": "49m",
+      "kind": "warmup",
+      "duration": "15m",
       "target": "Z1-Z2, 138-150bpm"
     },
     {
       "kind": "repeat",
-      "count": 4,
+      "count": 5,
       "steps": [
         {
           "kind": "work",
-          "duration": "20s",
-          "target": "Z5, 179-188bpm strides"
+          "duration": "4m",
+          "target": "Z3-Z4, 158-168bpm uphill 6-10%"
         },
         {
           "kind": "recover",
-          "duration": "1m",
-          "target": "Z1, 120-140bpm"
+          "duration": "2m",
+          "target": "Z1, jog down 125-140bpm"
         }
       ]
     },
     {
       "kind": "cooldown",
-      "duration": "2m",
-      "target": "Z1, 120-140bpm"
+      "duration": "17m",
+      "target": "Z1-Z2, 135-148bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 49min at 138-150bpm, 4x20s strides (1min jog), 2min easy. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: under 5h30 sleep = no strides.",
-  "icuWorkoutText": "- 49m 138-150bpm\n\n4x\n- 20s 179-188bpm\n- 1m 120-140bpm\n\n- 2m 120-140bpm"
+  "coachNotes": "EXECUTION: 15min easy at 138-150bpm, 5x4min uphill at 158-168bpm (6-10% grade, cadence 170+), 2min jog down at 125-140bpm, 17min easy at 135-148bpm. Morning slot.\nGYM: none.\nFUEL: coffee + toast before, 500ml water.\nGARMIN: HR alert 170. Expect icu load ~65, Garmin TL 110-150.\nSTOP RULE: sleep under 6h tonight or HRV under 50 = 55min easy at 138-150bpm, no reps (load 50). Rep 3 over 170bpm = stop at 4 reps.\nWHY: Wed padel and Thu bike both skipped: 2 zero days, TSB now +12, HRV 64 (7-day high), RHR 49. You are fresh, so Fri takes the Thu quality as uphill reps (no descent stress, 2 days before the long run). Base call 55min with 4 reps (load 58); +10% bias gives 5 reps (load 65).",
+  "icuWorkoutText": "- 15m 138-150bpm\n\n5x\n- 4m 158-168bpm\n- 2m 125-140bpm\n\n- 17m 135-148bpm"
 }

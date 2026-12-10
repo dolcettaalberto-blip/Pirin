@@ -1,16 +1,16 @@
 {
   "date": "2026-12-12",
-  "type": "long",
-  "title": "Trail 2h5m easy",
-  "terrain": "Hilly trail, ~800m D+",
-  "estimatedLoad": 125,
+  "type": "easy",
+  "title": "Easy 50min flat",
+  "terrain": "Flat, road or park",
+  "estimatedLoad": 45,
   "steps": [
     {
       "kind": "work",
-      "duration": "2h5m",
-      "target": "Z1-Z2, 138-152bpm"
+      "duration": "50m",
+      "target": "Z1-Z2, 135-148bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 125min at 138-152bpm, hike over 15% grade. Time on feet, not pace. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nSTOP RULE: knee or hip signal = turn back on the shortest route.",
-  "icuWorkoutText": "- 2h5m 138-152bpm"
+  "coachNotes": "EXECUTION: 50min flat at 135-148bpm, cadence 168+. Swap for 60min indoor bike at 125-140bpm if the legs are heavy from the reps.\nGYM: none.\nFUEL: normal, carb-heavy dinner for Sunday.\nGARMIN: HR alert 148. Expect icu load ~45, Garmin TL 40-60.\nSTOP RULE: HRV under 50 or RHR 53+ = 30min or rest. No extras: Sunday is the session of the week.\nWHY: Long run moved to Sunday on request. Sat takes Sunday's easy slot.",
+  "icuWorkoutText": "- 50m 135-148bpm"
 }
