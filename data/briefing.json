@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-10T21:45:00.000Z",
-  "headline": "Fresh after 2 days off: hill reps 5x4min today, long run Sunday",
-  "summary": "Wed padel and Thu bike skipped. HRV 64 (7-day high), RHR 49, TSB +12, CTL 44. Sleep was short (5.8h). Today: 15min easy, 5x4min uphill at 158-168bpm with 2min jog down, 17min easy (load 65). Sat 50min flat easy (45). Sun long 2h15, ~900m D+, 138-152bpm (135). Week 341 vs 430: no make-up.",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T15:46:25.703Z",
+  "headline": "GREEN — unplanned trail done, strong CTL ramp recovery; Brussels long run tomorrow stands",
+  "summary": "Wide view first: this week has been a mess of swapped sessions. Mon/Tue easy runs and Wed bike were missed outright, Fri's prescribed \"easy 55min+strides\" instead became a short 15min treadmill jog plus 45min indoor bike, and today's 60min trail run (56 load, 147m D+) wasn't even on the plan — it's a bonus session, not a prescribed one. Net effect: CTL has drifted down from 45.2 on Dec 13 to 42.9 today, ramp rate is -1.16/wk (well under the +6 ceiling, so no ramp concern), and the pattern is underdelivering structured sessions while picking up ad-hoc easy/moderate trail work instead — classic grey-zone drift, worth naming even though today's session itself was solid. Today's unplanned run: 11.4km, 147m D+, avg HR 148 (comfortably Z2, cap 166), RPE 3, feel Good — no pain flagged, good aerobic-quality output, nothing to grade against a prescription since none existed. Readiness today was green territory anyway (HRV 53, RHR 47, sleep ~5.9h) so there was no red flag stopping this. Looking ahead: tomorrow (Dec 20) is the real test — a 2h15 easy trail in Brussels, load 135, the week's only \"long run\" slot — and Dec 22 has another easy 55min. Today's trail adds meaningful load/fatigue (ATL now 34.6, up from 31.3) right before that long run; it's not a rest day buffer anymore.",
   "flags": [
-    "Sleep 5.8h on Thu night: if tonight is under 6h too, drop the reps and run 55min easy.",
-    "Two zero days in a row plus CTL down 3 since Tue: Sunday is the anchor, protect it."
+    "Pattern of missed structured easy/bike sessions replaced by ad-hoc trail/run days — flag as drift, not a one-off",
+    "No pain or ITB signal reported today, so no descent-walk protocol needed"
   ],
-  "suggestedChange": "Applied: Fri hill reps (65), Sat easy 50min (45), Sun long 2h15 (135)."
+  "suggestedChange": "Given today's unplanned 56-load trail run landed the day before the big 2h15/135-load Brussels long run, consider trimming tomorrow slightly (e.g. to ~1h50-2h) or keeping strict Z2 discipline throughout, rather than running it as originally scripted on top of today's load — confirm with Alberto before changing."
 }
