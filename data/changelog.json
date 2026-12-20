@@ -1242,5 +1242,13 @@
       "2026-12-12",
       "2026-12-13"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "change": "Sun 20 long run 2h15 ~500m D+ (135) -> 1h30 easy ~350m D+, cap 148bpm (85). Fuel rehearsal dropped. Easy-only gate until 7d HRV >= 52.",
+    "reason": "Wellness 20 Dec: HRV 43 (lowest since 29 Nov), 7d avg 49 vs 28d 54 vs ~63 early Nov, Garmin HRV status red after 6 days of decline. RHR 49 (+2-3 on the week), sleep 7.0h (81), CTL 42, ATL 30, TSB +12: not training fatigue. Athlete reports a dry morning cough for several weeks with short coughing fits; GP check advised. Sat 19 unplanned 60min trail (56, feel 2) done. Base call 80min (75); +10% bias gives 90min (85). Gate: HRV 50+ two nights running = resume plan; worsening cough, fever or breathlessness = full rest.",
+    "affects": [
+      "2026-12-20"
+    ]
   }
 ]

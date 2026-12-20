@@ -1,16 +1,16 @@
 {
   "date": "2026-12-20",
   "type": "long",
-  "title": "Trail 2h15m easy (Brussels)",
-  "terrain": "Forêt de Soignes, Brussels: rolling forest trails, ~500m D+",
-  "estimatedLoad": 135,
+  "title": "Trail 1h30m easy (Brussels)",
+  "terrain": "Foret de Soignes, Brussels: rolling forest trails, ~350m D+",
+  "estimatedLoad": 85,
   "steps": [
     {
       "kind": "work",
-      "duration": "2h15m",
-      "target": "Z1-Z2, 138-152bpm"
+      "duration": "1h30m",
+      "target": "Z1-Z2, 135-148bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 135min at 138-152bpm, hike over 15% grade. Time on feet, not pace. Long run moved from Sat 19 (07:00 departure). Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nSTOP RULE: knee or hip signal = turn back on the shortest route.",
-  "icuWorkoutText": "- 2h15m 138-152bpm"
+  "coachNotes": "EXECUTION: 90min at 135-148bpm (cap 148, not 152), walk every climb. Check at 60min: HR drift 8+ bpm at same effort, flat legs or coughing fits = head home. Feeling easy = stop at 90 anyway.\nGYM: none.\nFUEL: 1 gel at 45min, water. Skip the full Tailwind rehearsal today.\nSTOP RULE: breathlessness out of proportion to pace, wheeze or chest tightness = stop and walk home. Buff over mouth for the first 20-30min (cold air).\nWHY: HRV 43, lowest since 29 Nov, 7d avg 49 vs 28d 54 vs ~63 early Nov, falling 6 days straight. RHR 49, sleep 7.0h (81) and TSB +12 say this is not training fatigue; the multi-week morning cough is the likely driver. Easy only until 7d HRV is back to 52+. GP visit this week.",
+  "icuWorkoutText": "- 1h30m 135-148bpm"
 }
