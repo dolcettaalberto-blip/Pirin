@@ -18,7 +18,7 @@ export type Readiness = {
 
 const INSTRUCTIONS: Record<ReadinessLevel, string> = {
   green: "Train as planned",
-  amber: "Cut 25%, no descent",
+  amber: "Cut 25%",
   red: "Easy 30m flat or rest",
   unknown: "No wellness data yet today",
 };

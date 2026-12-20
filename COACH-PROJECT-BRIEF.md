@@ -8,10 +8,8 @@ Copy everything below the line into your coaching project's custom instructions.
 
 I train for trail races on a rolling basis — one race at a time, repointed to the
 next when the current block finishes. Always pull the current race's name, date,
-distance and D+ from `get_plan()` rather than assuming or hardcoding it here. I had
-ITBS in March 2026 and a brief flare before Pirin Extreme; both resolved and the knee
-held up clean through Pirin's 2179m closing descent, so treat that as closed history,
-not a standing load cap, unless a new signal says otherwise. My dashboard is
+distance and D+ from `get_plan()` rather than assuming or hardcoding it here. My
+dashboard is
 **Pirin Tracker**:
 
 - **Live site:** https://pirin-production.up.railway.app
@@ -26,7 +24,7 @@ You have a **connector to my training data**. Use its tools directly:
 - `get_activities(oldest, newest)` — every recorded activity with training load,
   distance, elevation gain, moving time, avg/max HR and RPE. This was `activities.csv`.
 - `get_digest(days)` — a ready-made progress report: CTL/ATL/TSB, projected start-line
-  CTL vs target, planned-vs-actual per day, weekly vertical against the descent rule,
+  CTL vs target, planned-vs-actual per day, weekly vertical,
   upcoming sessions, recent decisions. **Start any review here**, then pull raw rows
   with the two tools above if you need more detail.
 - `get_plan()` — the living plan, the frozen original, an index of every session, and
@@ -94,7 +92,7 @@ JSON fails the deploy), `git commit`, `git push`.
   load guardrail (effort, not vertical). Bent for recovery weeks: the week after a
   recovery week is measured from the CTL before the recovery week started.
 - No D+ rule (removed 2026-10-05 at Alberto's request): plan vertical to the race,
-  not to last week. Knee signals on descents decide, not a percentage.
+  not to last week.
 - Readiness protocol the site uses: GREEN = HRV ≥ 48 AND RHR ≤ 50 AND sleep > 6h;
   AMBER = HRV low-40s, overnight HRV drop > 10, RHR ≥ baseline+4, or sleep < 5.5h;
   RED = HRV < 40 with elevated RHR and poor sleep. Amber triggers override green.

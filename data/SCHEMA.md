@@ -132,7 +132,7 @@ Rest days (load 0) simply have no file.
     { "kind": "recover", "duration": "2m", "note": "between series" },
     { "kind": "cooldown", "duration": "10m", "target": "Z1" }
   ],
-  "coachNotes": "Amber rule: cut to 3 reps, no incline change. ITB: zero descent.",
+  "coachNotes": "Amber rule: cut to 3 reps, no incline change.",
   "icuWorkoutText": "- 15m Z1-Z2\n\n4x\n- 2m Z4\n- 1m Z1\n\n- 10m Z1"
 }
 ```
@@ -198,7 +198,7 @@ first for display). Never modify or remove past entries.
 {
   "date": "2026-07-19",                 // decision date (ISO)
   "change": "Wk2 Thu uphill tempo cut 5x2m -> 4x2m (planned load 60 -> 55)",
-  "reason": "HRV in low 40s Sunday morning; ITB caution",
+  "reason": "HRV in low 40s Sunday morning",
   "affects": ["2026-07-23"]             // the session dates this changes
 }
 ```
@@ -224,7 +224,7 @@ the `post_briefing` MCP tool, never edited by hand.
   "date": "2026-09-19",
   "generatedAt": "2026-09-19T04:32:10.000Z",
   "headline": "AMBER — cut tempo to 4 reps",
-  "summary": "HRV down 12 from yesterday, RHR +3 over baseline. Sleep was fine. Amber per protocol — not a stop, but no descent intensification today.",
+  "summary": "HRV down 12 from yesterday, RHR +3 over baseline. Sleep was fine. Amber per protocol — not a stop, but cut today's load 25%.",
   "flags": ["Second amber morning this week — watch for the grey-zone drift pattern."],
   "suggestedChange": "Cut today's 5x2m tempo to 4x2m, same incline."
 }

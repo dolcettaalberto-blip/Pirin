@@ -144,7 +144,7 @@ export const TOOLS: ToolDef[] = [
     title: "Post the morning briefing",
     description:
       "Write today's coach narrative to Pirin Tracker's Today tab: a one-line readiness headline, a short " +
-      "summary, any nuanced flags (grey-zone drift, altitude HR override, ITB caution, load-model discrepancy, " +
+      "summary, any nuanced flags (grey-zone drift, altitude HR override, load-model discrepancy, " +
       "etc.), and an optional suggested plan change for the athlete to confirm. This tool NEVER edits the plan " +
       "or session files itself — a suggestedChange is a proposal the athlete must approve separately via " +
       "update_plan. One commit; data/briefing.json holds only the latest briefing (overwrites the prior day's).",

@@ -13,7 +13,7 @@ describe("readiness traffic light", () => {
   it("AMBER: HRV in the low 40s", () => {
     const r = computeReadiness({ hrv: 43, restingHR: 47, sleepSecs: 7 * H, rhrBaseline: 46 });
     expect(r.level).toBe("amber");
-    expect(r.instruction).toBe("Cut 25%, no descent");
+    expect(r.instruction).toBe("Cut 25%");
   });
 
   it("AMBER: overnight HRV drop > 10", () => {
