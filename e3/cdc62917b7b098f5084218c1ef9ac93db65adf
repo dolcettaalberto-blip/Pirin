@@ -1,0 +1,18 @@
+data/changelog.json
+  h_8e95be06bf4867 1245-1252
+data/current-plan.json
+  h_8e95be06bf4867 76
+data/sessions/2026-12-20.json
+  h_8e95be06bf4867 4-6,10-11,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e3cdc62917b7b098f5084218c1ef9ac93db65adf",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
