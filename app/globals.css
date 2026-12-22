@@ -13,6 +13,7 @@
   --hairline: rgba(255, 255, 255, 0.1);
   --accent: #3987e5; /* "on plan" */
   --projected: #199e70;
+  --planned: #55544f; /* planned bars, behind recorded ones */
   --good: #0ca30c;
   --warn: #fab219;
   --critical: #d03b3b;

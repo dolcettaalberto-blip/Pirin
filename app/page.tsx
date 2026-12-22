@@ -47,9 +47,9 @@ export default async function TodayPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex items-baseline justify-between">
+      <header>
         <h1 className="text-xl font-bold">Today</h1>
-        <p className="text-[13px] text-muted">
+        <p className="text-[13px] text-muted truncate">
           {formatShort(today)}
           {week && <> · Wk {week.week} {week.block}</>}
         </p>
@@ -57,7 +57,9 @@ export default async function TodayPage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <div className="contents md:block md:space-y-4">
-          <section className="rounded-2xl bg-surface border border-[var(--hairline)] p-4">
+          <section
+            className={`rounded-2xl bg-surface border border-[var(--hairline)] p-4 ${todaysBriefing ? "" : "order-4 md:order-none"}`}
+          >
             {todaysBriefing ? (
               <MorningBriefingCard briefing={todaysBriefing} />
             ) : (

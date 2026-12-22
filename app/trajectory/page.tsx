@@ -1,4 +1,4 @@
-import { ChartSection, type CtlChartPoint, type DplusChartPoint } from "@/components/chart-section";
+import { ChartSection, type CtlChartPoint, type ChartWeek } from "@/components/chart-section";
 import { SyncReview } from "@/components/sync-review";
 import { loadChangelog, loadCurrentPlan, loadOriginalPlan } from "@/lib/data";
 import { addDays, formatShort, todayIso, weekdayKey } from "@/lib/dates";
@@ -9,14 +9,18 @@ import {
   raceDayCtl,
   rampWarnings,
 } from "@/lib/plan-utils";
+import type { Changelog } from "@/lib/schemas";
 
 export const dynamic = "force-dynamic";
+
+const RECENT_DECISIONS = 5;
 
 export default async function TrajectoryPage() {
   const today = todayIso();
   const original = loadOriginalPlan();
   const current = loadCurrentPlan();
   const changelog = loadChangelog();
+  const decisions = [...changelog].reverse();
   const raceDate = original.race.date;
   const baseline = original.baseline.date;
 
@@ -58,8 +62,10 @@ export default async function TrajectoryPage() {
     if (!week) continue;
     dplusActualByWeek.set(week.week, (dplusActualByWeek.get(week.week) ?? 0) + (a.total_elevation_gain ?? 0));
   }
-  const dplusData: DplusChartPoint[] = current.weeks.map((w) => ({
-    week: `W${w.week}`,
+  const weeks: ChartWeek[] = current.weeks.map((w) => ({
+    week: w.week,
+    start: w.start,
+    block: w.block,
     planned: w.weekendDplus,
     actual: dplusActualByWeek.has(w.week) ? Math.round(dplusActualByWeek.get(w.week)!) : null,
   }));
@@ -73,22 +79,31 @@ export default async function TrajectoryPage() {
         </p>
       </header>
 
-      <ChartSection ctlData={ctlData} dplusData={dplusData} raceDate={raceDate} />
-
       {projectedRaceCtl != null && delta != null && (
-        <section className="rounded-2xl bg-surface border border-[var(--hairline)] px-4 py-3">
-          <p className="text-[15px]">
-            Projected start-line CTL: <strong className="tabular">{projectedRaceCtl.toFixed(1)}</strong>{" "}
-            <span className={Math.abs(delta) <= 2 ? "text-good" : "text-warn"}>
-              — {Math.abs(delta).toFixed(1)} {delta >= 0 ? "over" : "under"} target ({original.targetRaceCtl})
-            </span>
-          </p>
-          <p className="text-[12px] text-muted mt-1">
-            Fitness carried into {formatShort(raceDate)}. The race itself is excluded from the
-            projection — it is the goal, not a session that builds fitness.
+        <section className="rounded-2xl bg-surface border border-[var(--hairline)] p-4">
+          <p className="text-[13px] text-ink-2">Projected fitness at the start line</p>
+          <div className="flex items-baseline gap-3 mt-1">
+            <p className="text-5xl font-semibold tracking-tight">{projectedRaceCtl.toFixed(1)}</p>
+            <p className={`text-[15px] font-medium ${Math.abs(delta) <= 2 ? "text-good" : "text-warn"}`}>
+              {Math.abs(delta) <= 2 ? "✓ On target" : "⚠ Off target"}
+              <span className="block text-[13px] font-normal text-ink-2">
+                {Math.abs(delta).toFixed(1)} {delta >= 0 ? "over" : "under"} the target of {original.targetRaceCtl}
+              </span>
+            </p>
+          </div>
+          <p className="text-[12px] text-muted mt-2">
+            Assumes every remaining session is done. The race itself is not counted.
           </p>
         </section>
       )}
+
+      <ChartSection
+        ctlData={ctlData}
+        weeks={weeks}
+        raceDate={raceDate}
+        targetCtl={original.targetRaceCtl}
+        today={today}
+      />
 
       {warnings.length > 0 && (
         <section className="rounded-2xl border border-[var(--warn)]/40 bg-surface px-4 py-3 space-y-1">
@@ -108,23 +123,41 @@ export default async function TrajectoryPage() {
         {changelog.length === 0 ? (
           <p className="text-[13px] text-muted">No adjustments yet — on the original plan.</p>
         ) : (
-          <ul className="space-y-2">
-            {[...changelog].reverse().map((entry, i) => (
-              <li key={i}>
-                <details className="rounded-xl bg-surface border border-[var(--hairline)] px-4 py-2.5">
-                  <summary className="text-[14px] cursor-pointer list-none flex justify-between gap-2">
-                    <span className="font-medium">{entry.change}</span>
-                    <span className="text-muted text-[12px] shrink-0 tabular">{formatShort(entry.date)}</span>
-                  </summary>
-                  <p className="text-[13px] text-ink-2 mt-2">{entry.reason}</p>
-                  <p className="text-[12px] text-muted mt-1">affects {entry.affects.map(formatShort).join(", ")}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-2">
+            <DecisionList entries={decisions.slice(0, RECENT_DECISIONS)} />
+            {decisions.length > RECENT_DECISIONS && (
+              <details>
+                <summary className="cursor-pointer py-2 text-[13px] font-medium text-accent">
+                  Show {decisions.length - RECENT_DECISIONS} earlier decisions
+                </summary>
+                <div className="mt-2">
+                  <DecisionList entries={decisions.slice(RECENT_DECISIONS)} />
+                </div>
+              </details>
+            )}
+          </div>
         )}
       </section>
     </div>
+  );
+}
+
+function DecisionList({ entries }: { entries: Changelog }) {
+  return (
+    <ul className="space-y-2">
+      {entries.map((entry, i) => (
+        <li key={i}>
+          <details className="rounded-xl bg-surface border border-[var(--hairline)] px-4 py-2.5">
+            <summary className="text-[14px] cursor-pointer list-none flex justify-between gap-2">
+              <span className="font-medium">{entry.change}</span>
+              <span className="text-muted text-[12px] shrink-0 tabular">{formatShort(entry.date)}</span>
+            </summary>
+            <p className="text-[13px] text-ink-2 mt-2">{entry.reason}</p>
+            <p className="text-[12px] text-muted mt-1">affects {entry.affects.map(formatShort).join(", ")}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
   );
 }
 

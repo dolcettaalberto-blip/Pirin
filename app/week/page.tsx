@@ -52,7 +52,7 @@ function MaybeSessionLink({
 function BarPair({ planned, actual, max }: { planned: number; actual: number | null; max: number }) {
   const w = (v: number) => `${Math.min(100, (v / max) * 100)}%`;
   return (
-    <div className="w-24 shrink-0 space-y-1">
+    <div className="w-16 shrink-0 space-y-1">
       <div className="h-1.5 rounded-full bg-surface-2">
         <div className="h-full rounded-full bg-[var(--muted)]" style={{ width: w(planned) }} />
       </div>
@@ -78,7 +78,10 @@ export default async function WeekPage({
   const activities = (await getActivities(week.start, weekEnd)) ?? [];
   const actsByDate = new Map<string, Activity[]>();
   const kmActual = activities.reduce((sum, a) => sum + (a.distance ?? 0) / 1000, 0);
-  const dplusActual = activities.reduce((sum, a) => sum + (a.total_elevation_gain ?? 0), 0);
+  const weekendStart = addDays(week.start, 5);
+  const dplusActual = activities
+    .filter((a) => a.start_date_local.slice(0, 10) >= weekendStart)
+    .reduce((sum, a) => sum + (a.total_elevation_gain ?? 0), 0);
   for (const a of activities) {
     const date = a.start_date_local.slice(0, 10);
     actsByDate.set(date, [...(actsByDate.get(date) ?? []), a]);
@@ -130,7 +133,7 @@ export default async function WeekPage({
             <p className="text-lg font-semibold tabular">
               {Math.round(dplusActual)}<span className="text-muted font-normal">/{week.weekendDplus}</span>
             </p>
-            <p className="text-[11px] uppercase tracking-wide text-muted">D+ (wknd plan)</p>
+            <p className="text-[11px] uppercase tracking-wide text-muted">Weekend D+</p>
           </div>
           <div>
             <p className="text-lg font-semibold tabular">
@@ -161,7 +164,7 @@ export default async function WeekPage({
                     <p className="text-[11px] text-muted tabular">{formatShort(d.date)}</p>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-medium truncate">
+                    <p className="text-[14px] font-medium line-clamp-2">
                       {d.session ? (
                         <>
                           <span className="text-muted mr-1.5" aria-hidden>{TYPE_GLYPH[d.session.type]}</span>
@@ -173,7 +176,7 @@ export default async function WeekPage({
                         <span className="text-ink-2">Load {d.planned}</span>
                       )}
                     </p>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-[12px] text-muted line-clamp-2">
                       {done
                         ? `done · ${d.actual} vs ${d.planned} planned`
                         : missed
@@ -183,7 +186,7 @@ export default async function WeekPage({
                             : `planned ${d.planned}${d.session?.terrain ? ` · ${d.session.terrain}` : ""}`}
                     </p>
                   </div>
-                  <BarPair planned={d.planned} actual={d.actual} max={maxLoad} />
+                  {(d.planned > 0 || done) && <BarPair planned={d.planned} actual={d.actual} max={maxLoad} />}
                   {d.session && <span className="text-muted text-lg -ml-1" aria-hidden>›</span>}
                 </div>
                 {d.acts.length > 0 && (

@@ -45,10 +45,11 @@ export function TabBar() {
           Pirin <span className="text-accent">Tracker</span>
         </span>
         {TABS.map((tab) => {
-          const active = pathname === tab.href;
+          const active = pathname === tab.href || (tab.href === "/week" && pathname.startsWith("/session/"));
           return (
             <Link
               key={tab.href}
+              aria-current={active ? "page" : undefined}
               href={tab.href}
               className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium md:flex-row md:gap-2 md:px-4 md:py-3.5 md:text-[13px] ${
                 active ? "text-accent" : "text-muted hover:text-ink-2"
