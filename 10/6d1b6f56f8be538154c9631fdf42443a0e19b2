@@ -1,0 +1,24 @@
+data/briefing.json
+  h_8e95be06bf4867 2-5,7-8,10
+data/changelog.json
+  h_8e95be06bf4867 1253-1263
+data/current-plan.json
+  h_8e95be06bf4867 83-84,91-92,99,102
+data/sessions/2026-12-26.json
+  h_8e95be06bf4867 3-6,10-11,14-16
+data/sessions/2026-12-28.json
+  h_8e95be06bf4867 3-6,10-11,14-15
+data/sessions/2026-12-29.json
+  h_8e95be06bf4867 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "106d1b6f56f8be538154c9631fdf42443a0e19b2",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
