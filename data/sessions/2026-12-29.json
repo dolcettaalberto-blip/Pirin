@@ -11,6 +11,6 @@
       "target": "Z1-Z2, 138-152bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 90min at 138-152bpm, hike over 15% grade. Time on feet, not pace. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nSTOP RULE: knee or hip signal = turn back on the shortest route.",
+  "coachNotes": "EXECUTION: 90min at 138-152bpm, hike over 15% grade. Time on feet, not pace. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: Tailwind 1 flask/h + 1 gel/45min from 1h, as race day.\nSTOP RULE: HRV under 50, RHR 51+ or any symptom = 40min easy, max 140bpm. knee or hip signal = turn back on the shortest route.",
   "icuWorkoutText": "- 1h30m 138-152bpm"
 }

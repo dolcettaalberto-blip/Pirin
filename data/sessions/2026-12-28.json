@@ -1,16 +1,16 @@
 {
   "date": "2026-12-28",
-  "type": "easy",
-  "title": "Easy 55min",
-  "terrain": "Berici hills from Brendola, before the drive to Presolana",
-  "estimatedLoad": 50,
+  "type": "recovery",
+  "title": "Recovery 30min",
+  "terrain": "Flat, Brendola, before the drive to Presolana",
+  "estimatedLoad": 20,
   "steps": [
     {
       "kind": "work",
-      "duration": "55m",
-      "target": "Z1-Z2, 138-150bpm"
+      "duration": "30m",
+      "target": "Z1, 120-135bpm"
     }
   ],
-  "coachNotes": "EXECUTION: 55min at 138-150bpm. Casual block: skip freely, no make-up.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV amber = cut to 30min.",
-  "icuWorkoutText": "- 55m 138-150bpm"
+  "coachNotes": "EXECUTION: 30min at 120-135bpm, flat. HRV 50+ and RHR 49 or lower = 45min, up to 145bpm.\nGYM: none.\nFUEL: normal.\nSTOP RULE: HRV under 40, RHR 54+, sleep breathing above 15.8 or any symptom = rest.\nWHY: HRV 35 then 40 on 26-27 Dec, RHR up 45 to 51 in 3 days.",
+  "icuWorkoutText": "- 30m 120-135bpm"
 }

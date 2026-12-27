@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-19T15:46:25.703Z",
-  "headline": "GREEN — unplanned trail done, strong CTL ramp recovery; Brussels long run tomorrow stands",
-  "summary": "Wide view first: this week has been a mess of swapped sessions. Mon/Tue easy runs and Wed bike were missed outright, Fri's prescribed \"easy 55min+strides\" instead became a short 15min treadmill jog plus 45min indoor bike, and today's 60min trail run (56 load, 147m D+) wasn't even on the plan — it's a bonus session, not a prescribed one. Net effect: CTL has drifted down from 45.2 on Dec 13 to 42.9 today, ramp rate is -1.16/wk (well under the +6 ceiling, so no ramp concern), and the pattern is underdelivering structured sessions while picking up ad-hoc easy/moderate trail work instead — classic grey-zone drift, worth naming even though today's session itself was solid. Today's unplanned run: 11.4km, 147m D+, avg HR 148 (comfortably Z2, cap 166), RPE 3, feel Good — no pain flagged, good aerobic-quality output, nothing to grade against a prescription since none existed. Readiness today was green territory anyway (HRV 53, RHR 47, sleep ~5.9h) so there was no red flag stopping this. Looking ahead: tomorrow (Dec 20) is the real test — a 2h15 easy trail in Brussels, load 135, the week's only \"long run\" slot — and Dec 22 has another easy 55min. Today's trail adds meaningful load/fatigue (ATL now 34.6, up from 31.3) right before that long run; it's not a rest day buffer anymore.",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T07:00:06.000Z",
+  "headline": "AMBER: rest today, no run",
+  "summary": "HRV 40 after 35 yesterday: second low night. RHR 51, up from 45 on Thursday. Sleep 7h00 but score 68. TSB +13, so this is not training fatigue. Saturday's 33min at 121bpm was executed as asked (load 16).",
   "flags": [
-    "Pattern of missed structured easy/bike sessions replaced by ad-hoc trail/run days — flag as drift, not a one-off",
-    "No pain or ITB signal reported today, so no descent-walk protocol needed"
+    "RHR has risen 3 days running while HRV fell: possible early infection. Fever, sore throat or aches = no training until clear.",
+    "Mon 28 Berici recon is off: it needed HRV 50+ on both mornings."
   ],
-  "suggestedChange": "Given today's unplanned 56-load trail run landed the day before the big 2h15/135-load Brussels long run, consider trimming tomorrow slightly (e.g. to ~1h50-2h) or keeping strict Z2 discipline throughout, rather than running it as originally scripted on top of today's load — confirm with Alberto before changing."
+  "suggestedChange": "Already in the plan: Sun rest, Mon 30min at 120-135bpm (45min if HRV 50+ and RHR 49 or lower), Tue 1h30 trail only if HRV 50+ and RHR 50 or lower."
 }

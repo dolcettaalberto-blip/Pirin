@@ -80,26 +80,26 @@
       "week": 5,
       "start": "2026-12-21",
       "block": "Casual: Christmas (Brussels, Brendola)",
-      "runKm": 45,
-      "weekendDplus": 1200,
+      "runKm": 23,
+      "weekendDplus": 100,
       "plannedDailyLoad": {
         "mon": 0,
         "tue": 50,
         "wed": 0,
         "thu": 50,
         "fri": 0,
-        "sat": 150,
-        "sun": 50
+        "sat": 20,
+        "sun": 0
       }
     },
     {
       "week": 6,
       "start": "2026-12-28",
       "block": "Casual: New Year (Brendola, Presolana, ski)",
-      "runKm": 36,
+      "runKm": 31,
       "weekendDplus": 0,
       "plannedDailyLoad": {
-        "mon": 50,
+        "mon": 20,
         "tue": 90,
         "wed": 45,
         "thu": 45,

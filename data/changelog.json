@@ -1250,5 +1250,16 @@
     "affects": [
       "2026-12-20"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "change": "Sat 26 Berici recon 2h30 (150) -> 30min recovery (20). Sun 27 easy 55min (50) -> rest (0). Mon 28 easy 55min (50) -> 30min recovery (20), 45min if HRV 50+ and RHR <=49. Tue 29 trail 1h30 (90) kept, gated on HRV 50+ and RHR <=50.",
+    "reason": "HRV 51 -> 35 (26 Dec, lowest since at least Aug) -> 40 (27 Dec); 7d avg 49.7 vs 28d 52.5. RHR 45 -> 47 -> 49 -> 51 since 24 Dec, sleep score 68, sleep breathing 16.1 on 26 Dec (range 10.9-15.8). CTL 39.6, ATL 26.4, TSB +13: not training fatigue. Sat run done at 33min, avg 121bpm, load 16, feel 3, so the second low night is not load. Possible early infection; cough improving. +10% bias not applied.",
+    "affects": [
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29"
+    ]
   }
 ]
