@@ -50,6 +50,10 @@ describe("weekly review", () => {
     expect(r.cause).toContain("illness");
     expect(r.changes.find((c) => c.label === "HRV")!.off).toBe(3);
   });
+  it("does not blame illness alone when alcohol was logged", () => {
+    const r = weeklyReview({ days: days(3), ...rest, checkIns: [{ feel: "good", tags: ["alcohol"] }] });
+    expect(r.cause).toContain("Alcohol");
+  });
   it("stays quiet in a normal week", () => {
     expect(weeklyReview({ days: days(0), ...rest }).action).toBe("Train as planned.");
   });

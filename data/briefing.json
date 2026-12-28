@@ -1,12 +1,12 @@
 {
   "date": "2026-12-28",
-  "generatedAt": "2026-12-28T08:45:00.000Z",
+  "generatedAt": "2026-12-28T08:55:00.000Z",
   "headline": "Good call: the easy run stayed easy",
-  "summary": "Zovencedo: 37min, 5.7km, 144m D+, average 131bpm, RPE 2, load 24 against 20 planned. Slightly longer and hillier than 30min flat, with a brief 160 peak, but nothing to recover from. You logged alcohol, which can explain part of the low HRV (43) and faster breathing (15), though not a cough of several weeks.",
+  "summary": "Zovencedo: 37min, 5.7km, 144m D+, average 131bpm, RPE 2, load 24 against 20 planned. Nothing to recover from. Wine on the evenings of 25, 26 and 27 Dec lines up with all three low-HRV, fast-breathing nights, so alcohol is now the likeliest cause, ahead of illness.",
   "flags": [
-    "No second session today.",
+    "Test: no alcohol tonight or tomorrow. HRV 50+ and breathing 14 or lower by Wed = it was the wine. If not, treat as illness.",
     "Tue 1h30 Presolana only if HRV 50+ and RHR 50 or lower. Otherwise 40min easy, max 140bpm.",
-    "Cough still there = GP call stands."
+    "If the cough is still there, see the GP whatever the numbers do."
   ],
   "suggestedChange": null
 }

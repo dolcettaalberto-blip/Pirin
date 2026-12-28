@@ -39,6 +39,11 @@ export function weeklyReview(args: {
   const say = (cause: string, action: string): Review => ({ changes, logged, cause, action });
   if (count("fever") > 0)
     return say("You logged a fever this week.", "No training until a full day without fever or aches. See a doctor if it lasts more than three days.");
+  if (off.hrv >= 2 && off.breathing >= 2 && count("alcohol") > 0)
+    return say(
+      `HRV was low on ${off.hrv} nights and breathing high on ${off.breathing}. Alcohol, which you logged, and illness can both do this.`,
+      "Two evenings without alcohol will tell them apart: if both recover it was the alcohol, if not, treat it as illness."
+    );
   if (off.hrv >= 2 && off.breathing >= 2)
     return say(
       `HRV was low on ${off.hrv} nights and breathing high on ${off.breathing}. Together they point to illness more than training.`,
