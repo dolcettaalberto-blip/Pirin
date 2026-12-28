@@ -1,0 +1,18 @@
+lib/garmin.ts
+  h_8e95be06bf4867 81-82
+lib/mcp-tools.ts
+  h_8e95be06bf4867 235
+tests/garmin.test.ts
+  h_8e95be06bf4867 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2f9711b49c91137ee54bc605772f996db922db1b",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
