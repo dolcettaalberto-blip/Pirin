@@ -1,4 +1,5 @@
 import "server-only";
+import type { TimedActivity } from "./factors";
 import { bpmToLthrText } from "./workout";
 
 const BASE = "https://intervals.icu/api/v1";
@@ -29,6 +30,7 @@ export type Activity = {
   distance: number | null;
   total_elevation_gain: number | null;
   moving_time: number | null;
+  elapsed_time?: number | null;
   average_heartrate: number | null;
   max_heartrate: number | null;
   icu_rpe: number | null;
@@ -70,6 +72,12 @@ export async function getWellness(oldest: string, newest: string, fresh = false)
 
 export async function getActivities(oldest: string, newest: string, fresh = false): Promise<Activity[] | null> {
   return icuGet<Activity[]>(`/activities?oldest=${oldest}&newest=${newest}`, fresh);
+}
+
+/** Only what is needed to know when each session ended: a full year is too big to cache whole. */
+export async function getActivityTimes(oldest: string, newest: string): Promise<TimedActivity[] | null> {
+  const fields = "id,type,start_date_local,elapsed_time,moving_time,icu_training_load";
+  return icuGet<TimedActivity[]>(`/activities?oldest=${oldest}&newest=${newest}&fields=${fields}`);
 }
 
 /** Fallback if sport settings can't be read (revised 12 Sep 2026). */

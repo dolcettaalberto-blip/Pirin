@@ -1,4 +1,5 @@
 import { TAGS, type CheckIn } from "./checkin";
+import type { NightFactors } from "./factors";
 import { METRICS, readMetric, type HealthDay, type MetricKey } from "./health";
 
 export type Change = { label: string; unit: string; decimals: number; now: number; before: number | null; off: number };
@@ -10,11 +11,13 @@ const mean = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.lengt
 export function weeklyReview(args: {
   days: HealthDay[];
   checkIns: CheckIn[];
+  /** The same 7 mornings, with what the watch saw the evening before. */
+  nights?: NightFactors[];
   loadNow: number;
   loadBefore: number;
   tsb: number | null;
 }): Review {
-  const { days, checkIns, loadNow, loadBefore, tsb } = args;
+  const { days, checkIns, nights = [], loadNow, loadBefore, tsb } = args;
   const last = days.slice(-7);
   const before = days.slice(-14, -7);
   const values = (list: HealthDay[], key: MetricKey) => list.map((d) => d[key]).filter((v): v is number => v != null);
@@ -33,7 +36,13 @@ export function weeklyReview(args: {
   changes.push({ label: "Training load", unit: "", decimals: 0, now: loadNow, before: loadBefore, off: 0 });
 
   const count = (t: (typeof TAGS)[number]) => checkIns.filter((c) => c.tags.includes(t)).length;
-  const logged = TAGS.filter((t) => count(t) > 0).map((t) => `${t} ${count(t)}x`);
+  const seen = (k: NightFactors["keys"][number]) => nights.filter((n) => n.keys.includes(k)).length;
+  const logged = [
+    ...TAGS.filter((t) => count(t) > 0).map((t) => `${t} ${count(t)}x`),
+    ...([["late hard sport", seen("lateHard")], ["late easy sport", seen("lateEasy")], ["late night", seen("lateBed")]] as const)
+      .filter(([, n]) => n > 0)
+      .map(([label, n]) => `${label} ${n}x`),
+  ];
   const strained = off.hrv >= 2 || off.rhr >= 2;
 
   const say = (cause: string, action: string): Review => ({ changes, logged, cause, action });
@@ -51,7 +60,9 @@ export function weeklyReview(args: {
     );
   if (strained && count("alcohol") >= 2)
     return say("Recovery dipped in a week with alcohol on two or more days.", "Try the next 7 days without it and compare.");
-  if (strained && count("late night") >= 2)
+  if (strained && seen("lateHard") > 0)
+    return say("Recovery dipped in a week with hard sport ending after 21:00.", "Move hard sessions earlier, or keep evenings easy.");
+  if (strained && seen("lateBed") >= 2)
     return say("Recovery dipped in a week with two or more late nights.", "Go to bed at your usual time for the next three nights and compare.");
   if (strained && count("travel") >= 2)
     return say("Recovery dipped in a week with travel.", "Keep the first two days at home easy.");

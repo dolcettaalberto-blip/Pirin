@@ -4,6 +4,7 @@ import { authEnabled } from "./auth";
 import { parseCheckIn } from "./checkin";
 import { loadSession } from "./data";
 import { addDays, todayIso } from "./dates";
+import { nightFactors } from "./factors";
 import { garminConfigured, getHealthDays } from "./garmin";
 import { METRICS, readMetric, type HealthDay, type MetricKey } from "./health";
 import { getActivities, getWellness } from "./icu";
@@ -26,7 +27,8 @@ export async function loadToday() {
   const useGarmin = showHealth && garminConfigured();
   const [icu, acts, garmin] = await Promise.all([
     getWellness(addDays(today, -45), today),
-    getActivities(today, today),
+    // Yesterday too: a late session shapes last night.
+    getActivities(addDays(today, -1), today),
     // Garmin only adds caution, so the app still works when it is down.
     useGarmin ? garminHistory(today) : ([] as HealthDay[]),
   ]);
@@ -44,7 +46,13 @@ export async function loadToday() {
   const reading = (key: MetricKey) => (garmin.length ? readMetric(garmin, METRICS.find((m) => m.key === key)!) : null);
   const checkIn = showHealth ? parseCheckIn(entry?.comments) : null;
   const verdict = computeVerdict({ readiness, today, hrv: reading("hrv"), breathing: reading("breathing"), checkIn });
-  const activities = acts ?? [];
+  const activities = (acts ?? []).filter((a) => a.start_date_local.slice(0, 10) === today);
+  const [lastNight] = nightFactors({
+    dates: [today],
+    activities: acts ?? [],
+    days: garmin,
+    checkIns: new Map(checkIn ? [[today, checkIn]] : []),
+  });
   const { session, changed } = adjustSession(loadSession(today), verdict, trainedToday(activities));
-  return { today, showHealth, garminDown: useGarmin && garmin.length === 0, wellness, entry, garmin, checkIn, verdict, activities, session, changed };
+  return { today, showHealth, garminDown: useGarmin && garmin.length === 0, wellness, entry, garmin, checkIn, verdict, lastNight: lastNight.detail, activities, session, changed };
 }

@@ -9,7 +9,7 @@ const LEVELS: Record<Verdict["level"], { style: string; label: string }> = {
   unknown: { style: "bg-surface-2 text-muted", label: "–" },
 };
 
-export function VerdictCard({ verdict, metrics, warning, children }: { warning: string | null; verdict: Verdict; metrics: { label: string; value: string }[]; children: ReactNode }) {
+export function VerdictCard({ verdict, metrics, lastNight, warning, children }: { lastNight: string[]; warning: string | null; verdict: Verdict; metrics: { label: string; value: string }[]; children: ReactNode }) {
   const level = LEVELS[verdict.level];
   return (
     <section className="rounded-2xl bg-surface border border-[var(--hairline)] p-4">
@@ -28,6 +28,7 @@ export function VerdictCard({ verdict, metrics, warning, children }: { warning: 
           </div>
         ))}
       </div>
+      {lastNight.length > 0 && <p className="mt-3 text-[13px] text-ink-2">Before last night: {lastNight.join(", ")}</p>}
       {warning && <p role="status" className="mt-3 rounded-xl border border-warn px-3 py-2 text-[13px]">{warning}</p>}
       <Link href="/health" className="block mt-3 text-[13px] text-accent">See trends</Link>
       <div className="mt-3 pt-3 border-t border-[var(--hairline)]">{children}</div>

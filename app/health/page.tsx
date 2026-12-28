@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EffectsCard } from "@/components/effects-card";
 import { MetricCard, SleepWindow } from "@/components/health-charts";
 import { WeeklyReview } from "@/components/weekly-review";
 import { authEnabled } from "@/lib/auth";
@@ -6,12 +7,14 @@ import { parseCheckIn } from "@/lib/checkin";
 import { addDays, formatShort, todayIso } from "@/lib/dates";
 import { garminConfigured, getHealthDays } from "@/lib/garmin";
 import { METRICS, headline, readMetric } from "@/lib/health";
-import { getActivities, getWellness } from "@/lib/icu";
+import { factorEffects, nightFactors } from "@/lib/factors";
+import { getActivityTimes, getWellness } from "@/lib/icu";
 import { weeklyReview } from "@/lib/review";
 
 export const dynamic = "force-dynamic";
 
 const BASELINE_DAYS = 90;
+const YEAR = 365;
 const RANGES = [28, 90];
 
 function Notice({ text }: { text: string }) {
@@ -32,13 +35,13 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
   const today = todayIso();
   let data: Awaited<ReturnType<typeof getHealthDays>>;
   let wellness: Awaited<ReturnType<typeof getWellness>>;
-  let activities: Awaited<ReturnType<typeof getActivities>>;
+  let activities: Awaited<ReturnType<typeof getActivityTimes>>;
   const weekStart = addDays(today, -6);
   try {
     [data, wellness, activities] = await Promise.all([
       getHealthDays(today, BASELINE_DAYS),
-      getWellness(weekStart, today),
-      getActivities(addDays(today, -13), today),
+      getWellness(addDays(today, -YEAR), today),
+      getActivityTimes(addDays(today, -YEAR), today),
     ]);
   } catch (e) {
     console.error(e);
@@ -49,12 +52,19 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
   const top = headline(days, today);
   const load = (inWeek: boolean) =>
     (activities ?? [])
-      .filter((a) => a.start_date_local.slice(0, 10) >= weekStart === inWeek)
+      .filter((a) => {
+        const date = a.start_date_local.slice(0, 10);
+        return inWeek ? date >= weekStart : date < weekStart && date >= addDays(today, -13);
+      })
       .reduce((sum, a) => sum + (a.icu_training_load ?? 0), 0);
   const fitness = [...(wellness ?? [])].sort((a, b) => a.id.localeCompare(b.id)).findLast((w) => w.ctl != null && w.atl != null);
+  const checkIns = new Map((wellness ?? []).flatMap((w) => { const c = parseCheckIn(w.comments); return c ? [[w.id, c] as const] : []; }));
+  const nights = nightFactors({ dates: Array.from({ length: YEAR }, (_, i) => addDays(today, i + 1 - YEAR)), activities: activities ?? [], days, checkIns });
+  const effects = factorEffects(nights, new Map((wellness ?? []).flatMap((w) => (w.hrv == null ? [] : [[w.id, w.hrv] as const]))));
   const review = weeklyReview({
     days,
-    checkIns: (wellness ?? []).flatMap((w) => parseCheckIn(w.comments) ?? []),
+    checkIns: [...checkIns].filter(([date]) => date >= weekStart).map(([, c]) => c),
+    nights: nights.slice(-7),
     loadNow: load(true),
     loadBefore: load(false),
     tsb: fitness ? fitness.ctl! - fitness.atl! : null,
@@ -89,6 +99,7 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
       </section>
 
       <WeeklyReview review={review} />
+      <EffectsCard effects={effects} />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {METRICS.map((def) => (

@@ -27,7 +27,7 @@ export function WeeklyReview({ review }: { review: Review }) {
         </tbody>
       </table>
       <p className="text-[12px] text-muted mt-2">
-        {review.logged.length ? `Logged: ${review.logged.join(", ")}. ` : "No check-ins with notes this week. "}
+        {review.logged.length ? `Seen this week: ${review.logged.join(", ")}. ` : ""}
         Days off are days outside your usual range.
       </p>
     </section>
