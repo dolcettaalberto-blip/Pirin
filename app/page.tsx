@@ -1,3 +1,4 @@
+import { GarminCard } from "@/components/garmin-card";
 import { GenerateBriefingButton } from "@/components/generate-briefing-button";
 import { MorningBriefingCard } from "@/components/morning-briefing-card";
 import { ReadinessCard } from "@/components/readiness-card";
@@ -76,6 +77,7 @@ export default async function TodayPage() {
             restingHR={todayEntry?.restingHR ?? null}
             sleepSecs={todayEntry?.sleepSecs ?? null}
           />
+          <GarminCard date={today} />
           <div className="order-3 md:order-none">
             <StatusStrip ctl={latestCtl?.ctl ?? null} atl={latestWithData(sorted, "atl")?.atl ?? null} spark={spark} />
           </div>

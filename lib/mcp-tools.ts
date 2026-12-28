@@ -2,6 +2,7 @@ import "server-only";
 import { buildDigest } from "./digest";
 import { listSessionDates, loadChangelog, loadCurrentPlan, loadOriginalPlan, loadSession } from "./data";
 import { addDays, todayIso } from "./dates";
+import { garminConfigured, getGarminRaw, toNight } from "./garmin";
 import { commitFiles, getRepoJson, githubConfigured } from "./github";
 import { getActivities, getWellness, icuConfigured } from "./icu";
 import { applyUpdate, validateState, type PlanUpdate, type RepoState } from "./plan-validate";
@@ -43,6 +44,14 @@ export const TOOLS: ToolDef[] = [
       properties: { oldest: DATE, newest: DATE },
       required: ["oldest", "newest"],
     },
+  },
+  {
+    name: "get_garmin_night",
+    title: "Get Garmin sleep and HRV",
+    description:
+      "One night from Garmin's Personal API (the night ending on the date): bed and wake time, sleep stages, " +
+      "respiration, sleep score and overnight HRV, plus the raw payload. Always live.",
+    inputSchema: { type: "object", properties: { date: DATE }, required: ["date"] },
   },
   {
     name: "get_digest",
@@ -216,6 +225,16 @@ export async function callTool(name: string, args: Record<string, unknown>) {
         }))
         .sort((a, b) => a.date.localeCompare(b.date));
       return text(JSON.stringify({ count: lean.length, rows: lean }, null, 1));
+    }
+
+    case "get_garmin_night": {
+      const date = String(args.date ?? "");
+      if (!ISO.test(date)) return fail("date must be an ISO date (YYYY-MM-DD)");
+      if (!garminConfigured()) return fail("Set GARMIN_PERSONAL_API_KEY in Railway.");
+      const raw = await getGarminRaw(date, true);
+      const sleep = { ...((raw.sleep?.dailySleepDTO as Record<string, unknown>) ?? {}) };
+      delete sleep.userProfilePK;
+      return text(JSON.stringify({ night: toNight(date, raw), rawSleep: sleep, rawHrv: raw.hrv?.hrvSummary ?? raw.hrv }, null, 1));
     }
 
     case "get_digest": {
