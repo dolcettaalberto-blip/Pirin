@@ -1,0 +1,56 @@
+README.md
+  h_8e95be06bf4867 9-11
+app/health-actions.ts
+  h_8e95be06bf4867 1-48
+app/health/long-term/page.tsx
+  h_8e95be06bf4867 1-39
+app/health/page.tsx
+  h_8e95be06bf4867 3,5-6,9-10,34-36,38-42,50-61,91-92,101-104
+app/page.tsx
+  h_8e95be06bf4867 1,6-8,11-12,16,33-41,56-73,92,96,99-100
+components/blood-form.tsx
+  h_8e95be06bf4867 1-48
+components/check-in.tsx
+  h_8e95be06bf4867 1,3-5,7-10,12-15,18-24,26-50
+components/health-charts.tsx
+  h_8e95be06bf4867 5
+components/morning-briefing-card.tsx
+  h_8e95be06bf4867 3-4,9,22
+components/tab-bar.tsx
+  h_8e95be06bf4867 57
+components/trend-card.tsx
+  h_8e95be06bf4867 1-60
+components/verdict-card.tsx
+  h_8e95be06bf4867 2-3,5-9,12-13,16-27,31-33
+components/weekly-review.tsx
+  h_8e95be06bf4867 1-35
+data/briefing.json
+  h_8e95be06bf4867 2-5,7-8,10
+lib/checkin.ts
+  h_8e95be06bf4867 1-60
+lib/health.ts
+  h_8e95be06bf4867 119-124
+lib/icu.ts
+  h_8e95be06bf4867 18-20,84,118-145
+lib/mcp-tools.ts
+  h_8e95be06bf4867 28,208
+lib/readiness.ts
+  h_8e95be06bf4867 54
+lib/review.ts
+  h_8e95be06bf4867 1-56
+lib/verdict.ts
+  h_8e95be06bf4867 1-46
+tests/wellbeing.test.ts
+  h_8e95be06bf4867 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ed20e5e93d96b8fd7ed5476cf26ab09b99f8a6af",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
