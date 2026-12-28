@@ -51,6 +51,8 @@ export function weeklyReview(args: {
     );
   if (strained && count("alcohol") >= 2)
     return say("Recovery dipped in a week with alcohol on two or more days.", "Try the next 7 days without it and compare.");
+  if (strained && count("late night") >= 2)
+    return say("Recovery dipped in a week with two or more late nights.", "Go to bed at your usual time for the next three nights and compare.");
   if (strained && count("travel") >= 2)
     return say("Recovery dipped in a week with travel.", "Keep the first two days at home easy.");
   if (strained && tsb != null && tsb < -10)

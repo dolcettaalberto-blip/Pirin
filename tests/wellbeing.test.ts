@@ -11,7 +11,8 @@ const today = "2026-12-28";
 
 describe("wellness comment", () => {
   it("round-trips a check-in and blood result and keeps the athlete's own text", () => {
-    let c = withCheckIn("My own note", { feel: "rough", tags: ["alcohol", "late meal"] });
+    let c = withCheckIn("My own note", { feel: "rough", tags: ["alcohol", "late meal", "late night"] });
+    expect(parseCheckIn(c)?.tags).toEqual(["alcohol", "late meal", "late night"]);
     c = withBlood(c, "Ferritin", 55.5);
     c = withCheckIn(c, { feel: "ok", tags: ["cough"] });
     expect(parseCheckIn(c)).toEqual({ feel: "ok", tags: ["cough"] });

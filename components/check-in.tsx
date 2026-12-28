@@ -5,7 +5,7 @@ import { saveCheckIn } from "@/app/health-actions";
 import { FEELS, TAGS, type CheckIn } from "@/lib/checkin";
 
 const LABELS: Record<string, string> = {
-  fever: "Fever", cough: "Cough or cold", alcohol: "Alcohol", travel: "Travel", "late meal": "Late meal",
+  fever: "Fever", cough: "Cough or cold", alcohol: "Alcohol", travel: "Travel", "late meal": "Late meal", "late night": "Late night",
   good: "Good", ok: "OK", rough: "Rough",
 };
 

@@ -2,7 +2,7 @@
 // comment for the day, so saving one needs no database and no redeploy.
 // Lines without a tag belong to the athlete and are always kept.
 
-export const TAGS = ["fever", "cough", "alcohol", "travel", "late meal"] as const;
+export const TAGS = ["fever", "cough", "alcohol", "travel", "late meal", "late night"] as const;
 export type Tag = (typeof TAGS)[number];
 export const FEELS = ["good", "ok", "rough"] as const;
 export type Feel = (typeof FEELS)[number];
