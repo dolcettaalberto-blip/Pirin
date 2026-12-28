@@ -1,0 +1,26 @@
+app/health/page.tsx
+  h_8e95be06bf4867 1-103
+components/garmin-card.tsx
+  h_8e95be06bf4867 1,59-61
+components/health-charts.tsx
+  h_8e95be06bf4867 1-175
+components/tab-bar.tsx
+  h_8e95be06bf4867 27-35,52
+lib/garmin.ts
+  h_8e95be06bf4867 2-3,50,61,79,104-137
+lib/health.ts
+  h_8e95be06bf4867 1-118
+tests/health.test.ts
+  h_8e95be06bf4867 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "835e6f1d454a889b4a3f93a554e3c092dc74c265",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
