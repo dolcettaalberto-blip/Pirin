@@ -1,0 +1,20 @@
+app/page.tsx
+  h_8e95be06bf4867 23,63
+components/verdict-card.tsx
+  h_8e95be06bf4867 12,31
+lib/garmin.ts
+  h_8e95be06bf4867 33-36,38-39,41-72,137-139,141-155
+lib/today.ts
+  h_8e95be06bf4867 13-21,26,31,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "580e09969be70099dbd5c78feddf772f1f0ec75d",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
