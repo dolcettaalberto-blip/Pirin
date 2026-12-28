@@ -1,4 +1,6 @@
 import "server-only";
+import { addDays } from "./dates";
+import { mergeHealth, type HealthDay } from "./health";
 
 // Garmin Connect Personal API (official, read-only). Paths and field names
 // follow github.com/garmin/connect-personal-api-python.
@@ -45,7 +47,7 @@ async function bearer(force = false): Promise<string> {
   return token;
 }
 
-async function garminGet(path: string, fresh: boolean): Promise<Json | null> {
+async function garminGet(path: string, fresh: boolean): Promise<unknown> {
   const call = async (token: string) =>
     fetch(`${base()}${path}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
@@ -56,7 +58,7 @@ async function garminGet(path: string, fresh: boolean): Promise<Json | null> {
   if (res.status === 401) res = await call(await bearer(true));
   if (!res.ok) throw new Error(`Garmin request failed (${res.status})`);
   const body = await res.text();
-  return body ? (JSON.parse(body) as Json) : null;
+  return body ? JSON.parse(body) : null;
 }
 
 const num = (v: unknown) => (typeof v === "number" ? v : null);
@@ -74,7 +76,7 @@ export async function getGarminRaw(date: string, fresh = false): Promise<{ sleep
     garminGet(`/sleep-service/sleep/dailySleep?date=${date}`, fresh),
     garminGet(`/hrv-service/hrv/${date}`, fresh),
   ]);
-  return { sleep, hrv };
+  return { sleep: sleep as Json | null, hrv: hrv as Json | null };
 }
 
 export function toNight(date: string, raw: { sleep: Json | null; hrv: Json | null }): GarminNight {
@@ -98,4 +100,38 @@ export function toNight(date: string, raw: { sleep: Json | null; hrv: Json | nul
     hrvWeekly: num(h.weeklyAvg),
     hrvStatus: str(h.status),
   };
+}
+
+/** Endpoints disagree on whether a range comes back as a bare list or wrapped in an object. */
+function rows(v: unknown): Json[] {
+  if (Array.isArray(v)) return v as Json[];
+  const list = v && typeof v === "object" ? Object.values(v).find(Array.isArray) : null;
+  return (list as Json[] | undefined) ?? [];
+}
+
+/** Daily health history. Sleep and HRV are read in 28-day windows because Garmin caps their range. */
+export async function getHealthDays(today: string, days: number): Promise<{ days: HealthDay[]; missing: string[] }> {
+  const oldest = addDays(today, 1 - days);
+  const windows: [string, string][] = [];
+  for (let from = oldest; from <= today; from = addDays(from, 28)) {
+    const to = addDays(from, 27);
+    windows.push([from, to < today ? to : today]);
+  }
+  const inWindows = async (path: (from: string, to: string) => string) =>
+    (await Promise.all(windows.map(([f, t]) => garminGet(path(f, t), false)))).flatMap(rows);
+
+  await bearer(); // one token exchange before the parallel reads
+  const sources = await Promise.allSettled([
+    inWindows((f, t) => `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${f}&endDate=${t}`),
+    inWindows((f, t) => `/hrv-service/hrv/daily/${f}/${t}`),
+    garminGet(`/usersummary-service/v2/dailysummaries?startDate=${oldest}&endDate=${today}`, false).then(rows),
+  ]);
+  const names = ["sleep", "HRV", "daily summaries"];
+  const missing = sources.flatMap((s, i) => {
+    if (s.status === "fulfilled") return [];
+    console.error(`Garmin ${names[i]}:`, s.reason);
+    return [names[i]];
+  });
+  const [sleep, hrv, summaries] = sources.map((s) => (s.status === "fulfilled" ? s.value : []));
+  return { days: mergeHealth({ oldest, today, sleep, hrv, summaries }), missing };
 }

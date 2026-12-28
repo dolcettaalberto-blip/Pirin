@@ -25,6 +25,15 @@ const TABS = [
     ),
   },
   {
+    href: "/health",
+    label: "Health",
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M3 12h4l2.5-6 4 12 2.5-6h5" />
+      </svg>
+    ),
+  },
+  {
     href: "/trajectory",
     label: "Trajectory",
     icon: (
@@ -40,7 +49,7 @@ export function TabBar() {
   const pathname = usePathname();
   return (
     <nav className="fixed bottom-0 inset-x-0 border-t border-[var(--hairline)] bg-[var(--surface)]/95 backdrop-blur pb-[env(safe-area-inset-bottom)] md:bottom-auto md:top-0 md:border-t-0 md:border-b md:pb-0">
-      <div className="mx-auto max-w-md grid grid-cols-3 md:max-w-4xl md:flex md:items-center md:gap-2 md:px-6">
+      <div className="mx-auto max-w-md grid grid-cols-4 md:max-w-4xl md:flex md:items-center md:gap-2 md:px-6">
         <span className="hidden md:block md:mr-auto font-bold tracking-tight">
           Pirin <span className="text-accent">Tracker</span>
         </span>

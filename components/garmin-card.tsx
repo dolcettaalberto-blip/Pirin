@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { authEnabled } from "@/lib/auth";
 import { garminConfigured, getGarminRaw, toNight, type GarminNight } from "@/lib/garmin";
 
@@ -55,6 +56,9 @@ export async function GarminCard({ date }: { date: string }) {
           </div>
         ))}
       </div>
+      <Link href="/health" className="block mt-3 pt-3 border-t border-[var(--hairline)] text-[13px] text-accent">
+        See health trends
+      </Link>
     </Shell>
   );
 }
