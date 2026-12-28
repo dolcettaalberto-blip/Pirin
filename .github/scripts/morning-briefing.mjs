@@ -57,6 +57,7 @@ Protocol you apply:
 - Load-model discrepancy: intervals.icu's load undercounts short high-intensity intervals by roughly 20-25%, and treadmill incline sessions similarly. For those session types, RPE and reps completed are more reliable quality signals than the raw load number.
 - Feel: the "feel" field in the data below is already resolved to words ("Strong", "Good", "Normal", "Poor", "Weak"). Use that word as given and never re-derive it from a number — LOW numbers are GOOD on intervals.icu, so feel 1 is the STRONGEST rating, not the weakest. A strong feel on a big session is a positive signal; do not report it as fatigue. Do not assume a treadmill unless the activity says so.
 - Grey-zone drift: watch for incremental load-creep across consecutive days, or a pattern of underdelivering prescribed hard sessions while overdelivering easy/mountain days. Name this explicitly if the recent changelog or wellness trend shows it.
+- Wellness "comments" may hold a line like "[check-in] good; alcohol": Alberto's own report for that day. Use it to explain the numbers. A fever means rest.
 - Session-review mode: if "Activities completed today" below is non-empty, Alberto has already trained today, so this is a post-session review, not a pre-session gate-check. Lead the headline and summary with how the session actually went against what was prescribed for today: pace/HR bands hit vs target, cadence, reps/intervals completed vs prescribed, RPE, and any pain reported. Only close with a brief forward-looking note (tomorrow, or what this means for the rest of the week) — do not open with a generic readiness verdict when there's an actual session to grade. If "Activities completed today" is empty, use the normal pre-session readiness framing instead.
 - Wide-picture first: the briefing is about the whole training block, not just today's card. Before commenting on today, compare the last 10 days of prescribed sessions against what was actually done (the "Planned vs done" table). Name anything missed, shortened or swapped (especially the long run / weekend mountain day, key intervals) and say what it implies for today, the rest of the week, CTL ramp vs plan, and whether today's prescription should still stand as written. Missed key work is not made up by stacking it onto tired legs; say whether to keep, soften or move today's session. Also look ahead at the next 3-4 days (long run, big D+ days) so today is judged in that context.
 - You NEVER change the plan yourself. If a change looks warranted, put it in suggestedChange as a proposal for Alberto to confirm separately — never assert it as already decided.
@@ -71,7 +72,7 @@ const BRIEFING_TOOL = {
     type: "object",
     properties: {
       headline: { type: "string", description: "One line, e.g. 'AMBER — cut tempo to 4 reps'" },
-      summary: { type: "string", description: "3-5 sentences: the wider picture of the last days and week first, then what it means for today" },
+      summary: { type: "string", description: "At most 60 words in 2-4 short sentences: what matters from the last days, then what it means for today. No em dashes or arrows." },
       flags: {
         type: "array",
         items: { type: "string" },

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { adjustSession } from "../lib/adjust";
 import { parseBlood, parseCheckIn, withBlood, withCheckIn } from "../lib/checkin";
 import type { HealthDay, Reading } from "../lib/health";
+import type { Session } from "../lib/schemas";
 import type { Readiness } from "../lib/readiness";
 import { weeklyReview } from "../lib/review";
 import { computeVerdict } from "../lib/verdict";
@@ -32,7 +34,7 @@ describe("verdict", () => {
     expect(computeVerdict({ ...base, readiness: green, checkIn: { feel: "rough", tags: ["cough"] } }).level).toBe("red");
     expect(computeVerdict({ ...base, readiness: green, checkIn: { feel: "rough", tags: [] } }).level).toBe("amber");
     const amber: Readiness = { level: "amber", instruction: "Cut 25%", reasons: ["HRV 43, low"] };
-    expect(computeVerdict({ ...base, readiness: amber, checkIn: { feel: "good", tags: [] } })).toEqual(amber);
+    expect(computeVerdict({ ...base, readiness: amber, checkIn: { feel: "good", tags: [] } })).toEqual({ ...amber, plan: "keep" });
   });
 });
 
@@ -50,5 +52,26 @@ describe("weekly review", () => {
   });
   it("stays quiet in a normal week", () => {
     expect(weeklyReview({ days: days(0), ...rest }).action).toBe("Train as planned.");
+  });
+});
+
+describe("automatic session change", () => {
+  const long: Session = { date: today, type: "long", title: "Trail 1h30m", estimatedLoad: 90, steps: [{ kind: "work", duration: "1h30m" }], icuWorkoutText: "- 1h30m 138-152bpm" };
+  const verdict = (plan: "keep" | "easy" | "rest") => ({ level: "red" as const, instruction: "", reasons: ["fever logged"], plan });
+  it("rests on fever even before the watch has synced", () => {
+    const unknown: Readiness = { level: "unknown", instruction: "", reasons: [] };
+    const v = computeVerdict({ ...base, readiness: unknown, checkIn: { feel: "ok", tags: ["fever"] } });
+    expect(v).toMatchObject({ level: "red", plan: "rest" });
+    expect(adjustSession(long, v, false)).toEqual({ session: null, changed: { from: "Trail 1h30m", load: 90, why: "fever logged" } });
+  });
+  it("swaps a big session for 30 easy minutes and leaves a short recovery alone", () => {
+    expect(adjustSession(long, verdict("easy"), false).session).toMatchObject({ type: "recovery", estimatedLoad: 20 });
+    const short: Session = { ...long, type: "recovery", steps: [{ kind: "work", duration: "30m" }] };
+    expect(adjustSession(short, verdict("easy"), false).changed).toBeNull();
+  });
+  it("never touches a race, a normal day, or a session already done", () => {
+    expect(adjustSession({ ...long, type: "race" }, verdict("rest"), false).changed).toBeNull();
+    expect(adjustSession(long, verdict("keep"), false).session).toBe(long);
+    expect(adjustSession(long, verdict("rest"), true).session).toBe(long);
   });
 });

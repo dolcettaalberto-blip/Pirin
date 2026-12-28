@@ -5,7 +5,7 @@ import { saveCheckIn } from "@/app/health-actions";
 import { FEELS, TAGS, type CheckIn } from "@/lib/checkin";
 
 const LABELS: Record<string, string> = {
-  cough: "Cough or cold", alcohol: "Alcohol", travel: "Travel", "late meal": "Late meal",
+  fever: "Fever", cough: "Cough or cold", alcohol: "Alcohol", travel: "Travel", "late meal": "Late meal",
   good: "Good", ok: "OK", rough: "Rough",
 };
 
@@ -18,10 +18,10 @@ export function CheckInCard({ current }: { current: CheckIn | null }) {
       <h2 className="text-[11px] uppercase tracking-wide text-muted font-semibold">Check-in</h2>
       {done ? (
         <div className="flex items-center justify-between gap-3 mt-1">
-          <p className="text-[13px] text-ink-2">
+          <p className="text-[14px]">
             {[`Feeling ${LABELS[current.feel].toLowerCase()}`, ...current.tags.map((t) => LABELS[t])].join(" · ")}
           </p>
-          <button type="button" onClick={() => setEditing(true)} className="text-[13px] text-accent py-2 px-1">Change</button>
+          <button type="button" onClick={() => setEditing(true)} className="shrink-0 rounded-xl bg-surface-2 px-4 py-2.5 text-[13px] font-semibold">Edit</button>
         </div>
       ) : (
         <form action={action} onSubmit={() => setEditing(false)}>

@@ -4,6 +4,7 @@ import { loadCurrentPlan, loadSession } from "@/lib/data";
 import { addDays, formatShort, formatWeekday, todayIso, weekdayKey } from "@/lib/dates";
 import { getActivities, type Activity } from "@/lib/icu";
 import { weekFor } from "@/lib/plan-utils";
+import { loadToday } from "@/lib/today";
 import type { Session } from "@/lib/schemas";
 
 export const dynamic = "force-dynamic";
@@ -75,7 +76,11 @@ export default async function WeekPage({
   const week = plan.weeks.find((x) => x.week === Number(w)) ?? currentWeek;
   const weekEnd = addDays(week.start, 6);
 
-  const activities = (await getActivities(week.start, weekEnd)) ?? [];
+  const [acts, live] = await Promise.all([
+    getActivities(week.start, weekEnd),
+    today >= week.start && today <= weekEnd ? loadToday() : null,
+  ]);
+  const activities = acts ?? [];
   const actsByDate = new Map<string, Activity[]>();
   const kmActual = activities.reduce((sum, a) => sum + (a.distance ?? 0) / 1000, 0);
   const weekendStart = addDays(week.start, 5);
@@ -95,7 +100,8 @@ export default async function WeekPage({
     const actual = acts.length
       ? Math.round(acts.reduce((sum, a) => sum + (a.icu_training_load ?? 0), 0))
       : null;
-    return { date, planned, session, acts, actual, isPast: date < today, isToday: date === today };
+    const change = date === today ? live?.changed : null;
+    return { date, planned, session, change, now: change ? (live?.session?.title ?? "Rest") : null, acts, actual, isPast: date < today, isToday: date === today };
   });
 
   const plannedTotal = days.reduce((sum, d) => sum + d.planned, 0);
@@ -168,7 +174,7 @@ export default async function WeekPage({
                       {d.session ? (
                         <>
                           <span className="text-muted mr-1.5" aria-hidden>{TYPE_GLYPH[d.session.type]}</span>
-                          {d.session.title}
+                          {d.now ?? d.session.title}
                         </>
                       ) : d.planned === 0 ? (
                         <span className="text-muted">Rest</span>
@@ -177,7 +183,9 @@ export default async function WeekPage({
                       )}
                     </p>
                     <p className="text-[12px] text-muted line-clamp-2">
-                      {done
+                      {d.change
+                        ? `changed today, was ${d.change.from}`
+                        : done
                         ? `done · ${d.actual} vs ${d.planned} planned`
                         : missed
                           ? "no activity recorded"

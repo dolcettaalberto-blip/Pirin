@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActivityLine } from "@/components/activity-line";
+import { ChangedNotice } from "@/components/changed-notice";
 import { SessionCard } from "@/components/session-card";
 import { loadCurrentPlan, loadSession } from "@/lib/data";
 import { formatShort, formatWeekday, todayIso } from "@/lib/dates";
 import { getActivities } from "@/lib/icu";
 import { weekFor } from "@/lib/plan-utils";
+import { loadToday } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,7 @@ export default async function SessionPage({ params }: { params: Promise<{ date: 
   const plan = loadCurrentPlan();
   const week = weekFor(plan, date);
   const today = todayIso();
+  const live = date === today ? await loadToday() : null;
   const activities = date <= today ? ((await getActivities(date, date)) ?? []) : [];
 
   return (
@@ -35,7 +38,8 @@ export default async function SessionPage({ params }: { params: Promise<{ date: 
         </p>
       </header>
 
-      <SessionCard session={session} />
+      {live?.changed && <ChangedNotice changed={live.changed} />}
+      {(!live || live.session) && <SessionCard session={live?.session ?? session} />}
 
       {activities.length > 0 && (
         <section className="rounded-2xl bg-surface border border-[var(--hairline)] p-4 space-y-2">

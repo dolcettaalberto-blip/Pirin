@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { loadSession } from "@/lib/data";
+import { todayIso } from "@/lib/dates";
 import { createWorkoutEvent } from "@/lib/icu";
+import { loadToday } from "@/lib/today";
 
 /**
- * The app's only write operation: push a session to intervals.icu as a
+ * Push a session to intervals.icu as a
  * structured workout (intervals.icu syncs it to Garmin Connect).
  */
 export async function POST(request: NextRequest) {
@@ -16,7 +18,12 @@ export async function POST(request: NextRequest) {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return NextResponse.json({ error: "date must be YYYY-MM-DD" }, { status: 400 });
   }
-  const session = loadSession(date);
+  // Today's session may have been eased by a RED or illness verdict.
+  const live = date === todayIso() ? await loadToday() : null;
+  if (live?.changed && !live.session) {
+    return NextResponse.json({ error: "Today is a rest day" }, { status: 409 });
+  }
+  const session = live ? live.session : loadSession(date);
   if (!session) {
     return NextResponse.json({ error: `no session file for ${date}` }, { status: 404 });
   }

@@ -1,12 +1,12 @@
 {
   "date": "2026-12-28",
-  "generatedAt": "2026-12-28T08:33:57.488Z",
-  "headline": "AMBER — hold the 30min recovery cap, no bump to 45",
-  "summary": "Wider picture: this is now the third low-HRV morning in a row (51→35→40→43) with RHR drifting up (45→51→50) and sleep scores sliding (83→68→78) — a real dip, not training fatigue, since TSB is strongly positive and CTL has been falling for a week (43.6 on 20 Dec down to 38.7 today, well under the 6/wk ramp ceiling, no load issue at all). Alberto has been compliant with the pullback: Sat 26 and Sun 27 were correctly softened/rested per the changelog, and today's prescribed recovery 30min is already the reduced version. HRV ticked up from 35 to 43 but is still in the low-40s, RHR at 50 is above the 49-or-lower bar needed to unlock the 45min/145bpm upgrade, so the conditional extension in the coach notes does not trigger — stick to 30min at 120-135bpm, flat, as written. Looking ahead, tomorrow's Presolana trail 1h30 (load 90) is gated on HRV 50+ and RHR ≤50 — today's numbers (HRV 43, RHR 50) sit right on the RHR line but short on HRV, so that session's status should be reassessed against tomorrow morning's readings, not decided now. No key sessions have been missed this week beyond the deliberate cuts already logged; today should not be used to make up anything.",
+  "generatedAt": "2026-12-28T08:45:00.000Z",
+  "headline": "Good call: the easy run stayed easy",
+  "summary": "Zovencedo: 37min, 5.7km, 144m D+, average 131bpm, RPE 2, load 24 against 20 planned. Slightly longer and hillier than 30min flat, with a brief 160 peak, but nothing to recover from. You logged alcohol, which can explain part of the low HRV (43) and faster breathing (15), though not a cough of several weeks.",
   "flags": [
-    "RHR at exactly 50 is borderline on the ≤50 stop-rule threshold and ≤49 upgrade threshold — don't round up",
-    "Watch sleep-breathing/cough history from 26-27 Dec; if any symptom reappears today, stop rule says full rest overrides the recovery jog",
-    "Tomorrow's Presolana 90-load trail is still gated — re-check HRV/RHR before travel, don't assume go-ahead from today's partial improvement"
+    "No second session today.",
+    "Tue 1h30 Presolana only if HRV 50+ and RHR 50 or lower. Otherwise 40min easy, max 140bpm.",
+    "Cough still there = GP call stands."
   ],
-  "suggestedChange": "If HRV stays sub-45 and RHR sub-50 tomorrow morning, consider softening Presolana to the easy 50min flat fallback instead of the full 1h30/90-load trail, to avoid stacking a third amber day into travel + altitude."
+  "suggestedChange": null
 }

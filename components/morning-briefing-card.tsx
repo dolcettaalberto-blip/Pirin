@@ -6,7 +6,10 @@ export function MorningBriefingCard({ briefing }: { briefing: Briefing }) {
   return (
     <div>
       <h2 className="text-[11px] uppercase tracking-wide text-muted font-semibold">Coach's note</h2>
-      <p className="font-semibold leading-tight mt-1">{briefing.headline.replace(/^(GREEN|AMBER|RED)\s*[:\u2014-]\s*/i, "")}</p>
+      <p className="font-semibold leading-tight mt-1 first-letter:uppercase">{briefing.headline.replace(/^(GREEN|AMBER|RED)\s*[:\u2014-]\s*/i, "")}</p>
+      {/* Long notes start folded, so they never push the check-in or session down the page. */}
+      <details open={briefing.summary.length < 420} className="mt-1">
+        <summary className="text-[13px] text-accent cursor-pointer py-1">Full note</summary>
       <p className="text-[13px] text-ink-2 leading-snug mt-1">{briefing.summary}</p>
       {briefing.flags.length > 0 && (
         <ul className="mt-2 space-y-0.5">
@@ -22,6 +25,7 @@ export function MorningBriefingCard({ briefing }: { briefing: Briefing }) {
           Suggested: {briefing.suggestedChange}. Confirm before this changes the plan.
         </p>
       )}
+      </details>
     </div>
   );
 }

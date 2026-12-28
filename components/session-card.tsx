@@ -30,7 +30,7 @@ function StepLine({ step, depth = 0 }: { step: SessionStep; depth?: number }) {
       <span className="text-ink-2 tabular w-12 shrink-0">{step.duration}</span>
       <span className="text-ink">
         {step.target ?? step.kind}
-        {step.note && <span className="text-muted"> — {step.note}</span>}
+        {step.note && <span className="text-muted">, {step.note}</span>}
       </span>
     </li>
   );

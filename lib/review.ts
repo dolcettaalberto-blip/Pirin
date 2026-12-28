@@ -37,6 +37,8 @@ export function weeklyReview(args: {
   const strained = off.hrv >= 2 || off.rhr >= 2;
 
   const say = (cause: string, action: string): Review => ({ changes, logged, cause, action });
+  if (count("fever") > 0)
+    return say("You logged a fever this week.", "No training until a full day without fever or aches. See a doctor if it lasts more than three days.");
   if (off.hrv >= 2 && off.breathing >= 2)
     return say(
       `HRV was low on ${off.hrv} nights and breathing high on ${off.breathing}. Together they point to illness more than training.`,

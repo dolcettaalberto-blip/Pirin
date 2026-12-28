@@ -1,8 +1,9 @@
-import type { CheckIn } from "./checkin";
+import type { CheckIn, Tag } from "./checkin";
 import type { Reading } from "./health";
 import type { Readiness } from "./readiness";
 
-export type Verdict = Readiness;
+/** `plan` says what the verdict does to today's session. */
+export type Verdict = Readiness & { plan: "keep" | "easy" | "rest" };
 
 /**
  * The one call on the Today tab: the readiness rule, plus breathing and the
@@ -18,11 +19,20 @@ export function computeVerdict(args: {
   checkIn: CheckIn | null;
 }): Verdict {
   const { readiness, today, hrv, breathing, checkIn } = args;
-  if (readiness.level === "unknown") return readiness;
-  let { level, instruction } = readiness;
   const reasons = [...readiness.reasons];
-  const off = (r: Reading | null) => r?.latest?.date === today && r.status === "concern";
+  const has = (tag: Tag) => checkIn?.tags.includes(tag) ?? false;
+  const rough = checkIn?.feel === "rough";
 
+  // Fever, or a cough with feeling rough, is a stop whatever the numbers say.
+  if (has("fever") || (has("cough") && rough)) {
+    if (has("fever")) reasons.push("fever logged");
+    if (has("cough")) reasons.push("cough logged");
+    if (rough) reasons.push("feeling rough");
+    return { level: "red", instruction: "Rest today", reasons, plan: "rest" };
+  }
+  if (readiness.level === "unknown") return { ...readiness, plan: "keep" };
+
+  const off = (r: Reading | null) => r?.latest?.date === today && r.status === "concern";
   const hrvLow = off(hrv) || reasons.some((r) => r.startsWith("HRV"));
   const illness = hrvLow && off(breathing);
   if (illness && breathing?.latest && breathing.usual) {
@@ -30,17 +40,12 @@ export function computeVerdict(args: {
       reasons.push(`HRV ${hrv.latest.value} (usual ${hrv.usual.low} to ${hrv.usual.high})`);
     reasons.push(`breathing ${breathing.latest.value} (usual ${breathing.usual.low} to ${breathing.usual.high})`);
   }
-
-  const cough = checkIn?.tags.includes("cough") ?? false;
-  const rough = checkIn?.feel === "rough";
-  if (cough) reasons.push("cough logged");
+  if (has("cough")) reasons.push("cough logged");
   if (rough) reasons.push("feeling rough");
 
-  if (level === "red") return { level, instruction, reasons };
-  if (cough && rough) return { level: "red", instruction: "Easy 30m flat or rest", reasons };
-  if (illness || rough || (cough && level === "amber")) {
-    level = "amber";
-    instruction = illness || cough ? "Easy only, no intensity" : "Cut 25%";
-  }
-  return { level, instruction, reasons };
+  if (readiness.level === "red") return { ...readiness, reasons, plan: "easy" };
+  if (illness || (has("cough") && readiness.level === "amber"))
+    return { level: "amber", instruction: "Easy only, no intensity", reasons, plan: "easy" };
+  if (rough) return { level: "amber", instruction: "Cut 25%", reasons, plan: "keep" };
+  return { ...readiness, reasons, plan: "keep" };
 }
