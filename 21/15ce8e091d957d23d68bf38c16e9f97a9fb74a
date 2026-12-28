@@ -1,0 +1,18 @@
+data/briefing.json
+  h_8e95be06bf4867 3,5,7,9
+lib/review.ts
+  h_8e95be06bf4867 42-46
+tests/wellbeing.test.ts
+  h_8e95be06bf4867 53-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2115ce8e091d957d23d68bf38c16e9f97a9fb74a",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
