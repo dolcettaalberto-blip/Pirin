@@ -1,0 +1,44 @@
+.github/scripts/morning-briefing.mjs
+  h_8e95be06bf4867 60,75
+app/api/icu/send-workout/route.ts
+  h_8e95be06bf4867 3,5,8,21-26
+app/page.tsx
+  h_8e95be06bf4867 1-2,9-12,14,23,76-77,82,84,88-93,99
+app/session/[date]/page.tsx
+  h_8e95be06bf4867 4,10,23,41-42
+app/week/page.tsx
+  h_8e95be06bf4867 7,79-83,103-104,177,186-188
+components/changed-notice.tsx
+  h_8e95be06bf4867 1-12
+components/check-in.tsx
+  h_8e95be06bf4867 8,21,24
+components/morning-briefing-card.tsx
+  h_8e95be06bf4867 9-12,28
+components/session-card.tsx
+  h_8e95be06bf4867 33
+data/briefing.json
+  h_8e95be06bf4867 3-5,7-9,11
+lib/adjust.ts
+  h_8e95be06bf4867 1-45
+lib/checkin.ts
+  h_8e95be06bf4867 5
+lib/review.ts
+  h_8e95be06bf4867 40-41
+lib/today.ts
+  h_8e95be06bf4867 1-42
+lib/verdict.ts
+  h_8e95be06bf4867 1,5-6,23-33,35,43,46-50
+tests/wellbeing.test.ts
+  h_8e95be06bf4867 2,5,37,57-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8b2e3c8c770010f018ab7b660f6bcf4d3fcdd0bd",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
