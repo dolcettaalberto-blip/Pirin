@@ -30,21 +30,46 @@ export function garminConfigured(): boolean {
   return Boolean(process.env.GARMIN_PERSONAL_API_KEY?.trim());
 }
 
-let cached: { token: string; expiresAt: number } | null = null;
+const TOKEN_TIMEOUT = 25_000;
+const RETRY_AFTER = 60_000;
+const EXPIRY_MARGIN = 5 * 60_000;
 
-async function bearer(force = false): Promise<string> {
-  if (!force && cached && cached.expiresAt - Date.now() > 3600_000) return cached.token;
-  const res = await fetch(`${base()}${TOKEN_PATH}`, {
-    method: "POST",
-    headers: { Authorization: `ApiKey ${process.env.GARMIN_PERSONAL_API_KEY!.trim()}` },
-    cache: "no-store",
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) throw new Error(`Garmin refused the API key (${res.status})`);
-  const token = (await res.text()).trim(); // plain-text JWT, not JSON
-  const { exp } = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
-  cached = { token, expiresAt: exp * 1000 };
-  return token;
+let cached: { token: string; expiresAt: number } | null = null;
+let pending: Promise<string> | null = null;
+let failure: { error: Error; at: number } | null = null;
+
+async function exchangeKey(): Promise<string> {
+  const started = Date.now();
+  try {
+    const res = await fetch(`${base()}${TOKEN_PATH}`, {
+      method: "POST",
+      headers: { Authorization: `ApiKey ${process.env.GARMIN_PERSONAL_API_KEY!.trim()}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(TOKEN_TIMEOUT),
+    });
+    if (!res.ok) throw new Error(`Garmin refused the API key (${res.status})`);
+    const token = (await res.text()).trim(); // plain-text JWT, not JSON
+    const { exp } = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
+    cached = { token, expiresAt: exp * 1000 };
+    failure = null;
+    console.log(`Garmin token in ${Date.now() - started}ms, valid ${Math.round((exp * 1000 - Date.now()) / 60_000)}min`);
+    return token;
+  } catch (e) {
+    const timedOut = e instanceof Error && e.name === "TimeoutError";
+    const error = timedOut ? new Error("Garmin is not answering. Try again in a few minutes.") : (e as Error);
+    failure = { error, at: Date.now() };
+    console.error(`Garmin token failed after ${Date.now() - started}ms:`, e);
+    throw error;
+  }
+}
+
+/** One exchange at a time, and a pause after a failure, so a slow Garmin is never hammered. */
+function bearer(force = false): Promise<string> {
+  if (!force && cached && cached.expiresAt - Date.now() > EXPIRY_MARGIN) return Promise.resolve(cached.token);
+  if (pending) return pending;
+  if (failure && Date.now() - failure.at < RETRY_AFTER) return Promise.reject(failure.error);
+  pending = exchangeKey().finally(() => { pending = null; });
+  return pending;
 }
 
 async function garminGet(path: string, fresh: boolean): Promise<unknown> {
@@ -109,8 +134,25 @@ function rows(v: unknown): Json[] {
   return (list as Json[] | undefined) ?? [];
 }
 
-/** Daily health history. Sleep and HRV are read in 28-day windows because Garmin caps their range. */
+let lastGood: { today: string; days: HealthDay[] } | null = null;
+
+/** Health history that survives a Garmin outage by reusing today's last complete read. */
 export async function getHealthDays(today: string, days: number): Promise<{ days: HealthDay[]; missing: string[] }> {
+  const saved = () => (lastGood?.today === today && lastGood.days.length === days ? { days: lastGood.days, missing: [] } : null);
+  try {
+    const result = await readHealthDays(today, days);
+    if (result.missing.length === 0) lastGood = { today, days: result.days };
+    else return saved() ?? result;
+    return result;
+  } catch (e) {
+    const reuse = saved();
+    if (reuse) return reuse;
+    throw e;
+  }
+}
+
+/** Daily health history. Sleep and HRV are read in 28-day windows because Garmin caps their range. */
+async function readHealthDays(today: string, days: number): Promise<{ days: HealthDay[]; missing: string[] }> {
   const oldest = addDays(today, 1 - days);
   const windows: [string, string][] = [];
   for (let from = oldest; from <= today; from = addDays(from, 28)) {

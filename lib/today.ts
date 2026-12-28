@@ -10,17 +10,25 @@ import { getActivities, getWellness } from "./icu";
 import { computeReadiness } from "./readiness";
 import { computeVerdict } from "./verdict";
 
+const GARMIN_WAIT = 6_000;
+
+/** Never holds the page up: a slow read carries on in the background and is ready for the next load. */
+async function garminHistory(today: string): Promise<HealthDay[]> {
+  const read = getHealthDays(today, 90).then((r) => r.days).catch((e) => (console.error(e), [] as HealthDay[]));
+  const giveUp = new Promise<HealthDay[]>((resolve) => setTimeout(() => resolve([]), GARMIN_WAIT));
+  return Promise.race([read, giveUp]);
+}
+
 /** Today's verdict and the session it leads to. Every screen and the watch button read this. */
 export async function loadToday() {
   const today = todayIso();
   const showHealth = authEnabled();
+  const useGarmin = showHealth && garminConfigured();
   const [icu, acts, garmin] = await Promise.all([
     getWellness(addDays(today, -45), today),
     getActivities(today, today),
     // Garmin only adds caution, so the app still works when it is down.
-    showHealth && garminConfigured()
-      ? getHealthDays(today, 90).then((r) => r.days).catch((e) => (console.error(e), [] as HealthDay[]))
-      : ([] as HealthDay[]),
+    useGarmin ? garminHistory(today) : ([] as HealthDay[]),
   ]);
   const wellness = [...(icu ?? [])].sort((a, b) => a.id.localeCompare(b.id));
   const entry = wellness.find((w) => w.id === today) ?? null;
@@ -38,5 +46,5 @@ export async function loadToday() {
   const verdict = computeVerdict({ readiness, today, hrv: reading("hrv"), breathing: reading("breathing"), checkIn });
   const activities = acts ?? [];
   const { session, changed } = adjustSession(loadSession(today), verdict, trainedToday(activities));
-  return { today, showHealth, wellness, entry, garmin, checkIn, verdict, activities, session, changed };
+  return { today, showHealth, garminDown: useGarmin && garmin.length === 0, wellness, entry, garmin, checkIn, verdict, activities, session, changed };
 }

@@ -20,7 +20,7 @@ function latestWithData(wellness: Wellness[], field: keyof Wellness): Wellness |
 }
 
 export default async function TodayPage() {
-  const { today, showHealth, wellness: sorted, entry: todayEntry, garmin, checkIn, verdict, activities, session, changed } = await loadToday();
+  const { today, showHealth, garminDown, wellness: sorted, entry: todayEntry, garmin, checkIn, verdict, activities, session, changed } = await loadToday();
   const plan = loadCurrentPlan();
   const briefing = loadBriefing();
   const todaysBriefing = briefing?.date === today ? briefing : null;
@@ -60,7 +60,7 @@ export default async function TodayPage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <div className="contents md:block md:space-y-4">
-          <VerdictCard verdict={verdict} metrics={metrics}>
+          <VerdictCard verdict={verdict} metrics={metrics} warning={garminDown ? "Garmin is not answering, so breathing is not counted in this verdict. If HRV is low, keep it easy. Reload in a minute." : null}>
             {todaysBriefing ? (
               <MorningBriefingCard briefing={todaysBriefing} />
             ) : (
