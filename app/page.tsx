@@ -1,14 +1,19 @@
-import { GarminCard } from "@/components/garmin-card";
+import { CheckInCard } from "@/components/check-in";
 import { GenerateBriefingButton } from "@/components/generate-briefing-button";
 import { MorningBriefingCard } from "@/components/morning-briefing-card";
-import { ReadinessCard } from "@/components/readiness-card";
 import { SessionCard } from "@/components/session-card";
 import { StatusStrip } from "@/components/status-strip";
+import { VerdictCard } from "@/components/verdict-card";
+import { authEnabled } from "@/lib/auth";
+import { parseCheckIn } from "@/lib/checkin";
 import { loadBriefing, loadCurrentPlan, loadSession } from "@/lib/data";
 import { addDays, formatShort, todayIso } from "@/lib/dates";
+import { garminConfigured, getHealthDays } from "@/lib/garmin";
+import { METRICS, clock, readMetric, type HealthDay, type MetricKey } from "@/lib/health";
 import { getWellness, icuConfigured, type Wellness } from "@/lib/icu";
 import { plannedLoadFor, weekFor } from "@/lib/plan-utils";
 import { computeReadiness } from "@/lib/readiness";
+import { computeVerdict } from "@/lib/verdict";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +30,15 @@ export default async function TodayPage() {
   const week = weekFor(plan, today);
   const plannedLoad = plannedLoadFor(plan, today);
 
-  const wellness = (await getWellness(addDays(today, -45), today)) ?? [];
+  const showHealth = authEnabled();
+  const [icu, garmin] = await Promise.all([
+    getWellness(addDays(today, -45), today),
+    // Garmin only adds caution, so the page still works when it is down.
+    showHealth && garminConfigured()
+      ? getHealthDays(today, 90).then((r) => r.days).catch((e) => (console.error(e), [] as HealthDay[]))
+      : ([] as HealthDay[]),
+  ]);
+  const wellness = icu ?? [];
   const sorted = [...wellness].sort((a, b) => a.id.localeCompare(b.id));
   const todayEntry = sorted.find((w) => w.id === today) ?? null;
   const prevEntry = [...sorted].reverse().find((w) => w.id < today && w.hrv != null) ?? null;
@@ -39,6 +52,24 @@ export default async function TodayPage() {
     prevHrv: prevEntry?.hrv ?? null,
     rhrBaseline,
   });
+
+  const reading = (key: MetricKey) => (garmin.length ? readMetric(garmin, METRICS.find((m) => m.key === key)!) : null);
+  const checkIn = showHealth ? parseCheckIn(todayEntry?.comments) : null;
+  const verdict = computeVerdict({ readiness, today, hrv: reading("hrv"), breathing: reading("breathing"), checkIn });
+  const night = garmin.at(-1);
+  const sleepMins = todayEntry?.sleepSecs != null ? Math.round(todayEntry.sleepSecs / 60) : null;
+  const metrics = [
+    { label: "HRV", value: todayEntry?.hrv?.toString() ?? "–" },
+    { label: "RHR", value: todayEntry?.restingHR?.toString() ?? "–" },
+    { label: "Sleep", value: sleepMins != null ? `${Math.floor(sleepMins / 60)}h${String(sleepMins % 60).padStart(2, "0")}` : "–" },
+    ...(garmin.length
+      ? [
+          { label: "Breathing", value: night?.breathing?.toString() ?? "–" },
+          { label: "Bed", value: night?.bed != null ? clock(night.bed) : "–" },
+          { label: "Battery peak", value: night?.battery?.toString() ?? "–" },
+        ]
+      : []),
+  ];
 
   const latestCtl = latestWithData(sorted, "ctl");
   const spark = sorted
@@ -58,26 +89,15 @@ export default async function TodayPage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <div className="contents md:block md:space-y-4">
-          <section
-            className={`rounded-2xl bg-surface border border-[var(--hairline)] p-4 ${todaysBriefing ? "" : "order-4 md:order-none"}`}
-          >
+          <VerdictCard verdict={verdict} metrics={metrics}>
             {todaysBriefing ? (
               <MorningBriefingCard briefing={todaysBriefing} />
             ) : (
-              <div>
-                <h2 className="text-[11px] uppercase tracking-wide text-muted font-semibold">Coach's note</h2>
-                <p className="text-[13px] text-ink-2 leading-snug mt-1">No briefing yet today.</p>
-              </div>
+              <p className="text-[13px] text-ink-2">No coach's note yet today.</p>
             )}
             <GenerateBriefingButton hasToday={Boolean(todaysBriefing)} />
-          </section>
-          <ReadinessCard
-            readiness={readiness}
-            hrv={todayEntry?.hrv ?? null}
-            restingHR={todayEntry?.restingHR ?? null}
-            sleepSecs={todayEntry?.sleepSecs ?? null}
-          />
-          <GarminCard date={today} />
+          </VerdictCard>
+          {showHealth && icuConfigured() && <CheckInCard current={checkIn} />}
           <div className="order-3 md:order-none">
             <StatusStrip ctl={latestCtl?.ctl ?? null} atl={latestWithData(sorted, "atl")?.atl ?? null} spark={spark} />
           </div>

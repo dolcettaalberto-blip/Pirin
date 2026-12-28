@@ -51,7 +51,7 @@ export function computeReadiness(input: ReadinessInput): Readiness {
   // Amber triggers are deviation warnings, so they override the absolute green
   // thresholds (e.g. RHR 50 is green-legal but still amber if baseline is 45).
   const reasons: string[] = [];
-  if (hrv < 45) reasons.push(`HRV ${hrv} — low`);
+  if (hrv < 45) reasons.push(`HRV ${hrv}, low`);
   if (input.prevHrv != null && input.prevHrv - hrv > 10) reasons.push(`HRV dropped ${input.prevHrv - hrv} overnight`);
   if (rhrElevated) reasons.push(`RHR ${restingHR} ≥ baseline+4`);
   else if (restingHR > 50) reasons.push(`RHR ${restingHR} (>50)`);

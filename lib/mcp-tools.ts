@@ -25,7 +25,7 @@ export const TOOLS: ToolDef[] = [
     title: "Get wellness data",
     description:
       "Daily wellness from intervals.icu for a date range: HRV, resting HR, sleep seconds and score, " +
-      "and intervals.icu's own CTL/ATL. This is the data that used to be downloaded as wellness.csv. " +
+      "weight, VO2 max, intervals.icu's own CTL/ATL, and comments holding [check-in] and [blood] lines. This is the data that used to be downloaded as wellness.csv. " +
       "Always live, never cached.",
     inputSchema: {
       type: "object",
@@ -205,6 +205,7 @@ export async function callTool(name: string, args: Record<string, unknown>) {
         .map((w) => ({
           date: w.id, hrv: w.hrv, restingHR: w.restingHR, sleepSecs: w.sleepSecs,
           sleepScore: w.sleepScore, readiness: w.readiness, ctl: w.ctl, atl: w.atl,
+          weight: w.weight, vo2max: w.vo2max, comments: w.comments,
         }))
         .sort((a, b) => a.date.localeCompare(b.date));
       return text(JSON.stringify({ count: lean.length, rows: lean }, null, 1));

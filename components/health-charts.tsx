@@ -2,16 +2,11 @@
 
 import { useState, type PointerEvent } from "react";
 import { formatShort } from "@/lib/dates";
-import type { HealthDay, MetricDef, Reading } from "@/lib/health";
+import { clock, type HealthDay, type MetricDef, type Reading } from "@/lib/health";
 
 const W = 320;
 const H = 84;
 const PAD = 6;
-
-export const clock = (h: number) => {
-  const mins = ((Math.round(h * 60) % 1440) + 1440) % 1440;
-  return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
-};
 
 function usePick(count: number) {
   const [picked, setPicked] = useState<number | null>(null);

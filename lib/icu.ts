@@ -15,6 +15,9 @@ export type Wellness = {
   sleepSecs: number | null;
   sleepScore: number | null;
   readiness: number | null;
+  weight?: number | null;
+  vo2max?: number | null;
+  comments?: string | null;
 };
 
 export type Activity = {
@@ -78,7 +81,7 @@ async function runLthr(): Promise<number> {
 }
 
 /**
- * The app's single write operation: create a WORKOUT calendar event on
+ * Create a WORKOUT calendar event on
  * intervals.icu (which syncs to Garmin Connect as a structured workout).
  * `description` is intervals.icu native workout step syntax.
  */
@@ -111,4 +114,32 @@ export async function createWorkoutEvent(args: {
   }
   const json = (await res.json()) as { id: number };
   return { ok: true, id: json.id };
+}
+
+/**
+ * Rewrite the comment on one wellness day. Only that field is sent, so synced
+ * values stay untouched, and a failed read aborts rather than losing text.
+ */
+export async function editWellnessComment(
+  date: string,
+  edit: (comments: string | null) => string
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const creds = credentials();
+  if (!creds) return { ok: false, error: "intervals.icu is not connected" };
+  const day = await icuGet<Wellness>(`/wellness/${date}`, true);
+  if (!day) return { ok: false, error: "Could not read intervals.icu. Nothing was saved." };
+  const res = await fetch(`${BASE}/athlete/${creds.athleteId}/wellness/${date}`, {
+    method: "PUT",
+    headers: {
+      Authorization: "Basic " + Buffer.from(`API_KEY:${creds.key}`).toString("base64"),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ comments: edit(day.comments ?? null) }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    console.error(`intervals.icu PUT /wellness failed: ${res.status} ${await res.text()}`);
+    return { ok: false, error: `intervals.icu refused the update (${res.status})` };
+  }
+  return { ok: true };
 }

@@ -54,7 +54,7 @@ export function TabBar() {
           Pirin <span className="text-accent">Tracker</span>
         </span>
         {TABS.map((tab) => {
-          const active = pathname === tab.href || (tab.href === "/week" && pathname.startsWith("/session/"));
+          const active = pathname === tab.href || (tab.href === "/week" && pathname.startsWith("/session/")) || (tab.href === "/health" && pathname.startsWith("/health/"));
           return (
             <Link
               key={tab.href}

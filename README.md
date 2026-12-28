@@ -6,8 +6,9 @@ Single view of: today's readiness + session, the current week, and CTL trajector
 - **Live fitness data:** intervals.icu API (wellness + activities), fetched server-side only, cached 1 h.
 - **Plan data:** JSON files in [`/data`](data/) — edited by a Claude coaching project; schema and update
   workflow documented in [`data/SCHEMA.md`](data/SCHEMA.md). Push to `main` → Railway redeploys.
-- **The only write:** the "Send to watch" button, which creates a WORKOUT event on the intervals.icu
-  calendar (syncs to Garmin Connect automatically as a structured workout).
+- **Health data:** Garmin Connect Personal API, read-only. Shown only when `APP_PASSWORD` turns the login on.
+- **Writes to intervals.icu:** "Send to watch" creates a WORKOUT event on the calendar (syncs to Garmin
+  Connect). Check-ins and blood tests are saved as `[check-in]` and `[blood]` lines in the day's wellness comment.
 
 ## Stack
 

@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-27",
-  "generatedAt": "2026-12-27T07:00:06.000Z",
-  "headline": "AMBER: rest today, no run",
-  "summary": "HRV 40 after 35 yesterday: second low night. RHR 51, up from 45 on Thursday. Sleep 7h00 but score 68. TSB +13, so this is not training fatigue. Saturday's 33min at 121bpm was executed as asked (load 16).",
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T08:10:00.000Z",
+  "headline": "AMBER: 30min easy at most, or rest",
+  "summary": "HRV 43 against a usual 48 to 68, third low night running. Breathing 15 against a usual 11.9 to 14.1, high since 26 Dec. RHR 50, sleep 7h29, TSB +16. Load is low and sleep is up, so this looks more like illness than training fatigue.",
   "flags": [
-    "RHR has risen 3 days running while HRV fell: possible early infection. Fever, sore throat or aches = no training until clear.",
-    "Mon 28 Berici recon is off: it needed HRV 50+ on both mornings."
+    "Cough for several weeks plus low HRV and faster breathing: call the GP today. Any fever, aches or breathlessness = rest.",
+    "Today stays at 30min flat, 120-135bpm. Tue 1h30 only if HRV 50+ and RHR 50 or lower."
   ],
-  "suggestedChange": "Already in the plan: Sun rest, Mon 30min at 120-135bpm (45min if HRV 50+ and RHR 49 or lower), Tue 1h30 trail only if HRV 50+ and RHR 50 or lower."
+  "suggestedChange": null
 }

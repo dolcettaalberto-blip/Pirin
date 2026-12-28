@@ -116,3 +116,9 @@ export function headline(days: HealthDay[], today: string): { title: string; det
     alert: true,
   };
 }
+
+/** Hours from midnight to a wall-clock time. */
+export const clock = (h: number) => {
+  const mins = ((Math.round(h * 60) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+};

@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { MetricCard, SleepWindow } from "@/components/health-charts";
+import { WeeklyReview } from "@/components/weekly-review";
 import { authEnabled } from "@/lib/auth";
-import { formatShort, todayIso } from "@/lib/dates";
+import { parseCheckIn } from "@/lib/checkin";
+import { addDays, formatShort, todayIso } from "@/lib/dates";
 import { garminConfigured, getHealthDays } from "@/lib/garmin";
 import { METRICS, headline, readMetric } from "@/lib/health";
+import { getActivities, getWellness } from "@/lib/icu";
+import { weeklyReview } from "@/lib/review";
 
 export const dynamic = "force-dynamic";
 
@@ -27,8 +31,15 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
   const range = RANGES.includes(asked) ? asked : RANGES[0];
   const today = todayIso();
   let data: Awaited<ReturnType<typeof getHealthDays>>;
+  let wellness: Awaited<ReturnType<typeof getWellness>>;
+  let activities: Awaited<ReturnType<typeof getActivities>>;
+  const weekStart = addDays(today, -6);
   try {
-    data = await getHealthDays(today, BASELINE_DAYS);
+    [data, wellness, activities] = await Promise.all([
+      getHealthDays(today, BASELINE_DAYS),
+      getWellness(weekStart, today),
+      getActivities(addDays(today, -13), today),
+    ]);
   } catch (e) {
     console.error(e);
     return <Notice text={e instanceof Error ? e.message : "Garmin is unreachable."} />;
@@ -36,6 +47,18 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
   const { days, missing } = data;
   const shown = days.slice(-range);
   const top = headline(days, today);
+  const load = (inWeek: boolean) =>
+    (activities ?? [])
+      .filter((a) => a.start_date_local.slice(0, 10) >= weekStart === inWeek)
+      .reduce((sum, a) => sum + (a.icu_training_load ?? 0), 0);
+  const fitness = [...(wellness ?? [])].sort((a, b) => a.id.localeCompare(b.id)).findLast((w) => w.ctl != null && w.atl != null);
+  const review = weeklyReview({
+    days,
+    checkIns: (wellness ?? []).flatMap((w) => parseCheckIn(w.comments) ?? []),
+    loadNow: load(true),
+    loadBefore: load(false),
+    tsb: fitness ? fitness.ctl! - fitness.atl! : null,
+  });
   const cell = (v: number | null, decimals: number) => (v == null ? "–" : v.toFixed(decimals));
 
   return (
@@ -65,6 +88,8 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
         {missing.length > 0 && <p className="text-[13px] text-ink-2 mt-1">Garmin did not return: {missing.join(", ")}.</p>}
       </section>
 
+      <WeeklyReview review={review} />
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {METRICS.map((def) => (
           <MetricCard key={def.key} def={def} reading={readMetric(days, def)} days={shown} />
@@ -72,6 +97,10 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
       </div>
       <SleepWindow days={shown} />
       <p className="text-[12px] text-muted">Shaded band: your usual range, the average of the last 90 days plus or minus one standard deviation.</p>
+
+      <Link href="/health/long-term" className="block rounded-2xl bg-surface border border-[var(--hairline)] p-4 text-[13px] font-semibold text-accent">
+        Long term: VO2 max, weight, blood tests
+      </Link>
 
       <details className="rounded-2xl bg-surface border border-[var(--hairline)] p-4">
         <summary className="text-[13px] font-semibold cursor-pointer">All numbers</summary>
