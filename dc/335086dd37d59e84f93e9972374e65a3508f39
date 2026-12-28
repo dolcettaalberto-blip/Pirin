@@ -1,0 +1,20 @@
+components/check-in.tsx
+  h_8e95be06bf4867 8
+lib/checkin.ts
+  h_8e95be06bf4867 5
+lib/review.ts
+  h_8e95be06bf4867 54-55
+tests/wellbeing.test.ts
+  h_8e95be06bf4867 14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dc335086dd37d59e84f93e9972374e65a3508f39",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
