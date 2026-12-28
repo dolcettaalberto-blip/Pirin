@@ -1,0 +1,40 @@
+.github/scripts/morning-briefing.mjs
+  h_8e95be06bf4867 60
+app/health/page.tsx
+  h_8e95be06bf4867 2,10-11,17,38,43-44,55-58,61-63,66-67,102
+app/page.tsx
+  h_8e95be06bf4867 23,63
+components/check-in.tsx
+  h_8e95be06bf4867 8
+components/effects-card.tsx
+  h_8e95be06bf4867 1-31
+components/verdict-card.tsx
+  h_8e95be06bf4867 12,31
+components/weekly-review.tsx
+  h_8e95be06bf4867 30
+lib/checkin.ts
+  h_8e95be06bf4867 5
+lib/factors.ts
+  h_8e95be06bf4867 1-85
+lib/icu.ts
+  h_8e95be06bf4867 2,33,77-82
+lib/review.ts
+  h_8e95be06bf4867 2,14-15,20,39-45,63-65
+lib/today.ts
+  h_8e95be06bf4867 7,30-31,49-55,57
+tests/factors.test.ts
+  h_8e95be06bf4867 1-37
+tests/wellbeing.test.ts
+  h_8e95be06bf4867 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "98e8d45a678f3e163031c13f636cdba32935c08b",
+  "prompts": {},
+  "humans": {
+    "h_8e95be06bf4867": {
+      "author": "Alberto Dolcetta <dolcetta.alberto@gmail.com>"
+    }
+  }
+}
