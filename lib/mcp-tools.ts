@@ -232,7 +232,7 @@ export async function callTool(name: string, args: Record<string, unknown>) {
       if (!ISO.test(date)) return fail("date must be an ISO date (YYYY-MM-DD)");
       if (!garminConfigured()) return fail("Set GARMIN_PERSONAL_API_KEY in Railway.");
       const raw = await getGarminRaw(date, true);
-      const sleep = { ...((raw.sleep?.dailySleepDTO as Record<string, unknown>) ?? {}) };
+      const sleep = { ...((raw.sleep?.dailySleepDTO as Record<string, unknown>) ?? raw.sleep ?? {}) };
       delete sleep.userProfilePK;
       return text(JSON.stringify({ night: toNight(date, raw), rawSleep: sleep, rawHrv: raw.hrv?.hrvSummary ?? raw.hrv }, null, 1));
     }

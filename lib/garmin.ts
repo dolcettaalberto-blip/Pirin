@@ -78,7 +78,8 @@ export async function getGarminRaw(date: string, fresh = false): Promise<{ sleep
 }
 
 export function toNight(date: string, raw: { sleep: Json | null; hrv: Json | null }): GarminNight {
-  const s = (raw.sleep?.dailySleepDTO ?? {}) as Json;
+  // The Personal API returns the sleep object flat; only the older web API wraps it.
+  const s = (raw.sleep?.dailySleepDTO ?? raw.sleep ?? {}) as Json;
   const h = (raw.hrv?.hrvSummary ?? raw.hrv ?? {}) as Json;
   const scores = s.sleepScores as { overall?: { value?: unknown } } | undefined;
   return {
