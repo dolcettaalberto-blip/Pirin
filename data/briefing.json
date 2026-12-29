@@ -1,12 +1,11 @@
 {
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T08:55:00.000Z",
-  "headline": "Good call: the easy run stayed easy",
-  "summary": "Zovencedo: 37min, 5.7km, 144m D+, average 131bpm, RPE 2, load 24 against 20 planned. Nothing to recover from. Wine on the evenings of 25, 26 and 27 Dec lines up with all three low-HRV, fast-breathing nights, so alcohol is now the likeliest cause, ahead of illness.",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T13:27:01.526Z",
+  "headline": "Long run swapped for skiing, not a run day lost but watch the pattern",
+  "summary": "Today's prescribed trail long run (90min, Presolana) became a 1h29 alpine ski day instead (326m D+, load only 9, HR mostly flat around 73-77bpm). That's not a training swap Alberto flagged in advance, and it leaves this week's only real aerobic volume day undone. HRV is back to 53 and RHR 46, readiness is fine, but this is now the third week-6 session (Sat, Sun, Mon) that underdelivered against plan while the illness/travel gate was active. No long run has landed since the Dec 20 Presolana cut. Tomorrow and Wed are easy 45min days as written; nothing big looms until next week, so no urgent CTL problem, but the long-run gap is widening.",
   "flags": [
-    "Test: no alcohol tonight or tomorrow. HRV 50+ and breathing 14 or lower by Wed = it was the wine. If not, treat as illness.",
-    "Tue 1h30 Presolana only if HRV 50+ and RHR 50 or lower. Otherwise 40min easy, max 140bpm.",
-    "If the cough is still there, see the GP whatever the numbers do."
+    "Illness-gate week (26-29 Dec) has now fully erased the week's long run and most quality; casual block means no formal make-up, but the pattern is worth naming before Build 1 starts in week 8.",
+    "Ski session load (9) is noise for CTL tracking given low HR and no run-specific loading; don't read today's low ctlLoad as recovery credit."
   ],
-  "suggestedChange": null
+  "suggestedChange": "Consider swapping Wed 31 Dec's easy 46min into a slightly longer trail outing (e.g. 70-80min) to partially recover some of the missed long-run stimulus, if HRV stays >=50 and legs feel fresh."
 }
