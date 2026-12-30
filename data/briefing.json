@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-29",
-  "generatedAt": "2026-12-29T13:27:01.526Z",
-  "headline": "Long run swapped for skiing, not a run day lost but watch the pattern",
-  "summary": "Today's prescribed trail long run (90min, Presolana) became a 1h29 alpine ski day instead (326m D+, load only 9, HR mostly flat around 73-77bpm). That's not a training swap Alberto flagged in advance, and it leaves this week's only real aerobic volume day undone. HRV is back to 53 and RHR 46, readiness is fine, but this is now the third week-6 session (Sat, Sun, Mon) that underdelivered against plan while the illness/travel gate was active. No long run has landed since the Dec 20 Presolana cut. Tomorrow and Wed are easy 45min days as written; nothing big looms until next week, so no urgent CTL problem, but the long-run gap is widening.",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T09:58:55.915Z",
+  "headline": "Casual week, no session yet — easy 50min stands, but stop watching the long run that keeps vanishing",
+  "summary": "HRV 46, RHR 48, sleep 6.7h: amber-ish but recovering (35 on the 26th, now trending up with alcohol noted two nights). Bigger issue is the week: Presolana long run (90) became a 9-load ski day, and this is the third weekend trail/long day in a row swapped or cut. CTL has drifted to 37.7, well off plan. Today's easy 50min stands as written, nothing to chase.",
   "flags": [
-    "Illness-gate week (26-29 Dec) has now fully erased the week's long run and most quality; casual block means no formal make-up, but the pattern is worth naming before Build 1 starts in week 8.",
-    "Ski session load (9) is noise for CTL tracking given low HR and no run-specific loading; don't read today's low ctlLoad as recovery credit."
+    "Three straight weekends (Berici recon, Presolana) lost to swaps or low-load alternatives, not just today's card",
+    "CTL rode down from ~42 to 37.7 over the week; this is a casual/holiday block so no ramp violation, but worth flagging before Jan 4 ski+Milan week starts",
+    "Alcohol noted two consecutive check-ins (28th, 30th): treat as a mild explanatory factor for the HRV dip, not a red flag on its own"
   ],
-  "suggestedChange": "Consider swapping Wed 31 Dec's easy 46min into a slightly longer trail outing (e.g. 70-80min) to partially recover some of the missed long-run stimulus, if HRV stays >=50 and legs feel fresh."
+  "suggestedChange": "No change to today. Consider whether Presolana trail volume should be rescheduled this week before the Jan 4 ski/Milan week, given three consecutive long-run misses."
 }
