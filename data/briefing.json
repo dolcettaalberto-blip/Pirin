@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-30",
-  "generatedAt": "2026-12-30T09:58:55.915Z",
-  "headline": "Casual week, no session yet — easy 50min stands, but stop watching the long run that keeps vanishing",
-  "summary": "HRV 46, RHR 48, sleep 6.7h: amber-ish but recovering (35 on the 26th, now trending up with alcohol noted two nights). Bigger issue is the week: Presolana long run (90) became a 9-load ski day, and this is the third weekend trail/long day in a row swapped or cut. CTL has drifted to 37.7, well off plan. Today's easy 50min stands as written, nothing to chase.",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T13:26:41.114Z",
+  "headline": "GREEN but week is load-creeping and the long run keeps vanishing — today stays easy as written",
+  "summary": "HRV 54, RHR 51 (altitude noise, ignore), sleep 6.9h: green, legs are fine. But the real story is three weekend long-runs in a row swapped for short or wrong-sport sessions: Sat 29 Dec's 90min trail became a 9-load ski outing, and yesterday's \"easy 50min\" turned into a 95-load, 430m D+ trail hammered at avg HR 153 (feel still Good). Casual block, no make-up, but the pattern of skipping prescribed long days while overcooking \"easy\" ones is worth naming before Build starts Jan 11.",
   "flags": [
-    "Three straight weekends (Berici recon, Presolana) lost to swaps or low-load alternatives, not just today's card",
-    "CTL rode down from ~42 to 37.7 over the week; this is a casual/holiday block so no ramp violation, but worth flagging before Jan 4 ski+Milan week starts",
-    "Alcohol noted two consecutive check-ins (28th, 30th): treat as a mild explanatory factor for the HRV dip, not a red flag on its own"
+    "Yesterday's 'easy' run ran 50min over prescription and at marathon-ish HR (153 avg, cap should've been ~150) - call it done but note the drift",
+    "No long mountain day landed in 10 days (Presolana swap, ski swap); fine for a holiday week but flag before Build 1 week 8",
+    "Today's strides are fine per stop-rule (sleep 6.9h clears the 5h30 floor)"
   ],
-  "suggestedChange": "No change to today. Consider whether Presolana trail volume should be rescheduled this week before the Jan 4 ski/Milan week, given three consecutive long-run misses."
+  "suggestedChange": "Keep today's easy 46min + 4 strides as written. Suggest a short check-in before Jan 11 Build 1 to confirm the missed long-run volume doesn't need a one-off bump in week 7, rather than silently starting Build behind on long-run conditioning."
 }
