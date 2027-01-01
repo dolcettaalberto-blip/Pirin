@@ -1,12 +1,12 @@
 {
   "date": "2027-01-01",
-  "generatedAt": "2027-01-01T14:40:36.461Z",
+  "generatedAt": "2027-01-01T14:44:44.862Z",
   "headline": "RED: chest symptoms, full rest, no skiing or training",
-  "summary": "Productive chest cough and weakness, no fever. Garmin overnight HRV 48 (baseline 53-73), weekly average 45, status LOW; average sleeping HR 56. The intervals.icu row shows HRV 29 and RHR 69, which does not match the night and probably comes from a daytime reading. CTL 38, TSB +12: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change today.",
+  "summary": "Productive chest cough and weakness, no fever. Garmin overnight HRV 48 (baseline 53-73), weekly average 45, status LOW; average sleeping HR 56. HRV 29 and RHR 69 in intervals.icu come from a Garmin Health Snapshot taken while awake and unwell, not from the night. CTL 38, TSB +12: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change today.",
   "flags": [
+    "Use overnight HRV 48 for 1 Jan: the snapshot values 29 / 69 distort the tracker's 14-day HRV and RHR averages",
     "Alcohol and a late meal explain part of the low night, not a productive chest cough with weakness",
     "Cough has lasted several weeks and is now worse: GP check advised",
-    "HRV 29 / RHR 69 source unconfirmed: do not compare with overnight baselines",
     "No +10% bias while chest symptoms are present"
   ],
   "suggestedChange": "Thu 7 Jan easy 50min only if chest symptoms and weakness have been gone for 2 days and overnight HRV and RHR are back near normal. Otherwise rest. Sat 9 Jan 2h long run to be reviewed on Thu 7 Jan."
