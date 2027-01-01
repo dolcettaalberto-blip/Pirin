@@ -1,13 +1,12 @@
 {
   "date": "2027-01-01",
-  "generatedAt": "2027-01-01T14:44:44.862Z",
-  "headline": "RED: chest symptoms, full rest, no skiing or training",
-  "summary": "Productive chest cough and weakness, no fever. Garmin overnight HRV 48 (baseline 53-73), weekly average 45, status LOW; average sleeping HR 56. HRV 29 and RHR 69 in intervals.icu come from a Garmin Health Snapshot taken while awake and unwell, not from the night. CTL 38, TSB +12: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change today.",
+  "generatedAt": "2027-01-01T20:22:58.052Z",
+  "headline": "RED: GP advice is 3 days at home, full rest, no skiing",
+  "summary": "Evening update: temperature 35.8, productive cough, general malaise. GP advice by message: 3 days at home in the warm, plenty of water, forced rest. That covers Sat 2 to Mon 4 Jan. Overnight HRV 48, resting HR 51, TSB +12: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change.",
   "flags": [
-    "Use overnight HRV 48 for 1 Jan: the snapshot values 29 / 69 distort the tracker's 14-day HRV and RHR averages",
-    "Alcohol and a late meal explain part of the low night, not a productive chest cough with weakness",
-    "Cough has lasted several weeks and is now worse: GP check advised",
-    "No +10% bias while chest symptoms are present"
+    "No skiing Sat 2 to Mon 4 Jan; after that only once chest symptoms and weakness are gone",
+    "Tell the GP the cough has lasted several weeks and got worse on 1 Jan",
+    "No +10% bias until symptom-free"
   ],
-  "suggestedChange": "Thu 7 Jan easy 50min only if chest symptoms and weakness have been gone for 2 days and overnight HRV and RHR are back near normal. Otherwise rest. Sat 9 Jan 2h long run to be reviewed on Thu 7 Jan."
+  "suggestedChange": "Thu 7 Jan: 30min easy instead of 50min, and only after 2 symptom-free days. Sat 9 Jan 2h long run is unlikely to stand as planned. Both to be decided Thu 7 Jan."
 }
