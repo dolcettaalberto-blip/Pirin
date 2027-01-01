@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-31",
-  "generatedAt": "2026-12-31T13:26:41.114Z",
-  "headline": "GREEN but week is load-creeping and the long run keeps vanishing — today stays easy as written",
-  "summary": "HRV 54, RHR 51 (altitude noise, ignore), sleep 6.9h: green, legs are fine. But the real story is three weekend long-runs in a row swapped for short or wrong-sport sessions: Sat 29 Dec's 90min trail became a 9-load ski outing, and yesterday's \"easy 50min\" turned into a 95-load, 430m D+ trail hammered at avg HR 153 (feel still Good). Casual block, no make-up, but the pattern of skipping prescribed long days while overcooking \"easy\" ones is worth naming before Build starts Jan 11.",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T10:17:50.780Z",
+  "headline": "REST — no session logged, and that's correct call today",
+  "summary": "Last 10 days show a casual New Year block underdelivering: Sat 26 recon became 30min recovery, Sun 27 rest, Mon 28 recovery, and Tue 29's prescribed 1h30 Presolana trail (90) turned into a 9-load ski outing. Wed 30 partly compensated with a strong 95-load trail, feel good, but Tue's 31 Dec easy run was skipped entirely. Today (1 Jan) HRV 48 is decent but comments say \"rough, cough, alcohol, late meal\" and steps are near zero. This is not training fatigue, it's illness plus a late night. No session prescribed for today, correctly: stay at rest until the cough clears.",
   "flags": [
-    "Yesterday's 'easy' run ran 50min over prescription and at marathon-ish HR (153 avg, cap should've been ~150) - call it done but note the drift",
-    "No long mountain day landed in 10 days (Presolana swap, ski swap); fine for a holiday week but flag before Build 1 week 8",
-    "Today's strides are fine per stop-rule (sleep 6.9h clears the 5h30 floor)"
+    "CTL has drifted down to 38 (from 41 a week ago) through a casual block with lots of missed/swapped sessions; this is by design for a recovery-ish holiday week, not a red flag yet.",
+    "Week 7 (starting Jan 4) is 'Ski + Milan' with a 120-load Saturday: only 3 days away, so today's rest is fine but don't let the cough linger into that week without reassessing.",
+    "Watch for repeat late-alcohol nights suppressing next-morning HRV; pattern seen 28, 30 Dec and again today."
   ],
-  "suggestedChange": "Keep today's easy 46min + 4 strides as written. Suggest a short check-in before Jan 11 Build 1 to confirm the missed long-run volume doesn't need a one-off bump in week 7, rather than silently starting Build behind on long-run conditioning."
+  "suggestedChange": "If cough persists tomorrow, consider pushing the easy 46min+strides session (missed 31 Dec) to whenever he's clear, not stacking it onto Jan 4 ski week without a normal wellness read first."
 }
