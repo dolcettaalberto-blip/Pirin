@@ -7,6 +7,7 @@
 
 import fs from "node:fs";
 import { withFeelLabels } from "./feel.mjs";
+import { applyOvernight } from "./overnight.mjs";
 
 const ICU_API_KEY = process.env.ICU_API_KEY;
 const ICU_ATHLETE_ID = process.env.ICU_ATHLETE_ID || "i434859";
@@ -91,10 +92,11 @@ async function main() {
   const today = todayIso();
   const since = addDaysIso(today, -30);
 
-  const [wellness, rawActivities] = await Promise.all([
+  const [rawWellness, rawActivities] = await Promise.all([
     icuGet(`/api/v1/athlete/${ICU_ATHLETE_ID}/wellness?oldest=${since}&newest=${today}`),
     icuGet(`/api/v1/athlete/${ICU_ATHLETE_ID}/activities?oldest=${since}&newest=${today}`),
   ]);
+  const wellness = applyOvernight(rawWellness, process.env.OVERNIGHT);
   // Resolve `feel` to its word here so no bare 1-5 reaches the prompt.
   const activities = withFeelLabels(rawActivities);
 

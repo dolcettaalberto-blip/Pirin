@@ -2,8 +2,9 @@ import "server-only";
 import { buildDigest } from "./digest";
 import { listSessionDates, loadChangelog, loadCurrentPlan, loadOriginalPlan, loadSession } from "./data";
 import { addDays, todayIso } from "./dates";
-import { garminConfigured, getGarminRaw, toNight } from "./garmin";
+import { garminConfigured, garminHistory, getGarminRaw, toNight } from "./garmin";
 import { commitFiles, getRepoJson, githubConfigured } from "./github";
+import { withOvernight } from "./health";
 import { getActivities, getWellness, icuConfigured } from "./icu";
 import { applyUpdate, validateState, type PlanUpdate, type RepoState } from "./plan-validate";
 import { BriefingSchema, type Changelog, type Plan, type Session } from "./schemas";
@@ -24,7 +25,8 @@ export const TOOLS: ToolDef[] = [
     name: "get_wellness",
     title: "Get wellness data",
     description:
-      "Daily wellness from intervals.icu for a date range: HRV, resting HR, sleep seconds and score, " +
+      "Daily wellness for a date range. HRV and resting HR are Garmin overnight values for the last 90 days " +
+      "(Health Snapshots excluded; recoverySource says if Garmin was unavailable). From intervals.icu: sleep seconds and score, " +
       "weight, VO2 max, intervals.icu's own CTL/ATL, and comments holding [check-in] and [blood] lines. This is the data that used to be downloaded as wellness.csv. " +
       "Always live, never cached.",
     inputSchema: {
@@ -199,7 +201,11 @@ export async function callTool(name: string, args: Record<string, unknown>) {
       const range = requireRange(args);
       if (typeof range === "string") return fail(range);
       if (!icuConfigured()) return fail("intervals.icu is not configured on this deployment.");
-      const rows = await getWellness(range.oldest, range.newest, true);
+      const [icu, garmin] = await Promise.all([
+        getWellness(range.oldest, range.newest, true),
+        garminHistory(todayIso(), 15_000, true),
+      ]);
+      const rows = icu && withOvernight(icu, garmin);
       if (!rows) return fail("intervals.icu request failed.");
       const lean = rows
         .map((w) => ({
@@ -208,7 +214,10 @@ export async function callTool(name: string, args: Record<string, unknown>) {
           weight: w.weight, vo2max: w.vo2max, comments: w.comments,
         }))
         .sort((a, b) => a.date.localeCompare(b.date));
-      return text(JSON.stringify({ count: lean.length, rows: lean }, null, 1));
+      const recoverySource = garmin.length
+        ? "garmin overnight, last 90 days; intervals.icu before that"
+        : "intervals.icu only, may be a daytime Health Snapshot";
+      return text(JSON.stringify({ count: lean.length, recoverySource, rows: lean }, null, 1));
     }
 
     case "get_activities": {

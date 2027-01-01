@@ -4,6 +4,7 @@ Mobile-first training dashboard for trail-race training blocks — currently **V
 Single view of: today's readiness + session, the current week, and CTL trajectory vs plan.
 
 - **Live fitness data:** intervals.icu API (wellness + activities), fetched server-side only, cached 1 h.
+- **HRV and RHR:** Garmin overnight values for the last 90 days. intervals.icu is the fallback only when Garmin is down, because Health Snapshots overwrite the night there.
 - **Plan data:** JSON files in [`/data`](data/) — edited by a Claude coaching project; schema and update
   workflow documented in [`data/SCHEMA.md`](data/SCHEMA.md). Push to `main` → Railway redeploys.
 - **Health data:** Garmin Connect Personal API, read-only. Shown only when `APP_PASSWORD` turns the login on.

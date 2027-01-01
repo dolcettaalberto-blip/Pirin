@@ -6,7 +6,7 @@ import { authEnabled } from "@/lib/auth";
 import { parseCheckIn } from "@/lib/checkin";
 import { addDays, formatShort, todayIso } from "@/lib/dates";
 import { garminConfigured, getHealthDays } from "@/lib/garmin";
-import { METRICS, headline, readMetric } from "@/lib/health";
+import { METRICS, headline, readMetric, withOvernight } from "@/lib/health";
 import { factorEffects, nightFactors } from "@/lib/factors";
 import { getActivityTimes, getWellness } from "@/lib/icu";
 import { weeklyReview } from "@/lib/review";
@@ -48,6 +48,7 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
     return <Notice text={e instanceof Error ? e.message : "Garmin is unreachable."} />;
   }
   const { days, missing } = data;
+  const nightly = withOvernight(wellness ?? [], days);
   const shown = days.slice(-range);
   const top = headline(days, today);
   const load = (inWeek: boolean) =>
@@ -60,7 +61,7 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
   const fitness = [...(wellness ?? [])].sort((a, b) => a.id.localeCompare(b.id)).findLast((w) => w.ctl != null && w.atl != null);
   const checkIns = new Map((wellness ?? []).flatMap((w) => { const c = parseCheckIn(w.comments); return c ? [[w.id, c] as const] : []; }));
   const nights = nightFactors({ dates: Array.from({ length: YEAR }, (_, i) => addDays(today, i + 1 - YEAR)), activities: activities ?? [], days, checkIns });
-  const effects = factorEffects(nights, new Map((wellness ?? []).flatMap((w) => (w.hrv == null ? [] : [[w.id, w.hrv] as const]))));
+  const effects = factorEffects(nights, new Map(nightly.flatMap((w) => (w.hrv == null ? [] : [[w.id, w.hrv] as const]))));
   const review = weeklyReview({
     days,
     checkIns: [...checkIns].filter(([date]) => date >= weekStart).map(([, c]) => c),

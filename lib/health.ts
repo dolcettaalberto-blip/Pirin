@@ -81,6 +81,26 @@ export function mergeHealth(args: {
   return days;
 }
 
+/**
+ * Put Garmin's overnight HRV and daily resting HR over the intervals.icu values.
+ * intervals.icu also syncs Health Snapshots into the same two fields, so a
+ * daytime reading can replace the night there. Once Garmin has returned a
+ * metric, a night it did not measure stays empty rather than using that value.
+ */
+export function withOvernight<T extends { id: string; hrv: number | null; restingHR: number | null }>(
+  rows: T[],
+  days: HealthDay[]
+): T[] {
+  const byDate = new Map(days.map((d) => [d.date, d]));
+  const hasHrv = days.some((d) => d.hrv != null);
+  const hasRhr = days.some((d) => d.rhr != null);
+  return rows.map((row) => {
+    const day = byDate.get(row.id);
+    if (!day) return row;
+    return { ...row, hrv: hasHrv ? day.hrv : row.hrv, restingHR: hasRhr ? day.rhr : row.restingHR };
+  });
+}
+
 export type Reading = {
   latest: { date: string; value: number } | null;
   /** Mean ± 1 SD of the days before the latest reading; null until there are 14. */

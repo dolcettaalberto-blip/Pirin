@@ -137,10 +137,10 @@ function rows(v: unknown): Json[] {
 let lastGood: { today: string; days: HealthDay[] } | null = null;
 
 /** Health history that survives a Garmin outage by reusing today's last complete read. */
-export async function getHealthDays(today: string, days: number): Promise<{ days: HealthDay[]; missing: string[] }> {
+export async function getHealthDays(today: string, days: number, fresh = false): Promise<{ days: HealthDay[]; missing: string[] }> {
   const saved = () => (lastGood?.today === today && lastGood.days.length === days ? { days: lastGood.days, missing: [] } : null);
   try {
-    const result = await readHealthDays(today, days);
+    const result = await readHealthDays(today, days, fresh);
     if (result.missing.length === 0) lastGood = { today, days: result.days };
     else return saved() ?? result;
     return result;
@@ -151,8 +151,18 @@ export async function getHealthDays(today: string, days: number): Promise<{ days
   }
 }
 
+export const OVERNIGHT_DAYS = 90;
+
+/** Never holds the caller up: a slow read carries on in the background and is ready for the next load. */
+export async function garminHistory(today: string, waitMs = 6_000, fresh = false): Promise<HealthDay[]> {
+  if (!garminConfigured()) return [];
+  const read = getHealthDays(today, OVERNIGHT_DAYS, fresh).then((r) => r.days).catch((e) => (console.error(e), [] as HealthDay[]));
+  const giveUp = new Promise<HealthDay[]>((resolve) => setTimeout(() => resolve([]), waitMs));
+  return Promise.race([read, giveUp]);
+}
+
 /** Daily health history. Sleep and HRV are read in 28-day windows because Garmin caps their range. */
-async function readHealthDays(today: string, days: number): Promise<{ days: HealthDay[]; missing: string[] }> {
+async function readHealthDays(today: string, days: number, fresh: boolean): Promise<{ days: HealthDay[]; missing: string[] }> {
   const oldest = addDays(today, 1 - days);
   const windows: [string, string][] = [];
   for (let from = oldest; from <= today; from = addDays(from, 28)) {
@@ -160,13 +170,13 @@ async function readHealthDays(today: string, days: number): Promise<{ days: Heal
     windows.push([from, to < today ? to : today]);
   }
   const inWindows = async (path: (from: string, to: string) => string) =>
-    (await Promise.all(windows.map(([f, t]) => garminGet(path(f, t), false)))).flatMap(rows);
+    (await Promise.all(windows.map(([f, t]) => garminGet(path(f, t), fresh)))).flatMap(rows);
 
   await bearer(); // one token exchange before the parallel reads
   const sources = await Promise.allSettled([
     inWindows((f, t) => `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${f}&endDate=${t}`),
     inWindows((f, t) => `/hrv-service/hrv/daily/${f}/${t}`),
-    garminGet(`/usersummary-service/v2/dailysummaries?startDate=${oldest}&endDate=${today}`, false).then(rows),
+    garminGet(`/usersummary-service/v2/dailysummaries?startDate=${oldest}&endDate=${today}`, fresh).then(rows),
   ]);
   const names = ["sleep", "HRV", "daily summaries"];
   const missing = sources.flatMap((s, i) => {

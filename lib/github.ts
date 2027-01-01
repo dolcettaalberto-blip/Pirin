@@ -83,7 +83,7 @@ export async function commitFiles(args: {
  * Requires the configured token to have Actions: write (in addition to Contents
  * and Workflows) on the repo.
  */
-export async function dispatchWorkflow(workflowFile: string, ref = "main"): Promise<void> {
+export async function dispatchWorkflow(workflowFile: string, inputs: Record<string, string> = {}, ref = "main"): Promise<void> {
   const cfg = config();
   if (!cfg) throw new Error("GitHub writes are not configured (set GITHUB_TOKEN and GITHUB_REPO)");
   // workflow_dispatch returns 204 No Content — gh<T>() assumes a JSON body, so this calls fetch directly.
@@ -95,7 +95,7 @@ export async function dispatchWorkflow(workflowFile: string, ref = "main"): Prom
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ ref }),
+    body: JSON.stringify({ ref, inputs }),
     cache: "no-store",
   });
   if (!res.ok) {

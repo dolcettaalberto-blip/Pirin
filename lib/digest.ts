@@ -1,5 +1,7 @@
 import { loadChangelog, loadCurrentPlan, loadOriginalPlan, loadSession } from "./data";
 import { addDays, formatWeekday, todayIso, weekdayKey } from "./dates";
+import { garminConfigured, garminHistory, OVERNIGHT_DAYS } from "./garmin";
+import { withOvernight } from "./health";
 import { getActivities, getWellness, icuConfigured, type Activity, type Wellness } from "./icu";
 import {
   plannedCtlSeries,
@@ -47,9 +49,10 @@ export async function buildDigest(options: DigestOptions = {}): Promise<string> 
   const current = loadCurrentPlan();
   const changelog = loadChangelog();
 
-  const [wellnessRaw, activitiesRaw] = await Promise.all([
+  const [wellnessRaw, activitiesRaw, garmin] = await Promise.all([
     getWellness(since, today),
     getActivities(since, today),
+    garminHistory(today, 15_000, true),
   ]);
 
   const out: string[] = [];
@@ -69,7 +72,7 @@ export async function buildDigest(options: DigestOptions = {}): Promise<string> 
     push();
   }
 
-  const wellness = (wellnessRaw ?? []).slice().sort((a, b) => a.id.localeCompare(b.id));
+  const wellness = withOvernight(wellnessRaw ?? [], garmin).sort((a, b) => a.id.localeCompare(b.id));
   const activities = (activitiesRaw ?? [])
     .slice()
     .sort((a, b) => a.start_date_local.localeCompare(b.start_date_local));
@@ -113,8 +116,15 @@ export async function buildDigest(options: DigestOptions = {}): Promise<string> 
   push();
 
   // ---- Wellness table ------------------------------------------------------
-  push(`## Wellness — last ${days} days (from intervals.icu)`);
+  push(`## Wellness — last ${days} days `);
   push();
+  if (garmin.length) {
+    push(`HRV and RHR: Garmin overnight for the last ${OVERNIGHT_DAYS} days, Health Snapshots excluded. Everything else: intervals.icu.`);
+    push();
+  } else if (garminConfigured()) {
+    push("> Garmin did not answer. HRV and RHR below are from intervals.icu and may be a daytime Health Snapshot.");
+    push();
+  }
   push("| date | day | HRV | RHR | sleep | sleepScore | readiness | CTL | ATL |");
   push("|---|---|---|---|---|---|---|---|---|");
   for (const w of wellness) {

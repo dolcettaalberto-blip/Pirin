@@ -60,7 +60,7 @@ export default async function TodayPage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <div className="contents md:block md:space-y-4">
-          <VerdictCard verdict={verdict} metrics={metrics} lastNight={lastNight} warning={garminDown ? "Garmin is not answering, so breathing is not counted in this verdict. If HRV is low, keep it easy. Reload in a minute." : null}>
+          <VerdictCard verdict={verdict} metrics={metrics} lastNight={lastNight} warning={garminDown ? "Garmin is not answering. HRV and RHR come from intervals.icu and may be a daytime snapshot, and breathing is not counted. If HRV is low, keep it easy. Reload in a minute." : null}>
             {todaysBriefing ? (
               <MorningBriefingCard briefing={todaysBriefing} />
             ) : (

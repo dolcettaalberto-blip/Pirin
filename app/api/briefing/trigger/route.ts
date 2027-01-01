@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { todayIso } from "@/lib/dates";
+import { garminHistory } from "@/lib/garmin";
 import { dispatchWorkflow, githubConfigured } from "@/lib/github";
 
 /**
@@ -15,7 +17,9 @@ export async function POST() {
     );
   }
   try {
-    await dispatchWorkflow("morning-briefing.yml");
+    // The Action has no Garmin key, so hand it the overnight readings.
+    const nights = (await garminHistory(todayIso(), 15_000, true)).slice(-31).map(({ date, hrv, rhr }) => ({ date, hrv, rhr }));
+    await dispatchWorkflow("morning-briefing.yml", { overnight: JSON.stringify(nights) });
     return NextResponse.json({ ok: true });
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 502 });

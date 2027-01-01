@@ -4,7 +4,12 @@ name: Morning briefing
 # Today tab (POST /api/briefing/trigger) or manually from the Actions tab.
 # Add a `schedule:` trigger back here if you want it to also run automatically.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      overnight:
+        description: "Garmin overnight HRV and RHR as JSON, sent by the app"
+        type: string
+        default: "[]"
 
 permissions:
   contents: write
@@ -22,6 +27,7 @@ jobs:
           ICU_API_KEY: ${{ secrets.ICU_API_KEY }}
           ICU_ATHLETE_ID: ${{ secrets.ICU_ATHLETE_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OVERNIGHT: ${{ inputs.overnight }}
         run: node .github/scripts/morning-briefing.mjs
       - name: Commit and push
         run: |
