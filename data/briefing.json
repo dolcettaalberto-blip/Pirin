@@ -1,12 +1,13 @@
 {
   "date": "2027-01-01",
-  "generatedAt": "2027-01-01T10:17:50.780Z",
-  "headline": "REST — no session logged, and that's correct call today",
-  "summary": "Last 10 days show a casual New Year block underdelivering: Sat 26 recon became 30min recovery, Sun 27 rest, Mon 28 recovery, and Tue 29's prescribed 1h30 Presolana trail (90) turned into a 9-load ski outing. Wed 30 partly compensated with a strong 95-load trail, feel good, but Tue's 31 Dec easy run was skipped entirely. Today (1 Jan) HRV 48 is decent but comments say \"rough, cough, alcohol, late meal\" and steps are near zero. This is not training fatigue, it's illness plus a late night. No session prescribed for today, correctly: stay at rest until the cough clears.",
+  "generatedAt": "2027-01-01T14:40:36.461Z",
+  "headline": "RED: chest symptoms, full rest, no skiing or training",
+  "summary": "Productive chest cough and weakness, no fever. Garmin overnight HRV 48 (baseline 53-73), weekly average 45, status LOW; average sleeping HR 56. The intervals.icu row shows HRV 29 and RHR 69, which does not match the night and probably comes from a daytime reading. CTL 38, TSB +12: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change today.",
   "flags": [
-    "CTL has drifted down to 38 (from 41 a week ago) through a casual block with lots of missed/swapped sessions; this is by design for a recovery-ish holiday week, not a red flag yet.",
-    "Week 7 (starting Jan 4) is 'Ski + Milan' with a 120-load Saturday: only 3 days away, so today's rest is fine but don't let the cough linger into that week without reassessing.",
-    "Watch for repeat late-alcohol nights suppressing next-morning HRV; pattern seen 28, 30 Dec and again today."
+    "Alcohol and a late meal explain part of the low night, not a productive chest cough with weakness",
+    "Cough has lasted several weeks and is now worse: GP check advised",
+    "HRV 29 / RHR 69 source unconfirmed: do not compare with overnight baselines",
+    "No +10% bias while chest symptoms are present"
   ],
-  "suggestedChange": "If cough persists tomorrow, consider pushing the easy 46min+strides session (missed 31 Dec) to whenever he's clear, not stacking it onto Jan 4 ski week without a normal wellness read first."
+  "suggestedChange": "Thu 7 Jan easy 50min only if chest symptoms and weakness have been gone for 2 days and overnight HRV and RHR are back near normal. Otherwise rest. Sat 9 Jan 2h long run to be reviewed on Thu 7 Jan."
 }
