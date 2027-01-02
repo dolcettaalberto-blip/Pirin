@@ -1,12 +1,13 @@
 {
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T20:22:58.052Z",
-  "headline": "RED: GP advice is 3 days at home, full rest, no skiing",
-  "summary": "Evening update: temperature 35.8, productive cough, general malaise. GP advice by message: 3 days at home in the warm, plenty of water, forced rest. That covers Sat 2 to Mon 4 Jan. Overnight HRV 48, resting HR 51, TSB +12: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change.",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T09:42:00.417Z",
+  "headline": "RED: no fever (36.2), but a night of coughing. Full rest at home",
+  "summary": "Temperature 36.2. In bed at 22:00 with a lot of coughing through the night. Garmin shows no sleep, HRV or resting HR for last night yet, so today's call rests on symptoms. CTL 37.3, ATL 22.5, TSB +15: not training fatigue. Rest is already planned through Wed 6 Jan, so no plan change.",
   "flags": [
-    "No skiing Sat 2 to Mon 4 Jan; after that only once chest symptoms and weakness are gone",
-    "Tell the GP the cough has lasted several weeks and got worse on 1 Jan",
+    "Day 1 of 3 at home (Sat 2 to Mon 4 Jan): no skiing, no exercise",
+    "Ignore last night's Garmin sleep duration and score if they sync: sleep start was not captured well",
+    "Call the GP Mon 4 Jan: cough has lasted several weeks and is worse since 1 Jan",
     "No +10% bias until symptom-free"
   ],
-  "suggestedChange": "Thu 7 Jan: 30min easy instead of 50min, and only after 2 symptom-free days. Sat 9 Jan 2h long run is unlikely to stand as planned. Both to be decided Thu 7 Jan."
+  "suggestedChange": "Thu 7 Jan: 30min easy instead of 50min, only after 2 symptom-free days. Sat 9 Jan 2h long run unlikely to stand as planned. Both to be decided Thu 7 Jan."
 }
